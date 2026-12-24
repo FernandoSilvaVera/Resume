@@ -308,6 +308,60 @@ article p {
   width: 100%;
   height: auto;
 }
+.calendar-grid {
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.calendar-grid:focus-visible {
+  outline: 2px solid var(--mid);
+  outline-offset: 3px;
+}
+.day-marker,
+.day-tip {
+  pointer-events: none;
+  position: absolute;
+}
+.day-marker {
+  width: calc(100% * 8 / 562);
+  aspect-ratio: 1;
+  border-radius: 2px;
+  outline: 1.5px solid var(--ink);
+  transform: translate(-50%, -50%);
+}
+.day-tip {
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: 6px 10px;
+  background: var(--ink);
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+@media screen {
+  .day-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 13px;
+  }
+}
+.day-controls button {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--sage);
+  color: var(--green);
+  font-size: 25px;
+}
+.day-controls button:disabled {
+  opacity: 0.4;
+}
 .calendar-footer,
 .scale {
   display: flex;
@@ -519,6 +573,9 @@ article p {
     left: calc((var(--sidebar-width) - var(--photo-size)) / 2);
     margin: 0;
   }
+  .day-tip,
+  .day-marker,
+  .day-controls,
   .download {
     display: none;
   }
