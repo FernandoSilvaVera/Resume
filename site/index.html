@@ -11,12 +11,13 @@
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/profile.css?v=20261224-8" />
+    <link rel="stylesheet" href="assets/css/profile.css?v=20261224-9" />
+    <script defer src="assets/js/contributions.js?v=20261224-9"></script>
   </head>
   <body>
     <a
       class="download"
-      href="cv/Fernando-Silva-Vera-CV.pdf?v=20261224-8"
+      href="cv/Fernando-Silva-Vera-CV.pdf?v=20261224-9"
       download
       aria-label="Descargar CV en PDF"
       title="Descargar CV en PDF"
@@ -217,16 +218,27 @@
             <p class="bio" id="about">
               Más de 10 años desarrollando software. Lidero un equipo técnico y construyo productos con IA.
             </p>
-            <a class="contributions" href="https://github.com/FernandoSilvaVera" aria-label="39.069 contribuciones en GitHub en el último año, hasta el 24 de diciembre de 2026">
-              <strong>39.069 contribuciones en el último año</strong>
+            <div class="contributions">
+              <a href="https://github.com/FernandoSilvaVera" aria-label="39.069 contribuciones en GitHub en el último año, hasta el 24 de diciembre de 2026">
+                <strong>39.069 contribuciones en el último año</strong>
+              </a>
               <div class="calendar">
-                <img src="assets/img/contributions.svg" width="562" height="89" alt="" />
+                <div class="calendar-grid" data-start="2025-12-21" data-counts="23 10 26 19 24 7 15 0 1 7 6 2 3 0 0 33 7 35 17 9 6 6 4 22 22 26 12 3 3 3 7 26 45 13 13 4 29 6 11 15 6 18 6 6 4 48 13 10 13 10 3 20 20 39 4 11 11 10 20 15 18 18 35 18 36 42 27 1 4 10 26 25 30 21 22 11 27 61 22 18 8 12 14 9 63 12 3 9 32 6 26 11 17 14 25 20 13 20 12 5 30 7 38 103 46 23 27 27 34 58 35 66 53 64 85 27 29 19 51 57 37 51 31 46 56 76 103 45 82 51 59 91 76 69 64 189 175 131 214 171 169 178 126 142 193 80 178 126 162 163 239 110 141 77 77 297 246 93 268 15 40 54 28 146 45 80 100 60 90 130 72 201 87 90 33 84 47 64 42 87 55 12 166 200 41 84 185 101 62 35 90 106 112 76 45 28 73 7 1 0 1 0 0 19 39 12 29 27 26 39 36 12 0 32 27 29 40 79 54 30 48 66 102 17 51 37 22 18 11 45 21 47 148 234 187 111 183 109 111 93 34 22 38 19 116 154 82 12 110 175 85 57 250 159 142 133 97 265 538 205 142 177 72 75 183 359 281 226 27 8 35 56 83 10 34 84 31 26 18 141 167 58 120 142 167 209 114 103 77 35 128 40 21 127 212 117 147 177 198 230 154 125 96 135 252 158 258 373 184 358 160 170 123 56 226 142 144 43 14 119 232 400 449 481 378 319 421 552 452 557 698 306 577 752 303 391 369 316 288 227 563 242 304 402 147 447 252 161 60 152 166 400 377 100 193 268 488 246 225 469 178 68 36 210 140 199 369 321 141">
+                  <img src="assets/img/contributions.svg" width="562" height="89" alt="" />
+                  <span class="day-marker" hidden></span>
+                  <span class="day-tip" hidden aria-hidden="true"></span>
+                </div>
                 <div class="calendar-footer">
                   <span>GitHub · 24 dic 2026</span>
                   <span class="scale" aria-hidden="true">Menos <i></i><i></i><i></i><i></i><i></i> Más</span>
                 </div>
               </div>
-            </a>
+              <div class="day-controls" hidden>
+                <button type="button" aria-label="Día anterior">‹</button>
+                <output></output>
+                <button type="button" aria-label="Día siguiente">›</button>
+              </div>
+            </div>
             <section id="experience">
               <h2>Experiencia profesional</h2>
               <div class="timeline">

@@ -4,6 +4,18 @@ La [web actual](https://cv.fernandosilvavera.com/) se publica desde `site/`. Con
 
 Los cambios de la web se revisan mediante una PR a `master`. Después del merge se despliegan los archivos de `site/` en la raíz del sitio y se comprueba la descarga del PDF.
 
+## Calendario del CV
+
+El SVG conserva el aspecto del calendario al imprimir. La web y el PDF leen la fecha inicial y los recuentos diarios de `data-start` y `data-counts` en `site/index.html`. Al actualizar la actividad, usa la misma consulta de GitHub para los recuentos, los colores del SVG, el total y la fecha de corte.
+
+Para regenerar las ayudas del PDF, imprime la portada con Chrome en A4 sin márgenes ni encabezados. Guarda esa copia como `base.pdf` fuera del repositorio. Con Python 3 y PyMuPDF 1.28.2, ejecuta desde la raíz del repositorio
+
+```sh
+python3 scripts/pdf-calendar.py /ruta/base.pdf site/cv/Fernando-Silva-Vera-CV.pdf site/index.html
+```
+
+El script añade campos de solo lectura y comprueba su posición. Los visores compatibles muestran la fecha y el recuento al pasar el ratón. El PDF funciona sin JavaScript.
+
 ## Portfolio anterior
 
 El código de `src/`, la salida de `dist/` y las instrucciones de Bootstrap que siguen pertenecen al portfolio de 2024.
