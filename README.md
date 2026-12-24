@@ -1,3 +1,13 @@
+# CV de Fernando Silva Vera
+
+La [web actual](https://cv.fernandosilvavera.com/) se publica desde `site/`. Contiene el perfil, las fuentes, las imágenes y las versiones descargables del CV. Para probarla en local, ejecuta `python3 -m http.server 8000 --bind 127.0.0.1 --directory site` y abre http://127.0.0.1:8000/.
+
+Los cambios de la web se revisan mediante una PR a `master`. Después del merge se despliegan los archivos de `site/` en la raíz del sitio y se comprueba la descarga del PDF.
+
+## Portfolio anterior
+
+El código de `src/`, la salida de `dist/` y las instrucciones de Bootstrap que siguen pertenecen al portfolio de 2024.
+
 # [Start Bootstrap - Freelancer](https://startbootstrap.com/theme/freelancer/)
 
 [Freelancer](https://startbootstrap.com/theme/freelancer/) is a one page, freelancer portfolio theme built with [Bootstrap](https://getbootstrap.com/) created by [Start Bootstrap](https://startbootstrap.com/). This theme features several content sections, a responsive portfolio grid, modal windows for each portfolio item, and a working PHP based contact form.
