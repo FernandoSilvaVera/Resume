@@ -2,21 +2,25 @@
   font-family: Inter;
   src: url(../fonts/inter-latin-wght-normal.woff2) format("woff2");
   font-weight: 100 900;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: Manrope;
   src: url(../fonts/manrope-latin-800-normal.woff2) format("woff2");
   font-weight: 800;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "IBM Plex Mono";
   src: url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");
   font-weight: 500;
-  font-display: swap;
+  font-display: optional;
 }
 :root {
+  --sidebar-width: 224px;
+  --photo-size: 140px;
+  --photo-top: 40px;
+  --photo-gap: 24px;
   --ink: #082f28;
   --green: #083d34;
   --mid: #056d54;
@@ -94,21 +98,21 @@ b {
 }
 .columns {
   display: grid;
-  grid-template-columns: 224px minmax(0, 1fr);
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   min-height: 297mm;
 }
 aside {
   background: var(--green);
   color: white;
-  padding: 46px 20px 32px;
+  padding: var(--photo-top) 20px 28px;
 }
 .pic {
   overflow: hidden;
   background: #e6efdf;
   border-radius: 50%;
-  width: 156px;
-  height: 156px;
-  margin: 0 auto 34px;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  margin: 0 auto var(--photo-gap);
 }
 .pic img {
   display: block;
@@ -152,11 +156,11 @@ aside p {
 }
 @media print, screen and (min-width: 831px) {
   #perfil .group + .group {
-    margin-top: 13px;
-    padding-top: 13px;
+    margin-top: 10px;
+    padding-top: 10px;
   }
   #perfil .group > .cap {
-    margin-bottom: 9px;
+    margin-bottom: 7px;
   }
   .contact > a[href^="mailto:"] {
     font-size: 12.5px;
@@ -260,6 +264,7 @@ article + article {
   padding-top: 24px;
 }
 .timeline article {
+  scroll-margin-top: 20px;
   border-left: 1px solid #bcdbcd;
   padding-left: 19px;
 }
@@ -432,12 +437,22 @@ article p {
     -webkit-print-color-adjust: exact;
   }
   body {
-    background: white;
+    background: linear-gradient(to right, var(--green) var(--sidebar-width), white var(--sidebar-width));
+  }
+  aside {
+    padding-top: calc(var(--photo-top) + var(--photo-size) + var(--photo-gap));
+  }
+  .pic {
+    position: fixed;
+    top: var(--photo-top);
+    left: calc((var(--sidebar-width) - var(--photo-size)) / 2);
+    margin: 0;
   }
   .download {
     display: none;
   }
   .sheet {
+    background: transparent;
     margin: 0;
     box-shadow: none;
   }
