@@ -151,6 +151,13 @@ aside p {
   margin-top: 11px;
 }
 @media print, screen and (min-width: 831px) {
+  #perfil .group + .group {
+    margin-top: 13px;
+    padding-top: 13px;
+  }
+  #perfil .group > .cap {
+    margin-bottom: 9px;
+  }
   #ia .right {
     padding-top: 46px;
   }
@@ -478,7 +485,7 @@ article p {
     background: var(--green);
     color: white;
   }
-  .distinction + .distinction {
+  .group + .distinction {
     border-color: #396458;
   }
   .distinction .cap,
