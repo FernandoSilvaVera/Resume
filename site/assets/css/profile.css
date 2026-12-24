@@ -328,15 +328,6 @@ article p {
 .whead a svg:last-child {
   color: var(--lime);
 }
-.whead span {
-  background: var(--lime);
-  color: #0a3b2c;
-  font:
-    600 11px Inter,
-    sans-serif;
-  padding: 4px 9px;
-  border-radius: 5px;
-}
 .stats {
   align-items: flex-end;
   margin-top: 11px;
@@ -481,10 +472,23 @@ article p {
     border-color: var(--line);
     padding-top: 18px;
   }
+  .distinction,
   .contacts {
     order: 0;
     background: var(--green);
     color: white;
+  }
+  .distinction + .distinction {
+    border-color: #396458;
+  }
+  .distinction .cap,
+  .distinction .icon {
+    color: var(--lime);
+  }
+  .distinction p {
+    color: #e1eee7;
+  }
+  .contacts {
     padding: 0 18px 18px;
   }
   .contacts .cap {
@@ -548,15 +552,8 @@ article p {
   .wrap {
     padding: 14px;
   }
-  .whead {
-    flex-wrap: wrap;
-    gap: 7px;
-  }
   .whead a {
     font-size: 14px;
-  }
-  .whead span {
-    font-size: 10px;
   }
   .stats {
     flex-wrap: wrap;
