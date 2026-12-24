@@ -518,7 +518,7 @@ article p {
   .role em span {
     display: none;
   }
-  #experience .job,
+  .job,
   .sector {
     flex-direction: column;
     gap: 2px;
@@ -562,6 +562,28 @@ article p {
     top: var(--photo-top);
     left: calc((var(--sidebar-width) - var(--photo-size)) / 2);
     margin: 0;
+  }
+  .right {
+    padding-block: 32px 22px;
+  }
+  .right section {
+    margin-top: 16px;
+  }
+  h2 {
+    margin-bottom: 10px;
+  }
+  article {
+    line-height: 1.35;
+    break-inside: avoid;
+  }
+  article + article {
+    margin-top: 10px;
+  }
+  .sector {
+    margin-top: 1px;
+  }
+  article p {
+    margin-top: 2px;
   }
   .day-tip,
   .day-marker,
