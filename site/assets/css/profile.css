@@ -158,12 +158,6 @@ aside p {
   #perfil .group > .cap {
     margin-bottom: 9px;
   }
-  #ia .right {
-    padding-top: 46px;
-  }
-  #ia .bio {
-    margin-top: 0;
-  }
   .contact > a[href^="mailto:"] {
     font-size: 12.5px;
     gap: 6px;
@@ -186,16 +180,9 @@ aside p {
 .muted {
   margin-top: 5px;
 }
-.cert,
-.proj,
-.steps > div,
-.spot {
+.cert {
   display: flex;
   gap: 13px;
-  align-items: flex-start;
-}
-.cert,
-.spot {
   align-items: center;
 }
 .cert .icon {
@@ -209,7 +196,7 @@ aside p {
 .right {
   display: flex;
   flex-direction: column;
-  padding: 59px 37px 50px;
+  padding: 46px 37px 32px;
 }
 .name {
   font: 800 44px/1.1 var(--display);
@@ -229,43 +216,15 @@ aside p {
 .bio {
   font-size: 17px;
   line-height: 1.55;
-  min-height: 79px;
-  margin: 23px 0 17px;
-}
-.spot,
-.wrap {
-  min-height: 116px;
-  border-radius: 13px;
-}
-.spot {
-  background: var(--sage);
-  padding: 14px 14px 14px 19px;
-  justify-content: space-between;
-}
-.spot h3 {
-  font: 800 20px var(--display);
-}
-.spot p {
-  margin-top: 3px;
-}
-.visual {
-  width: 43%;
-  flex-shrink: 0;
-  background: #0b4539;
-  border-radius: 10px;
-  padding: 12px 4px;
-}
-.visual img {
-  display: block;
-  width: 100%;
+  margin-top: 18px;
 }
 .right section {
-  margin-top: 34px;
+  margin-top: 30px;
 }
 h2 {
   font: 800 23px/1.15 var(--display);
   letter-spacing: -0.95px;
-  margin-bottom: 23px;
+  margin-bottom: 21px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 10px;
 }
@@ -274,16 +233,14 @@ h3 {
   line-height: 1.28;
   letter-spacing: -0.38px;
 }
-.job,
-.whead,
-.whead a,
-.stats {
+.job {
   display: flex;
   align-items: center;
   justify-content: space-between;
-}
-.job {
   gap: 7px;
+}
+.job + p {
+  margin-top: 5px;
 }
 .job h3 {
   font-size: 15.5px;
@@ -300,7 +257,7 @@ h3 {
   margin: 5px 0 10px;
 }
 article + article {
-  padding-top: 27px;
+  padding-top: 24px;
 }
 .timeline article {
   border-left: 1px solid #bcdbcd;
@@ -322,81 +279,6 @@ article p {
   margin-top: 7px;
   letter-spacing: 0.1px;
 }
-.wrap {
-  background: #073c33;
-  color: white;
-  padding: 15px 19px;
-}
-.whead a {
-  gap: 8px;
-  font: 800 15.5px var(--display);
-  letter-spacing: -0.3px;
-}
-.whead a svg:last-child {
-  color: var(--lime);
-}
-.stats {
-  align-items: flex-end;
-  margin-top: 11px;
-}
-.wrap strong {
-  display: block;
-  font: 800 31px/1.1 var(--display);
-  letter-spacing: -1.25px;
-}
-.wrap em {
-  font-size: 18px;
-  letter-spacing: -0.6px;
-  font-style: normal;
-}
-.wrap small {
-  font-size: 11.5px;
-  line-height: 1.2;
-  color: #c0ddcd;
-  display: block;
-  margin-top: 4px;
-}
-.bars {
-  width: 35%;
-}
-.bars svg {
-  width: 100%;
-  height: 34px;
-  display: block;
-}
-.bars small {
-  font-size: 10.6px;
-}
-.ic {
-  width: 39px;
-  height: 39px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: var(--sage);
-  color: var(--mid);
-  flex-shrink: 0;
-}
-.ic .icon {
-  width: 22px;
-  height: 22px;
-}
-.proj p,
-.steps p {
-  margin-top: 3px;
-}
-.steps > div + div,
-.proj + .proj {
-  margin-top: 16px;
-}
-.proj .ic {
-  background: #0b4539;
-  color: var(--lime);
-}
-.proj .tools {
-  margin-top: 4px;
-}
-
 @media screen and (max-width: 830px) {
   main {
     max-width: 620px;
@@ -456,8 +338,6 @@ article p {
   }
   .group,
   .bio,
-  .spot,
-  .wrap,
   .right section {
     grid-column: 1/-1;
   }
@@ -519,14 +399,8 @@ article p {
   .bio {
     order: 1;
     min-height: 0;
-    margin: 22px;
+    margin: 22px 22px 0;
     font-size: 16px;
-  }
-  .spot,
-  .wrap {
-    order: 2;
-    margin: 0 18px;
-    min-height: auto;
   }
   .right section {
     order: 3;
@@ -548,46 +422,6 @@ article p {
     padding-top: 20px;
   }
 }
-@media screen and (max-width: 540px) {
-  .spot {
-    padding: 15px;
-    gap: 10px;
-  }
-  .visual {
-    width: 34%;
-  }
-  .wrap {
-    padding: 14px;
-  }
-  .whead a {
-    font-size: 14px;
-  }
-  .stats {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .wrap strong {
-    font-size: 26px;
-  }
-  .bars {
-    width: 100%;
-  }
-  .bars svg {
-    height: 42px;
-  }
-}
-@media screen and (max-width: 390px) {
-  .spot {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .visual {
-    width: 100%;
-  }
-  .visual img {
-    max-height: 80px;
-  }
-}
 @page {
   size: A4 portrait;
   margin: 0;
@@ -606,8 +440,5 @@ article p {
   .sheet {
     margin: 0;
     box-shadow: none;
-  }
-  .sheet + .sheet {
-    break-before: page;
   }
 }
