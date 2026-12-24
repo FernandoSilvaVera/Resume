@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Versiones del CV — Fernando Silva Vera</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      --ink: #17211f;
+      --muted: #64716d;
+      --brand: #064e3b;
+      --line: #dfe7e3;
+      --soft: #f3f7f5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f6f8f7; color: var(--ink); }
+    main { width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: 56px 0 72px; }
+    header { max-width: 700px; margin-bottom: 32px; }
+    .back { display: inline-block; margin-bottom: 24px; color: var(--brand); font-size: 14px; font-weight: 700; text-decoration: none; }
+    h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 46px); letter-spacing: -.035em; }
+    header p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    article { padding: 24px; border: 1px solid var(--line); background: #fff; }
+    .tag { margin: 0 0 12px; color: var(--brand); font-size: 12px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    h2 { margin: 0 0 8px; font-size: 22px; }
+    article > p:not(.tag) { min-height: 48px; margin: 0 0 22px; color: var(--muted); line-height: 1.5; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 16px; border: 1px solid var(--brand); color: var(--brand); font-weight: 750; text-decoration: none; }
+    .button.primary { background: var(--brand); color: #fff; }
+    .note { margin-top: 26px; padding: 18px 20px; border-left: 3px solid var(--brand); background: var(--soft); color: var(--muted); line-height: 1.5; }
+    .note strong { color: var(--ink); }
+    @media (max-width: 680px) {
+      main { padding-top: 32px; }
+      .grid { grid-template-columns: 1fr; }
+      article > p:not(.tag) { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="back" href="../">← Volver al perfil</a>
+      <h1>Versiones del CV</h1>
+      <p>Mi perfil principal reúne mi trayectoria y mis proyectos de IA. También puedes descargar las versiones especializadas en Laravel y .NET.</p>
+    </header>
+
+    <section class="grid" aria-label="Versiones disponibles">
+      <article style="grid-column: 1 / -1">
+        <p class="tag">Perfil principal</p>
+        <h2>Senior Software Engineer · AI Agent Developer</h2>
+        <p>Experiencia profesional, Codex Cloud y desarrollo con agentes de IA en dos páginas.</p>
+        <div class="actions">
+          <a class="button primary" href="Fernando-Silva-Vera-CV.pdf?v=20261224-2" download>Descargar CV en PDF</a>
+          <a class="button" href="../#ia">Ver proyectos de IA</a>
+        </div>
+      </article>
+
+      <article>
+        <p class="tag">Especialización</p>
+        <h2>Senior PHP / Laravel</h2>
+        <p>Laravel, SaaS B2B, arquitectura hexagonal, multitenancy, testing, CI/CD y liderazgo técnico.</p>
+        <div class="actions">
+          <a class="button primary" href="Fernando-Silva-Vera-Senior-Laravel.pdf?v=20260722-audit" download>Visual</a>
+          <a class="button" href="Fernando-Silva-Vera-Senior-Laravel-ATS.pdf?v=20260722-audit" download>ATS</a>
+        </div>
+      </article>
+
+      <article>
+        <p class="tag">Especialización</p>
+        <h2>Senior .NET Backend</h2>
+        <p>C#, ASP.NET Core, APIs, microservicios, Azure, arquitectura limpia, testing y entrega continua.</p>
+        <div class="actions">
+          <a class="button primary" href="Fernando-Silva-Vera-Senior-DotNet.pdf?v=20260722-audit" download>Visual</a>
+          <a class="button" href="Fernando-Silva-Vera-Senior-DotNet-ATS.pdf?v=20260722-audit" download>ATS</a>
+        </div>
+      </article>
+    </section>
+
+    <p class="note"><strong>Uso recomendado:</strong> subir la versión ATS a portales y formularios; utilizar la versión visual en contactos directos, correo y procesos donde una persona vaya a leer el documento.</p>
+  </main>
+</body>
+</html>
