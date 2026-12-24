@@ -226,46 +226,77 @@ h3 {
   letter-spacing: -0.02em;
   line-height: 1.35;
 }
-.job,
-.sector {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 8px;
-}
-.sector {
-  font-size: var(--text);
-  font-weight: 550;
-  color: var(--mid);
-  margin-top: 2px;
-}
-.dates,
-.tools {
-  color: var(--soft);
-  font-size: var(--secondary);
-  font-weight: 400;
-  white-space: nowrap;
-}
-.dates {
-  font-variant-numeric: tabular-nums;
-}
-article {
+.timeline article {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  gap: 16px;
   scroll-margin-top: 20px;
 }
-article + article {
-  margin-top: 16px;
+.timeline article + article {
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
 }
-article p {
-  margin-top: 4px;
+.employer {
+  color: var(--soft);
+  font-size: var(--secondary);
 }
-.job a {
+.company,
+.employer h3 {
+  color: var(--mid);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+.company {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.company img {
+  flex: none;
+  object-fit: contain;
+}
+.sector,
+.dates {
+  display: block;
+  margin-top: 3px;
+}
+.dates {
+  margin-top: 7px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+}
+.work h3 {
+  margin-bottom: 5px;
+}
+.work p {
+  text-wrap: pretty;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+  margin-top: 7px;
+}
+.tools li {
+  background: var(--sage);
+  color: var(--mid);
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 2px 7px;
+}
+.employer a {
   text-decoration: underline;
   text-decoration-color: #9ebbb3;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
-.job a:hover {
-  color: var(--mid);
+.employer a:hover {
   text-decoration-color: currentColor;
 }
 .contributions {
@@ -500,13 +531,6 @@ article p {
   .right section:last-of-type {
     margin-bottom: 26px;
   }
-  .job,
-  .sector {
-    flex-wrap: wrap;
-  }
-  article + article {
-    margin-top: 20px;
-  }
   article p {
     font-size: 14px;
   }
@@ -518,13 +542,24 @@ article p {
   .role em span {
     display: none;
   }
-  .job,
-  .sector {
-    flex-direction: column;
-    gap: 2px;
+}
+@media screen and (max-width: 530px) {
+  .timeline article {
+    grid-template-columns: 1fr;
+    gap: 5px;
   }
-  .sector {
-    margin: 5px 0;
+  .employer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1px 8px;
+  }
+  .sector,
+  .dates {
+    margin: 0;
+  }
+  .dates {
+    flex-basis: 100%;
   }
 }
 @media screen and (max-width: 380px) {
@@ -567,23 +602,41 @@ article p {
     padding-block: 32px 22px;
   }
   .right section {
-    margin-top: 16px;
+    margin-top: 12px;
   }
   h2 {
-    margin-bottom: 10px;
+    break-after: avoid;
+    margin-bottom: 8px;
   }
-  article {
-    line-height: 1.35;
+  .timeline article {
+    grid-template-columns: 152px minmax(0, 1fr);
+    gap: 12px;
+    line-height: 1.3;
     break-inside: avoid;
   }
-  article + article {
-    margin-top: 10px;
+  .timeline article + article {
+    margin-top: 6px;
+    padding-top: 6px;
   }
-  .sector {
+  .company,
+  .employer h3 {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .sector,
+  .dates {
     margin-top: 1px;
   }
-  article p {
-    margin-top: 2px;
+  .work h3 {
+    margin-bottom: 2px;
+    font-size: 14px;
+  }
+  .tools {
+    margin-top: 3px;
+  }
+  .tools li {
+    line-height: 1.3;
+    padding: 1px 6px;
   }
   .day-tip,
   .day-marker,
