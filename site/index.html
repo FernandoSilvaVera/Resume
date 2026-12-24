@@ -11,12 +11,12 @@
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/profile.css?v=20261224-7" />
+    <link rel="stylesheet" href="assets/css/profile.css?v=20261224-8" />
   </head>
   <body>
     <a
       class="download"
-      href="cv/Fernando-Silva-Vera-CV.pdf?v=20261224-7"
+      href="cv/Fernando-Silva-Vera-CV.pdf?v=20261224-8"
       download
       aria-label="Descargar CV en PDF"
       title="Descargar CV en PDF"
@@ -179,10 +179,7 @@
                   />
                   <path d="M211 255L250 322L211 388M335 388H433" fill="none" stroke="white" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-                <div>
-                  <b>Codex Cloud</b>
-                  <p>Ver proyecto</p>
-                </div>
+                <b>Codex Cloud</b>
               </a>
             </div>
             <div class="group" id="stack">
@@ -220,6 +217,16 @@
             <p class="bio" id="about">
               Más de 10 años desarrollando software. Lidero un equipo técnico y construyo productos con IA.
             </p>
+            <a class="contributions" href="https://github.com/FernandoSilvaVera" aria-label="39.069 contribuciones en GitHub en el último año, hasta el 24 de diciembre de 2026">
+              <strong>39.069 contribuciones en el último año</strong>
+              <div class="calendar">
+                <img src="assets/img/contributions.svg" width="562" height="89" alt="" />
+                <div class="calendar-footer">
+                  <span>GitHub · 24 dic 2026</span>
+                  <span class="scale" aria-hidden="true">Menos <i></i><i></i><i></i><i></i><i></i> Más</span>
+                </div>
+              </div>
+            </a>
             <section id="experience">
               <h2>Experiencia profesional</h2>
               <div class="timeline">
@@ -228,59 +235,89 @@
                     <h3>Technical Lead y Full Stack Developer</h3>
                     <span class="dates">Jul 2025 – hoy</span>
                   </div>
-                  <div class="sector">Synapsale · SaaS B2B</div>
+                  <div class="sector">
+                    <span>Synapsale · SaaS B2B</span>
+                    <span class="tools">Laravel · React · OpenAI API</span>
+                  </div>
                   <p>
                     Lidero a tres desarrolladores. Diseñé una plataforma de ventas y automaticé el seguimiento por
                     correo, chat y LinkedIn.
                   </p>
-                  <div class="tools">Laravel · React · OpenAI API</div>
                 </article>
                 <article>
                   <div class="job">
                     <h3>Full Stack Developer .NET / PHP</h3>
                     <span class="dates">Jun 2018 – jun 2025</span>
                   </div>
-                  <div class="sector">Imaweb / NextLane · Automoción</div>
+                  <div class="sector">
+                    <span>Imaweb / NextLane · Automoción</span>
+                    <span class="tools">.NET · SQL Server · Azure</span>
+                  </div>
                   <p>
                     Desarrollé APIs y microservicios en .NET. Integré servicios externos en Laravel y automaticé
                     despliegues en Azure.
                   </p>
-                  <div class="tools">.NET · SQL Server · Azure</div>
                 </article>
                 <article>
                   <div class="job">
                     <h3>Desarrollador .NET y Java</h3>
                     <span class="dates">Jun 2015 – jun 2018</span>
                   </div>
-                  <div class="sector">Accenture España · Consultoría tecnológica</div>
+                  <div class="sector">
+                    <span>Accenture España · Consultoría tecnológica</span>
+                    <span class="tools">.NET · Java · APIs REST</span>
+                  </div>
                   <p>
                     Integré sistemas de transporte, investigué incidencias en producción y validé las correcciones
                     con soporte.
                   </p>
-                  <div class="tools">.NET · Java · APIs REST</div>
                 </article>
               </div>
             </section>
             <section id="projects">
-              <h2 id="ia">Proyectos personales</h2>
+              <h2 id="ia">Experiencia personal</h2>
               <div class="timeline">
                 <article id="codex-cloud">
-                  <div class="job"><h3>Codex Cloud</h3></div>
-                  <p>
-                    Cada agente de IA trabaja en un navegador aislado y conserva su sesión. La plataforma se integra
-                    con Jira, Airtable y Redmine.
-                  </p>
-                  <div class="tools">OpenAI Codex · MCP · Git · Docker</div>
+                  <div class="job">
+                    <h3>Codex Cloud</h3>
+                    <span class="tools">Go · Vue · MCP · Docker</span>
+                  </div>
+                  <p>Con CodexMobileControl gestiono agentes de IA en navegadores aislados e integro Jira, Airtable y Redmine.</p>
                 </article>
                 <article>
-                  <div class="job"><h3>Agentes para empresas</h3></div>
+                  <div class="job">
+                    <h3>Agentes para empresas</h3>
+                    <span class="tools">MCP · OAuth · Laravel</span>
+                  </div>
                   <p>Permisos y datos aislados por cliente.</p>
-                  <div class="tools">MCP · OAuth · Laravel</div>
                 </article>
                 <article>
-                  <div class="job"><h3>Reservas y pagos</h3></div>
+                  <div class="job">
+                    <h3>Reservas y pagos</h3>
+                    <span class="tools">ASP.NET Core · Vue · SQL</span>
+                  </div>
                   <p>Gestión de disponibilidad, clientes y cobros.</p>
-                  <div class="tools">ASP.NET Core · Vue · SQL</div>
+                </article>
+                <article>
+                  <div class="job">
+                    <h3><a href="https://github.com/FernandoSilvaVera/Trackime">Trackime</a></h3>
+                    <span class="tools">PHP · Laravel</span>
+                  </div>
+                  <p>Catálogo de anime con listas de series pendientes y terminadas.</p>
+                </article>
+                <article>
+                  <div class="job">
+                    <h3><a href="https://github.com/FernandoSilvaVera/Snake-C">Snake-C</a></h3>
+                    <span class="tools">C++ · ncurses</span>
+                  </div>
+                  <p>Juego de la serpiente en terminal con detección de colisiones.</p>
+                </article>
+                <article>
+                  <div class="job">
+                    <h3><a href="https://github.com/FernandoSilvaVera/Tetris-C">Tetris-C</a></h3>
+                    <span class="tools">C++ · ncurses</span>
+                  </div>
+                  <p>Juego de bloques en terminal con rotación de piezas y borrado de líneas.</p>
                 </article>
               </div>
             </section>
