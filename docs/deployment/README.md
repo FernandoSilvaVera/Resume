@@ -12,7 +12,7 @@ flowchart LR
 ## Local release
 
 1. Use a clean checkout of the reviewed commit. Install development tools with `npm ci` and `npx playwright install chromium`. Alternatively set `CHROME_PATH`. For activity hints, install PyMuPDF in a Python virtual environment.
-2. Run `npm run verify`. Rebuild preview CSS with `npm run styles` and check the source diff.
+2. Run `npm run verify` and `npm run test:pdf`. Rebuild preview CSS with `npm run styles` and check the source diff.
 3. Run `npm run pdf:site`. Confirm every design and palette has an A4 PDF, links resolve and the activity count matches the profile. A fresh `npm run build:site` alone offers native printing until all downloads exist.
 4. Publish only the validated contents of `site/` for the reference. For other users publish `public/`. Preserve unrelated server files. Check the live preview, links and downloads. Keep the previous release for rollback.
 

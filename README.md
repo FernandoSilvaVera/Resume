@@ -13,8 +13,8 @@ With Node 22, run `npm run cv:init`, edit `profiles/local/cv.json` and run `npm 
 | `profiles/` | Reference data and ignored local profiles |
 | `src/` | CV modules and unit tests |
 | `tools/` | Local server and build commands |
-| `tests/` | Cross-module and visual evidence |
+| `tests/` | Integration, browser and PDF checks |
 | `public/` | Generated local site |
 | `site/`, `starter/` | Reference build and portable export |
 
-[Setup and PDF](docs/development/setup.md) · [Project guide](docs/README.md) · [Contributing](docs/development/workflow.md) · [License](LICENSE)
+[Setup and PDF](docs/development/setup.md) · [Project guide](docs/README.md) · [Testing](docs/testing/README.md) · [Contributing](docs/development/workflow.md) · [License](LICENSE)

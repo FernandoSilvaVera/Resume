@@ -18,7 +18,7 @@
     "test:integration": "node --test \"tests/integration/*.test.js\"",
     "verify": "npm test && npm run test:integration && npm run test:browser",
     "test:starter": "node --test tests/integration/starter.test.js",
-    "test:pdf": "python3 -B -m unittest discover -s tests/pdf"
+    "test:pdf": "python3 -B -m unittest discover -s tests/pdf && node --test \"tests/pdf/*.test.js\""
   },
   "description": "Static CV builder with portable profiles, designs and palettes",
   "keywords": [

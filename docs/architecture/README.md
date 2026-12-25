@@ -32,3 +32,5 @@ flowchart LR
 | [Export](../../src/export/) | Portable source manifest |
 
 [Profile contract](profiles.md) · [Rendering](renderer.md) · [Catalogs](catalog.md) · [PDF](pdf.md) · [Export](export.md)
+
+[Testing architecture](../testing/README.md) · [Release process](../deployment/README.md)
