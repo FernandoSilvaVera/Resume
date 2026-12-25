@@ -17,14 +17,14 @@ const resources = {
   "src/web/resume/pagination.js": "assets/js/pagination.js",
 };
 
-function renderProfile(profile, folder, pdf, activity) {
+function renderProfile({ profile, activity, source }, folder, pdf) {
   const image = file => {
     const bytes = readImage(folder, file);
     const ext = path.extname(file).toLowerCase().slice(1);
     const type = { jpg: "jpeg", svg: "svg+xml" }[ext] || ext;
     return "data:image/" + type + ";base64," + bytes.toString("base64");
   };
-  const page = render(profile, { image, contributions: activity, pdf });
+  const page = render(profile, { image, contributions: activity, pdf, publicMarkdownUrl: source.publicMarkdownUrl });
   const icon = "images/favicon.svg";
   if (fs.existsSync(path.join(folder, icon))) page.favicon = readImage(folder, icon);
   return page;
@@ -68,12 +68,13 @@ function checkDestination(folder, { record = false } = {}) {
 function build(owner = false, checkOnly = false) {
   const { folder, file } = select();
   const output = owner ? site : path.join(root, "public");
-  const { profile, activity } = load({ folder, file });
+  const composition = load({ folder, file });
+  const { profile } = composition;
   if (owner && !profile.pdf) profile.pdf = "CV.pdf";
   const names = downloadFiles(owner ? profile.pdf : "CV.pdf");
   const downloads = names.map(name => path.join(output, name));
   const available = owner && downloads.every(file => fs.existsSync(file));
-  const page = renderProfile(profile, folder, available ? profile.pdf : "", activity);
+  const page = renderProfile(composition, folder, available ? profile.pdf : "");
   if (checkOnly) return console.log("Profile validated.");
   if (owner) checkDestination(folder, { record: true });
   fs.mkdirSync(output, { recursive: true });

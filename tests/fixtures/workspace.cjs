@@ -58,7 +58,7 @@ function compose(root, folder = path.join(root, "tests/fixtures"), profile = exa
   });
 }
 
-function buildLongProfile(root, counts) {
+function buildLongProfile(root, counts, metadata) {
   const dir = path.resolve(root, "../long-profile");
   fs.mkdirSync(dir);
   const ids = Array.from({ length: 25 }, (_, i) => "job-" + i);
@@ -68,7 +68,7 @@ function buildLongProfile(root, counts) {
   profile.sections = [work, profile.sections[2]];
   const prose = work.items.map(item => item.title + "\n" + item.description).join("\n\n");
   fs.writeFileSync(path.join(dir, "CV.md"), "# Alex Rivera\n\n" + prose);
-  compose(root, dir, profile, counts && { start: "2025-01-05", counts });
+  compose(root, dir, profile, counts && { start: "2025-01-05", counts }, metadata);
   run(root, "tools/build.js", "--profile", dir);
   return ids;
 }

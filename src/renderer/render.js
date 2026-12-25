@@ -46,11 +46,24 @@ function group(label, body, cls = "", id = "") {
 </div>`;
 }
 
-function sidebar(profile, labels) {
+function markdownLink(url, labels) {
+  if (url === undefined) return { alternate: "", contact: "" };
+  const target = typeof url === "string" && URL.canParse(url) && new URL(url);
+  if (!target || target.protocol !== "https:" || target.username || target.password ||
+      target.search || target.hash || /\s/.test(url)) {
+    throw new Error("Expected a public Markdown HTTPS URL without credentials, query or fragment.");
+  }
+  const alternate = `<link rel="alternate" type="text/markdown" href="${text(target.href)}" title="${labels.markdown}" />`;
+  const caption = `<span class="agent-screen">${labels.agentQuestion}<b>${labels.markdown} ↗</b></span>`
+    + `<span class="agent-print">${labels.agentPrint}</span>`;
+  return { alternate, contact: link(target.href, icon("terminal") + caption, "agent-link") };
+}
+
+function sidebar(profile, labels, agentLink) {
   const { contacts = [], highlights = [], skills = [], education, school, languages } = profile;
   const contactLinks = contacts
     .map((item) => link(item.url, icon(item.icon) + text(item.text)))
-    .join("");
+    .join("") + agentLink;
   const badges = highlights.map((item) => {
     const title = `<b>${text(item.title)}</b>`;
     const detail = item.detail ? `<div>${title}<p>${text(item.detail)}</p></div>` : title;
@@ -125,7 +138,7 @@ function linkTitle(item) {
   return item.url ? link(item.url, text(item.title)) : text(item.title);
 }
 
-function render(profile, { image, contributions, pdf = "" } = {}) {
+function render(profile, { image, contributions, pdf = "", publicMarkdownUrl } = {}) {
   require("../core/profile").validate(profile);
   const { name, role, specialty, photo, summary, design = "actual", color = "" } = profile;
   if (pdf && !/^[a-zA-Z0-9_-]+\.pdf$/.test(pdf)) throw new Error("Invalid PDF filename");
@@ -139,10 +152,12 @@ function render(profile, { image, contributions, pdf = "" } = {}) {
   // Profiles created before locale support use Spanish labels.
   const locale = profile.locale ?? "es";
   const labels = require("./labels.json")[locale];
+  const markdown = markdownLink(publicMarkdownUrl, labels);
   const options = { ...labels, locale, design, color, pdf };
   const page = template("profile.html", {
     ...options,
-    ...sidebar(profile, labels),
+    alternate: markdown.alternate,
+    ...sidebar(profile, labels, markdown.contact),
     title: text(name + " | " + role + (specialty ? " · " + specialty : "")),
     name: text(name),
     role: text(role),
