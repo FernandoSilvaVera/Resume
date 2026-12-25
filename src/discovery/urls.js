@@ -24,4 +24,4 @@ function publicLinks({ publicMarkdownUrl, publicSiteUrl, publishMarkdown, public
   };
 }
 
-module.exports = { publicLinks };
+module.exports = { publicLinks, publicUrl };

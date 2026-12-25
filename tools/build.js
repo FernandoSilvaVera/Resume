@@ -27,9 +27,9 @@ function renderProfile({ profile, activity, source }, folder, pdf) {
     const type = { jpg: "jpeg", svg: "svg+xml" }[ext] || ext;
     return "data:image/" + type + ";base64," + bytes.toString("base64");
   };
-  const { publicMarkdownUrl, publicSiteUrl, publishMarkdown, publicRepositoryUrl } = source;
+  const { publicMarkdownUrl, publicSiteUrl, publishMarkdown, publicProfiles, publicRepositoryUrl } = source;
   const page = render(profile, {
-    image, contributions: activity, pdf, publicMarkdownUrl, publicSiteUrl, publishMarkdown, publicRepositoryUrl,
+    image, contributions: activity, pdf, publicMarkdownUrl, publicSiteUrl, publishMarkdown, publicProfiles, publicRepositoryUrl,
   });
   const icon = "images/favicon.svg";
   if (fs.existsSync(path.join(folder, icon))) page.favicon = readImage(folder, icon);
