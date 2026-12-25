@@ -6,3 +6,4 @@ node_modules
 /profiles/local/
 # Keep old private files out of commits even after migration.
 /profile/
+/.env
