@@ -5,7 +5,7 @@ const { render } = require("../src/renderer/render");
 const { versionLinks } = require("../src/core/assets");
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "site");
-const { select, readData, load } = require("../src/sources/profile");
+const { select, readImage, load } = require("../src/sources/profile");
 
 const resources = {
   "src/web/preview/preview.js": "assets/js/preview.js",
@@ -17,22 +17,17 @@ const resources = {
   "src/web/resume/pagination.js": "assets/js/pagination.js",
 };
 
-function renderProfile(profile, folder, owner, pdf, activity) {
-  const image = (file) => {
-    const ext = path.extname(file).toLowerCase();
-    const type = { ".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg", ".webp": "webp", ".svg": "svg+xml" }[
-      ext
-    ];
-    if (!type) throw new Error("Invalid image format");
-    if (owner && fs.existsSync(path.join(folder, "static", file))) {
-      if (!/^assets\/img\/[a-zA-Z0-9._/-]+$/.test(file) || file.includes(".."))
-        throw new Error("Invalid image " + file);
-      return file;
-    }
-    const name = fs.existsSync(path.resolve(folder, file)) ? file : path.join("static", file);
-    return "data:image/" + type + ";base64," + readData(folder, name).toString("base64");
+function renderProfile(profile, folder, pdf, activity) {
+  const image = file => {
+    const bytes = readImage(folder, file);
+    const ext = path.extname(file).toLowerCase().slice(1);
+    const type = { jpg: "jpeg", svg: "svg+xml" }[ext] || ext;
+    return "data:image/" + type + ";base64," + bytes.toString("base64");
   };
-  return render(profile, { image, contributions: activity, pdf });
+  const page = render(profile, { image, contributions: activity, pdf });
+  const icon = "images/favicon.svg";
+  if (fs.existsSync(path.join(folder, icon))) page.favicon = readImage(folder, icon);
+  return page;
 }
 
 function publishAssets(output) {
@@ -76,37 +71,16 @@ function build(owner = false, checkOnly = false) {
   const { profile, activity } = load({ folder, file });
   if (owner && !profile.pdf) profile.pdf = "CV.pdf";
   const names = downloadFiles(owner ? profile.pdf : "CV.pdf");
-  const downloads = new Set(names.map(name => path.join(output, name)));
-  const available = owner && [...downloads].every(file => fs.existsSync(file));
-  const page = renderProfile(profile, folder, owner, available ? profile.pdf : "", activity);
+  const downloads = names.map(name => path.join(output, name));
+  const available = owner && downloads.every(file => fs.existsSync(file));
+  const page = renderProfile(profile, folder, available ? profile.pdf : "", activity);
   if (checkOnly) return console.log("Profile validated.");
   if (owner) checkDestination(folder, { record: true });
   fs.mkdirSync(output, { recursive: true });
-  if (owner) {
-    // Preserve downloads when rebuilding static resources after a PDF run.
-    const assets = path.join(folder, "static");
-    if (fs.existsSync(assets)) fs.cpSync(assets, site, {
-      recursive: true,
-      filter: (_, dest) => !downloads.has(dest) || !fs.existsSync(dest),
-    });
-    if (!fs.existsSync(path.join(assets, "favicon.svg"))) {
-      fs.writeFileSync(path.join(site, "favicon.svg"), page.favicon);
-    }
-    const versions = path.join(folder, "versions.html");
-    if (fs.existsSync(versions)) {
-      fs.mkdirSync(path.join(site, "cv"), { recursive: true });
-      const template = fs.readFileSync(versions, "utf8");
-      if (!template.includes("{{primaryLink}}")) {
-        throw new Error("Place {{primaryLink}} inside the primary anchor in versions.html and provide its label.");
-      }
-      const link = available ? `href="${profile.pdf}" download` : 'href="../"';
-      const archive = template.replaceAll("{{primaryLink}}", link);
-      fs.writeFileSync(path.join(site, "cv/index.html"), versionLinks(path.join(site, "cv"), archive));
-    }
-  } else {
+  if (!owner) {
     for (const file of downloads) fs.rmSync(file, { force: true });
-    fs.writeFileSync(path.join(output, "favicon.svg"), page.favicon);
   }
+  fs.writeFileSync(path.join(output, "favicon.svg"), page.favicon);
   publishAssets(output);
   publishPages(output, page, available ? names : []);
   console.log("Generated " + path.relative(root, output) + "/index.html");

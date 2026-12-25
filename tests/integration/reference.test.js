@@ -4,49 +4,56 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { workspace, run } = require("../fixtures/workspace.cjs");
 
-test("a second site build preserves generated PDFs but refreshes static downloads", t => {
+test("both builds use only selected images and the optional favicon", t => {
   const root = workspace(t);
   const fixture = path.resolve(root, "../demo");
-  fs.mkdirSync(path.join(fixture, "static/cv/designs"), { recursive: true });
+  const icon = '<svg xmlns="http://www.w3.org/2000/svg"><title>AE</title></svg>';
+  fs.mkdirSync(path.join(fixture, "images"), { recursive: true });
+  fs.mkdirSync(path.join(fixture, "static"));
+  fs.writeFileSync(path.join(fixture, "CV.md"), "# Alex\n- role: Developer\n- photo: images/avatar.svg\n");
+  fs.writeFileSync(path.join(fixture, "images/avatar.svg"), icon);
+  fs.writeFileSync(path.join(fixture, "images/favicon.svg"), icon);
+  fs.writeFileSync(path.join(fixture, "images/private.svg"), "private");
+  fs.writeFileSync(path.join(fixture, "static/extra.pdf"), "private");
+  for (const [dir, args] of [["public", []], ["site", ["--owner"]]]) {
+    run(root, "tools/build.js", "--profile", fixture, ...args);
+    const output = path.join(root, dir);
+    const html = fs.readFileSync(path.join(output, "index.html"), "utf8");
+    assert(html.includes("data:image/svg+xml;base64," + Buffer.from(icon).toString("base64")));
+    assert.equal(fs.readFileSync(path.join(output, "favicon.svg"), "utf8"), icon);
+    assert(!fs.existsSync(path.join(output, "extra.pdf")));
+    assert(!fs.existsSync(path.join(output, "images")));
+    assert(!fs.existsSync(path.join(output, "cv/index.html")));
+  }
+});
+
+test("validation rejects images outside images/ before publishing", t => {
+  const root = workspace(t);
+  const fixture = path.join(root, "tests/fixtures");
+  fs.mkdirSync(path.join(fixture, "images"));
+  fs.writeFileSync(path.join(fixture, "other.svg"), "private");
+  fs.symlinkSync("../other.svg", path.join(fixture, "images/alias.svg"));
+  for (const file of ["other.svg", "images/../other.svg", "images/alias.svg", "images/x.html"]) {
+    fs.writeFileSync(path.join(fixture, "CV.md"), "# Alex\n- role: Developer\n- photo: " + file);
+    assert.throws(() => run(root, "tools/build.js", "--validate", "--profile", fixture), /Invalid image/);
+  }
+  assert(!fs.existsSync(path.join(root, "public")));
+});
+
+test("rebuilds preserve generated PDFs and guard the release destination", t => {
+  const root = workspace(t);
+  const fixture = path.resolve(root, "../demo");
+  fs.mkdirSync(fixture);
   fs.writeFileSync(path.join(fixture, "CV.md"), "# Alex Example\n- role: Developer\n- pdf: Example.pdf\n");
-  const files = ["Example.pdf", "designs/tecnico-azul.pdf", "guide.pdf"];
-  for (const file of files) fs.writeFileSync(path.join(fixture, "static/cv", file), "seed");
   const build = () => run(root, "tools/build.js", "--owner", "--profile", fixture);
   build();
-  for (const file of files) {
-    const output = path.join(root, "site/cv", file);
-    assert.equal(fs.readFileSync(output, "utf8"), "seed");
-    fs.writeFileSync(output, "rendered");
-  }
+  fs.mkdirSync(path.join(root, "site/cv"));
+  fs.writeFileSync(path.join(root, "site/cv/Example.pdf"), "rendered");
   build();
-  for (const file of files) {
-    assert.equal(fs.readFileSync(path.join(root, "site/cv", file), "utf8"),
-      file === "guide.pdf" ? "seed" : "rendered");
-  }
+  assert.match(fs.readFileSync(path.join(root, "site/index.html"), "utf8"), /data-pdf=""/);
   fs.writeFileSync(path.join(root, ".env"), "RESUME_LOCAL_PATH=tests/fixtures");
   assert.throws(() => run(root, "tools/build.js", "--owner"), /before switching release profiles/);
   assert.throws(() => run(root, "tools/ci/check-site.js"), /before switching release profiles/);
   assert.equal(fs.readFileSync(path.join(root, ".site-source"), "utf8"), fs.realpathSync(fixture));
   assert.equal(fs.readFileSync(path.join(root, "site/cv/Example.pdf"), "utf8"), "rendered");
-});
-
-test("edition templates own their labels and link to available downloads", t => {
-  const root = workspace(t);
-  const profile = path.join(root, "tests/fixtures");
-  const build = () => run(root, "tools/build.js", "--owner", "--profile", profile);
-  const archive = () => fs.readFileSync(path.join(root, "site/cv/index.html"), "utf8");
-  fs.writeFileSync(path.join(profile, "versions.html"),
-    '<a {{primaryLink}}>My edition</a><a href="older.pdf">Archive</a><a href="https://example.org/cv.pdf">External</a>');
-  fs.mkdirSync(path.join(profile, "static/cv"), { recursive: true });
-  fs.writeFileSync(path.join(profile, "static/cv/older.pdf"), "archive");
-  build();
-  assert(archive().includes('<a href="../">My edition</a>'));
-  assert.match(archive(), /href="older\.pdf\?v=[0-9a-f]{12}"/);
-  assert(archive().includes('href="https://example.org/cv.pdf"'));
-  fs.mkdirSync(path.join(root, "site/cv/designs"), { recursive: true });
-  for (const name of require("../../tools/build").downloadFiles("CV.pdf")) {
-    fs.writeFileSync(path.join(root, "site", name), "current");
-  }
-  build();
-  assert.match(archive(), /<a href="CV\.pdf\?v=[0-9a-f]{12}" download>My edition<\/a>/);
 });
