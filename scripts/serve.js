@@ -1,0 +1,31 @@
+// Servir únicamente la carpeta generada y solo en la máquina local.
+const fs = require("node:fs");
+const http = require("node:http");
+const path = require("node:path");
+const root = fs.realpathSync(path.resolve(__dirname, "../public"));
+const types = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
+  ".pdf": "application/pdf",
+};
+const port = Number(process.env.PORT || 8080);
+http
+  .createServer((req, res) => {
+    try {
+      const url = new URL(req.url, "http://127.0.0.1");
+      const file = fs.realpathSync(
+        path.join(root, decodeURIComponent(url.pathname === "/" ? "index.html" : url.pathname)),
+      );
+      const mime = types[path.extname(file)];
+      if (!file.startsWith(root + path.sep) || !mime || !fs.statSync(file).isFile()) throw new Error();
+      res.writeHead(200, { "Content-Type": mime, "Cache-Control": "no-store" });
+      fs.createReadStream(file).pipe(res);
+    } catch {
+      res.writeHead(404);
+      res.end("Archivo no encontrado");
+    }
+  })
+  .listen(port, "127.0.0.1", () => console.log("http://127.0.0.1:" + port + "/"));

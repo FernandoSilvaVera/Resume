@@ -13,14 +13,6 @@
   --photo-size: 126px;
   --photo-top: 36px;
   --photo-gap: 20px;
-  --ink: #172f2c;
-  --green: #123d36;
-  --mid: #166753;
-  --sage: #eff5f3;
-  --mint: #a7d9c9;
-  --line: #d7e3df;
-  --soft: #526963;
-  --body: #374b48;
   --secondary: 12px;
   --text: 13px;
   --title: 15px;
@@ -36,7 +28,7 @@ body {
     sans-serif;
   letter-spacing: -0.08px;
   color: var(--ink);
-  background: #edf2f0;
+  background: var(--canvas);
 }
 a {
   color: inherit;
@@ -78,11 +70,11 @@ b {
   height: 48px;
   border-radius: 50%;
   color: white;
-  background: var(--green);
+  background: var(--surface);
   box-shadow: 0 4px 14px #082f2838;
 }
 .download:hover {
-  background: var(--mid);
+  background: var(--accent);
 }
 .sheet {
   max-width: var(--page-width);
@@ -95,7 +87,7 @@ b {
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   min-height: var(--page-height);
   align-items: start;
-  background: linear-gradient(to right, var(--green) var(--sidebar-width), transparent var(--sidebar-width));
+  background: linear-gradient(to right, var(--surface) var(--sidebar-width), transparent var(--sidebar-width));
 }
 main.measuring {
   width: var(--page-width);
@@ -105,7 +97,7 @@ main.measuring {
   height: var(--page-height);
 }
 aside {
-  background: var(--green);
+  background: var(--surface);
   color: white;
   padding: var(--photo-top) 21px 28px;
 }
@@ -133,10 +125,10 @@ aside {
 }
 aside .cap,
 aside .icon {
-  color: var(--mint);
+  color: var(--light);
 }
 aside p {
-  color: #e0ece9;
+  color: var(--muted);
 }
 .group + .group,
 .group + .sidebar-details {
@@ -176,7 +168,7 @@ aside p {
 }
 .cert p,
 aside .muted {
-  color: #c1d9d3;
+  color: var(--muted2);
   font-size: var(--secondary);
 }
 .skills > div + div {
@@ -195,14 +187,14 @@ aside .muted {
   line-height: 1.15;
 }
 .name span {
-  color: var(--mid);
+  color: var(--accent);
 }
 .role {
   margin-top: 6px;
   font-size: 16px;
   font-weight: 550;
   letter-spacing: -0.02em;
-  color: var(--mid);
+  color: var(--accent);
 }
 .role em {
   font-style: normal;
@@ -229,7 +221,7 @@ h2 {
 h2 .icon {
   width: 21px;
   height: 21px;
-  color: var(--mid);
+  color: var(--accent);
   margin-right: -6px;
 }
 .freelance {
@@ -244,7 +236,7 @@ h2 .icon {
   text-align: center;
   font-size: 10px;
   border-radius: 4px;
-  background: var(--sage);
+  background: var(--tint);
 }
 h2::after {
   content: "";
@@ -277,7 +269,7 @@ h3 {
 }
 .company,
 .employer h3 {
-  color: var(--mid);
+  color: var(--accent);
   font-size: 13px;
   line-height: 1.3;
   font-weight: 620;
@@ -338,8 +330,8 @@ h3 {
   align-items: center;
   gap: 4px;
   white-space: nowrap;
-  background: var(--sage);
-  color: var(--mid);
+  background: var(--tint);
+  color: var(--accent);
   border-radius: 4px;
   font-size: 11px;
   font-weight: 500;
@@ -361,7 +353,7 @@ h3 {
   line-height: 1.4;
   gap: 5px;
   background: none;
-  color: #e0ece9;
+  color: var(--muted);
   padding: 0;
   font-size: 12px;
   font-weight: 450;
@@ -375,7 +367,7 @@ h3 {
 }
 .employer a {
   text-decoration: underline;
-  text-decoration-color: #9ebbb3;
+  text-decoration-color: var(--edge);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
@@ -391,10 +383,10 @@ h3 {
 .calendar {
   margin-top: 8px;
   padding: 10px 11px 8px;
-  background: #f6f9f8;
+  background: color-mix(in srgb, var(--tint) 55%, white);
   border-radius: 6px;
 }
-.calendar img {
+.calendar img, .calendar-art {
   display: block;
   width: 100%;
   height: auto;
@@ -406,7 +398,7 @@ h3 {
   user-select: none;
 }
 .calendar-grid:focus-visible {
-  outline: 2px solid var(--mid);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 .day-marker,
@@ -452,8 +444,8 @@ h3 {
   height: 44px;
   border: 0;
   border-radius: 8px;
-  background: var(--sage);
-  color: var(--green);
+  background: var(--tint);
+  color: var(--surface);
   font: inherit;
   font-size: 25px;
 }
@@ -478,12 +470,12 @@ h3 {
   width: 9px;
   height: 9px;
   border-radius: 2px;
-  background: #e5edea;
+  background: var(--scale0);
 }
-.scale i:nth-child(2) { background: #bde3d5; }
-.scale i:nth-child(3) { background: #75c1a8; }
-.scale i:nth-child(4) { background: #339577; }
-.scale i:nth-child(5) { background: #115b49; }
+.scale i:nth-child(2) { background: var(--scale1); }
+.scale i:nth-child(3) { background: var(--scale2); }
+.scale i:nth-child(4) { background: var(--scale3); }
+.scale i:nth-child(5) { background: var(--scale4); }
 /* La vista estrecha adapta la lectura tras calcular los cortes en A4. */
 @media screen {
   main:not(.measuring) {
@@ -558,7 +550,7 @@ h3 {
     display: grid;
     place-items: center;
     border-radius: 0;
-    background: var(--green);
+    background: var(--surface);
     padding-left: 16px;
   }
   .pic img {
@@ -569,7 +561,7 @@ h3 {
   header {
     grid-area: 1/2;
     color: white;
-    background: var(--green);
+    background: var(--surface);
     padding: 26px 14px;
   }
   .name {
@@ -577,7 +569,7 @@ h3 {
   }
   .name span,
   .role {
-    color: var(--mint);
+    color: var(--light);
   }
   .role {
     font-size: 14px;
@@ -591,13 +583,13 @@ h3 {
     grid-column: 1/-1;
   }
   .group {
-    background: var(--sage);
+    background: var(--tint);
     color: var(--ink);
     padding: 18px 22px;
     order: 5;
   }
   .group:not(.contacts, .distinction) .cap {
-    color: var(--mid);
+    color: var(--accent);
   }
   .group:not(.distinction) p {
     color: var(--body);
@@ -609,7 +601,7 @@ h3 {
   .distinction,
   .contacts {
     order: 0;
-    background: var(--green);
+    background: var(--surface);
     color: white;
   }
   .group + .distinction {
@@ -724,7 +716,7 @@ h3 {
     -webkit-print-color-adjust: exact;
   }
   body {
-    background: linear-gradient(to right, var(--green) var(--sidebar-width), white var(--sidebar-width));
+    background: linear-gradient(to right, var(--surface) var(--sidebar-width), white var(--sidebar-width));
   }
   .sheet + .sheet {
     break-before: page;
@@ -745,4 +737,19 @@ h3 {
     margin: 0;
     box-shadow: none;
   }
+}
+
+.pic .initials {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  background: var(--panel);
+  font-size: 32px;
+  font-weight: 650;
+}
+.sidebar-details:empty { display: none; }
+@container cv (max-width: 830px) {
+  .pic .initials { width: 60px; height: 60px; border-radius: 50%; font-size: 22px; }
 }

@@ -1,0 +1,67 @@
+const { chromium } = require("playwright");
+const fs = require("node:fs");
+const path = require("node:path");
+const os = require("node:os");
+const { execFileSync } = require("node:child_process");
+const { pathToFileURL } = require("node:url");
+const { designs, colors, resolve } = require("../site/assets/js/appearance");
+const owner = process.argv.includes("--owner");
+const site = path.resolve(__dirname, owner ? "../site" : "../public");
+const pdf = owner ? require(path.join(__dirname, "../profiles", require("../package.json").siteProfile)).pdf : "CV.pdf";
+const html = path.join(site, "index.html");
+
+async function build() {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "cv-"));
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH,
+  });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 1280, height: 940 },
+    });
+    const raw = path.join(temp, "raw.pdf");
+    for (const design of Object.keys(designs)) {
+      for (const color of colors) {
+        const params = new URLSearchParams({ design, color });
+        const file = path.join(site, resolve(params, { pdf }).pdf);
+        const url = pathToFileURL(html);
+        url.search = params;
+        await page.goto(url.href);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForSelector(".sheet");
+        const count = await page.locator(".sheet").count();
+        await page.pdf({
+          path: raw,
+          printBackground: true,
+          preferCSSPageSize: true,
+        });
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        if (await page.locator(".calendar-grid").count())
+          execFileSync("python3", [
+            path.join(__dirname, "pdf-calendar.py"),
+            raw,
+            path.join(temp, "cv.pdf"),
+            html,
+          ]);
+        else fs.copyFileSync(raw, path.join(temp, "cv.pdf"));
+        fs.copyFileSync(path.join(temp, "cv.pdf"), file);
+        console.log(design, color, count);
+      }
+    }
+    if (!owner)
+      for (const name of ["index.html", "comparar.html"]) {
+        const entry = path.join(site, name);
+        fs.writeFileSync(
+          entry,
+          fs.readFileSync(entry, "utf8").replace('data-pdf=""', 'data-pdf="CV.pdf"'),
+        );
+      }
+  } finally {
+    await browser.close();
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+}
+build().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});

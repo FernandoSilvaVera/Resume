@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" data-default-design="{{design}}" data-default-color="{{color}}" data-pdf="{{pdf}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta name="description" content="{{description}}" />
+    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/profile.css?v=20" />
+    <link rel="stylesheet" href="assets/css/colors.css?v=20" />
+    <script src="assets/js/appearance.js?v=20"></script>
+    <script defer src="assets/js/contributions.js?v=20"></script>
+    <script defer src="assets/js/pagination.js?v=20"></script>
+  </head>
+  <body>
+    <!-- Iconos de Simple Icons (CC0), Devicon y diseños propios.
+         https://github.com/devicons/devicon
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+    -->
+    <svg id="cv-icons" width="0" height="0" aria-hidden="true" focusable="false">
+    </svg>
+    <a
+      class="download"
+      href="cv/{{pdf}}"
+      download
+      aria-label="Descargar CV en PDF"
+      title="Descargar CV en PDF"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="24"
+        height="24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+      </svg>
+    </a>
+    <main>
+      <section class="sheet" id="perfil" aria-label="Trayectoria profesional">
+        <div class="columns">
+          <aside>
+            <div class="pic">{{portrait}}</div>
+            {{contacts}}
+            {{highlights}}
+            <div class="sidebar-details">
+              {{details}}
+            </div>
+          </aside>
+          <div class="right">
+            <header>
+              <h1 class="name">{{name}}<span aria-hidden="true">.</span></h1>
+              <div class="role">{{role}}{{specialty}}</div>
+            </header>
+            <p class="bio" id="about">{{summary}}</p>
+            {{calendar}}
+            {{sections}}
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

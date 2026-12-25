@@ -1,0 +1,64 @@
+// Las claves estables son las que se pueden compartir por URL.
+(() => {
+    const designs = {
+        actual: { color: "verde" },
+        compacto: { color: "verde", css: "compacto.css" },
+        editorial: { color: "burdeos", css: "editorial.css" },
+        tecnico: { color: "azul", css: "tecnico.css" },
+        panoramico: { color: "violeta", css: "panoramico.css", header: true },
+    };
+    const colors = ["verde", "burdeos", "azul", "violeta"];
+
+    const defaults = typeof document === "undefined" ? {} : document.documentElement.dataset;
+    function resolve(search, config = defaults) {
+        const params = new URLSearchParams(search);
+        const key = params.get("design");
+        const fallback = Object.hasOwn(designs, config.defaultDesign) ? config.defaultDesign : "actual";
+        const design = Object.hasOwn(designs, key) ? key : fallback;
+        const requested = params.get("color");
+        const preset = design === fallback && colors.includes(config.defaultColor)
+            ? config.defaultColor : designs[design].color;
+        const color = colors.includes(requested) ? requested : preset;
+        const pdf = design === "actual" && color === "verde"
+            ? "cv/" + (config.pdf || "CV.pdf")
+            : "cv/designs/" + design + "-" + color + ".pdf";
+        return { design, color, pdf, css: designs[design].css, header: !!designs[design].header };
+    }
+
+    if (typeof document === "undefined") {
+        module.exports = { designs, colors, resolve };
+        return;
+    }
+    if (document.currentScript?.hasAttribute("data-catalog")) {
+        window.CVAppearance = { designs, colors, resolve };
+        return;
+    }
+    const current = resolve(location.search);
+    const html = document.documentElement;
+    html.dataset.design = current.design;
+    html.dataset.color = current.color;
+    if (current.header) html.dataset.header = "wide";
+    if (current.css) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.setAttribute("blocking", "render");
+        link.href = "assets/css/designs/" + current.css;
+        document.head.append(link);
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+        const download = document.querySelector(".download");
+        if (!download) return;
+        if (defaults.pdf) {
+            download.href = current.pdf;
+        } else {
+            download.removeAttribute("download");
+            download.href = "#";
+            download.title = "Imprimir o guardar como PDF";
+            download.setAttribute("aria-label", download.title);
+            download.addEventListener("click", event => {
+                event.preventDefault();
+                window.print();
+            });
+        }
+    });
+})();

@@ -1,41 +1,38 @@
 {
-    "title": "Freelancer",
-    "name": "startbootstrap-freelancer",
+    "title": "Resume",
+    "siteProfile": "fernando.json",
+    "name": "resume-template",
     "version": "7.0.7",
     "scripts": {
-        "build": "npm run clean && npm run build:pug && npm run build:scss && npm run build:scripts && npm run build:assets",
+        "build": "node scripts/build-profile.js",
         "build:assets": "node scripts/build-assets.js",
         "build:pug": "node scripts/build-pug.js",
         "build:scripts": "node scripts/build-scripts.js",
         "build:scss": "node scripts/build-scss.js",
         "clean": "node scripts/clean.js",
-        "start": "npm run build && node scripts/start.js",
-        "start:debug": "npm run build && node scripts/start-debug.js"
+        "start": "npm run build && npm run serve",
+        "serve": "node scripts/serve.js",
+        "start:debug": "npm run build:legacy && node scripts/start-debug.js",
+        "build:legacy": "npm run clean && npm run build:pug && npm run build:scss && npm run build:scripts && npm run build:assets",
+        "start:legacy": "npm run build:legacy && node scripts/start.js",
+        "cv:init": "node scripts/build-profile.js --init",
+        "build:site": "node scripts/build-profile.js --owner",
+        "test": "node --test scripts/*.test.js",
+        "pdf": "npm run build && node scripts/build-presentations.js",
+        "pdf:site": "npm run build:site && node scripts/build-presentations.js --owner",
+        "starter": "node scripts/export-starter.js"
     },
-    "description": "A freelancer portfolio HTML theme for Bootstrap.",
+    "description": "Plantilla estática de currículum con diseños y colores intercambiables",
     "keywords": [
-        "css",
-        "sass",
-        "scss",
-        "html",
-        "pug",
-        "responsive",
-        "theme",
+        "resume",
+        "cv",
         "template"
     ],
-    "homepage": "https://startbootstrap.com/theme/freelancer",
-    "bugs": {
-        "url": "https://github.com/StartBootstrap/startbootstrap-freelancer/issues",
-        "email": "feedback@startbootstrap.com"
-    },
+    "homepage": "https://github.com/FernandoSilvaVera/Resume",
     "license": "MIT",
-    "author": "Start Bootstrap",
-    "contributors": [
-        "David Miller (https://davidmiller.io/)"
-    ],
     "repository": {
         "type": "git",
-        "url": "https://github.com/StartBootstrap/startbootstrap-freelancer.git"
+        "url": "git+https://github.com/FernandoSilvaVera/Resume.git"
     },
     "dependencies": {
         "bootstrap": "5.2.3"
@@ -51,5 +48,6 @@
         "sass": "1.60.0",
         "shelljs": "^0.8.5",
         "upath": "2.0.1"
-    }
+    },
+    "private": true
 }

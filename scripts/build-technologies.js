@@ -35,7 +35,7 @@ function renderTechnologies(html) {
     const items = ids.map((id) => `${indent}  <li>${renderLabel(technologies, "tech", id)}</li>`);
     return [indent + opening, ...items, indent + "</ul>"].join("\n");
   });
-  if (!icons.size || /<ul class="tools"(?![^>]* data-tech=)/.test(page)) {
+  if (/<ul class="tools"(?![^>]* data-tech=)/.test(page)) {
     throw new Error("Todas las listas de tecnologías necesitan data-tech");
   }
 
