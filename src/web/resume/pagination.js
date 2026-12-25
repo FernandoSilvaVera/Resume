@@ -39,7 +39,7 @@
     return column.getBoundingClientRect().bottom > column.parentElement.getBoundingClientRect().bottom;
   }
 
-  // Usar el ancho de la columna A4 también para la versión móvil.
+  // Measure company names at A4 width, including on mobile.
   function fitCompanyNames() {
     const names = main.querySelectorAll(".company-name");
     for (const name of names) {
@@ -60,14 +60,14 @@
     main.classList.add("measuring");
     fitCompanyNames();
 
-    // Reunir los fragmentos antes de medir de nuevo, conservando enlaces y eventos.
+    // Reassemble fragments before measuring again. Preserve links and listeners.
     for (const part of main.querySelectorAll("[data-continues]")) {
       const section = document.getElementById(part.dataset.continues);
       section.querySelector(".timeline").append(...part.querySelectorAll("article"));
       part.remove();
     }
     const sections = [...main.querySelectorAll(".right > section")];
-    // El diseño de cabecera horizontal reserva el bloque técnico para la segunda hoja.
+    // Wide headers reserve technical details for the second page.
     const groups = wide ? [] : [...main.querySelectorAll("aside > :not(.pic)")];
     if (wide) details.remove();
     for (const block of [...sections, ...groups]) block.remove();
@@ -83,7 +83,7 @@
         timeline.append(entry);
         if (!overflows(right)) continue;
 
-        // El título siempre acompaña a la primera experiencia de su sección.
+        // Keep each heading with its first entry.
         if (timeline.childElementCount === 1) {
           if (right.childElementCount === 1) continue;
           right = addSheet().querySelector(".right");
@@ -108,7 +108,7 @@
       }
     }
     if (wide && !details.isConnected && details.childElementCount) {
-      // Un perfil corto puede mostrar las competencias al pie de la misma hoja.
+      // Short profiles can fit the details on the first page.
       first.querySelector(".right").append(details);
       if (overflows(first.querySelector(".right"))) {
         details.remove();

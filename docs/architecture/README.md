@@ -17,6 +17,8 @@ flowchart LR
 
 **Distribution.** The [exporter](../../src/export/starter.js) copies an explicit file list. Public reference profiles must never enter a starter.
 
+[Frontend](frontend.md) · [Design system](../design-system/README.md)
+
 ## Modules
 
 | Source | Owns |

@@ -33,3 +33,20 @@ test("Render profile counts with palette variables", () => {
   assert.match(html, /var\(--scale4\)/);
   assert.throws(() => calendar({ ...contributions, counts: [-1] }, () => ""), /Calendar/);
 });
+
+test("the English starter and existing Spanish profiles keep their own labels", () => {
+  const contributions = { start: "2025-01-05", counts: [1, 2] };
+  const en = render(data, { contributions });
+  assert.match(en.html, /lang="en"/);
+  assert.match(en.html, /Contact</);
+  assert.match(en.html, /Web application<\/span>/);
+  assert.match(en.html, /Next day/);
+  assert.match(en.comparator, /Open CV/);
+  const es = render({ ...data, locale: undefined }, { contributions });
+  assert.match(es.html, /lang="es"/);
+  assert.match(es.html, /Contacto</);
+  assert.match(es.html, /Aplicación web<\/span>/);
+  assert.match(es.html, /Día siguiente/);
+  assert.match(es.comparator, /Abrir CV/);
+  assert.throws(() => render({ ...data, locale: "unknown" }), /locale/);
+});
