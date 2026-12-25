@@ -3,8 +3,8 @@
 | Layer | Owns |
 | --- | --- |
 | Agent | Context, questions, judgment, edits, execution and verification |
-| Skills | Reusable workflows, references and decision criteria |
-| Profile | Confirmed facts, assets and preferences |
+| Skills | Reusable authoring and presentation guidance in Resume |
+| Profile | Confirmed facts and approved images |
 | Engine | Deterministic validation, rendering and delivery primitives |
 | Output | Presentation and reader interactions |
 

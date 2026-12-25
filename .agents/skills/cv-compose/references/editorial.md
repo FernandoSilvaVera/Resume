@@ -4,7 +4,7 @@ Help a reader identify the candidate's role, scope and strongest relevant work a
 
 ## Establish the brief
 
-Read the selected profile guide before drafting. Follow the current request, then the matching owner's defaults, then the suggestions below. When no preferences exist, choose by audience and evidence. Keep a private checklist of required highlights and links, section order, named entries, page target and intended omissions. Compare with the last approved presentation when available. Recheck preferences even when the biography digest matches. Technical validation does not check editorial coverage. Resolve changes against the biography. Never copy a claim just because it appeared before.
+Apply the [local preference rules](../../../rules/data.md#local-preferences) before drafting. When no preferences exist, choose by audience and evidence. Keep a private checklist of required highlights and links, section order, named entries, page target and intended omissions. Compare with the last approved presentation when available. Recheck preferences even when the biography digest matches. Technical validation does not check editorial coverage. Resolve changes against the biography. Never copy a claim just because it appeared before.
 
 ## Select evidence
 

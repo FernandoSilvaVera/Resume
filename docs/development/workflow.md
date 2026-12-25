@@ -1,6 +1,6 @@
 # Pull request workflow
 
-Branch from the latest `master`. Keep one reviewable outcome per branch.
+Branch from the latest default branch of the target repository (`master` for Resume, `main` for MyResume). For biography changes, stage only CV.md and approved images. Verify facts, links, privacy and the asset diff. Keep one reviewable outcome per branch.
 
 ```mermaid
 flowchart LR

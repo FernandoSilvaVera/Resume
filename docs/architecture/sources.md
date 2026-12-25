@@ -1,6 +1,6 @@
 # Profile sources
 
-The agent reads a local CV.md with any headings. For Git sources, follow [checkout and update](../../.agents/skills/cv-connect/references/checkout.md). The engine uses the document bytes to check the [composition](content.md) and resolves approved images. Rendering needs neither Git nor a network connection.
+The agent reads a local CV.md with any headings and no length limit. A biography repository contains only this document and approved files in `images/`. Use Resume to [create](../../.agents/skills/cv-create/SKILL.md) or [update](../../.agents/skills/cv-profile/SKILL.md) the biography. Keep all [presentation choices](../../.agents/rules/data.md#local-preferences) in Resume. For Git sources, follow [checkout and update](../../.agents/skills/cv-connect/references/checkout.md). The engine uses the document bytes to check the [composition](content.md) and resolves approved images. Rendering needs neither Git nor a network connection.
 
 Run `npm run cv:validate` after composing. This checks inputs without writing output.
 

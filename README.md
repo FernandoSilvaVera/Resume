@@ -9,23 +9,24 @@ An agent turns a Markdown biography into a read-only website and A4 PDFs.
 ```text
 Read AGENTS.md. Use cv-connect to verify my biography at [folder or repository].
 Use cv-compose to prepare a CV for [role] in [language].
-Follow my profile preferences. Use terms supported by my biography.
+Apply matching local preferences if available. Use terms supported by my biography.
 Keep my source intact. Check the facts and show a local preview.
 Tell me what you left out. Wait for authorization before publishing.
 ```
 
-Starting from scratch? Use the [authoring skill](https://github.com/FernandoSilvaVera/MyResume/blob/main/.agents/skills/cv-create/SKILL.md) in a separate folder. Any Markdown structure works. Keep your biography private unless you decide to share it.
+Starting from scratch? Use the [authoring skill](.agents/skills/cv-create/SKILL.md) in a separate folder. Any Markdown structure works. Keep your biography private unless you decide to share it.
 
-For repeatable results, keep owner preferences in the profile repository’s AGENTS.md. Describe the audience, items to keep, section order and preferred length. Keep facts in CV.md. See the [editorial guide](.agents/skills/cv-compose/references/editorial.md).
+Keep the full biography in `CV.md` and approved pictures in `images/`. Resume owns all skills and [editorial guidance](.agents/skills/cv-compose/references/editorial.md). For repeatable choices, ask the agent to save [local preferences](.agents/rules/data.md#local-preferences) in Resume. Transfer them privately when changing checkouts.
 
 ## Prompts by task
 
 | Goal | Prompt |
 | --- | --- |
+| [Create](.agents/skills/cv-create/SKILL.md) | Interview me in my language. Draft a biography in a new folder using only my facts and images. |
 | [Connect](.agents/skills/cv-connect/SKILL.md) | Verify the owner and revision of [repository]. Connect my local copy. |
 | [Compose](.agents/skills/cv-compose/SKILL.md) | Focus my CV on [role]. Preserve dates and support each claim with my biography. |
 | [Target a vacancy](docs/architecture/roles.md) | Compare [posting] with my biography. Prioritize supported skills and list gaps privately. Keep my actual job titles. |
-| [Update](https://github.com/FernandoSilvaVera/MyResume/blob/main/.agents/skills/cv-profile/SKILL.md) | Update [section] with [confirmed facts] in my biography. Refresh the presentation after review. |
+| [Update](.agents/skills/cv-profile/SKILL.md) | Update [section] with [confirmed facts] in my biography. Refresh the presentation after review. |
 | [Review](.agents/skills/cv-review/SKILL.md) | Check coverage and unsupported claims. Leave files unchanged. |
 | [Appearance](.agents/skills/cv-appearance/SKILL.md) | Compare two designs at mobile and A4 sizes. |
 | [Export](.agents/skills/cv-pdf/SKILL.md) | Generate my PDF and verify breaks and links. |
@@ -36,6 +37,7 @@ For repeatable results, keep owner preferences in the profile repository’s AGE
 ```mermaid
 flowchart TD
   A[Your Markdown and images] --> B[Agent]
+  G[Resume skills and local preferences] --> B
   B --> C[Local presentation]
   C --> D[Resume]
   D --> E[Static website]
@@ -46,7 +48,7 @@ The agent selects a [local source](docs/architecture/sources.md) in the ignored 
 
 | Root directory | Responsibility |
 | --- | --- |
-| [.agents/](.agents/skills/) | Product rules and presentation skills |
+| [.agents/](.agents/skills/) | Product rules, biography and presentation skills |
 | [.github/](.github/) | Pull request template |
 | [docs/](docs/README.md) | Architecture, setup, testing and release guides |
 | [src/](src/) | Profile reader, validation, catalogs, layouts, rendering and PDF generation |
