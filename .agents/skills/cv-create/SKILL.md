@@ -8,7 +8,7 @@ description: Create a first CV, import a document or connect an existing Markdow
 Read [source selection](../../../docs/architecture/sources.md). Check the resolved folder and whether it already has a CV. Keep the public example, template and personal repositories separate. Do not print environment values or edit a read-only snapshot.
 
 - Existing CV.md. Verify the owner and destination. Use the existing document. For a remote source, use a local checkout for edits.
-- First CV. Copy [the template](../../../profiles/template/) including `.gitignore` to a **new** sibling folder. Leave existing paths intact. Use a local repository if requested. Creating or publishing a remote requires authorization.
+- First CV. Copy [the template](assets/template/) including `.gitignore` to a **new** sibling folder. Leave existing paths intact. Use a local repository if requested. Creating or publishing a remote requires authorization.
 
 Connect the chosen folder with `RESUME_LOCAL_PATH` in Resume's ignored `.env`. Preserve other settings. If another CV is selected, use `--profile` for a temporary preview unless asked to switch. Confirm the effective source before writing.
 

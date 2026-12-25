@@ -11,7 +11,7 @@ function workspace(t) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "resume-test-"));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   const root = path.join(temp, "source");
-  for (const name of [".env.example", "LICENSE", "package.json", "tools", "src", "profiles/example", "profiles/template"]) {
+  for (const name of [".env.example", "LICENSE", "package.json", "tools", "src", "tests/fixtures/CV.md", ".agents/skills/cv-create/assets/template"]) {
     fs.cpSync(path.join(repo, name), path.join(root, name), {
       recursive: true,
       filter(file) {
@@ -36,11 +36,11 @@ function run(cwd, ...args) {
 }
 
 function example() {
-  return require("../../src/sources/profile").load({ folder: path.join(repo, "profiles/example"), file: "CV.md" }).profile;
+  return require("../../src/sources/profile").load({ folder: path.join(repo, "tests/fixtures"), file: "CV.md" }).profile;
 }
 
 function buildLongProfile(root, counts) {
-  const dir = path.join(root, "profiles/local");
+  const dir = path.resolve(root, "../long-profile");
   fs.mkdirSync(dir, { recursive: true });
   const ids = Array.from({ length: 25 }, (_, i) => "job-" + i);
   const lines = [
@@ -57,7 +57,7 @@ function buildLongProfile(root, counts) {
   if (counts) lines.push("", "## Contributions", "```json",
     JSON.stringify({ start: "2025-01-05", counts }), "```");
   fs.writeFileSync(path.join(dir, "CV.md"), lines.join("\n"));
-  run(root, "tools/build.js");
+  run(root, "tools/build.js", "--profile", dir);
   return ids;
 }
 

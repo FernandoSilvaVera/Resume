@@ -6,7 +6,7 @@ const { render } = require("../renderer/render");
 const { parseMarkdown } = require("./profile");
 
 test("the example loads identity and work experience", () => {
-  const example = fs.readFileSync(path.resolve(__dirname, "../../profiles/example/CV.md"), "utf8");
+  const example = fs.readFileSync(path.resolve(__dirname, "../../tests/fixtures/CV.md"), "utf8");
   const { profile } = parseMarkdown(example);
   assert.equal(profile.name, "Alex Rivera");
   assert.equal(profile.sections[0].items[0].company, "Atlas Example");

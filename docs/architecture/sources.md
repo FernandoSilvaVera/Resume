@@ -1,6 +1,6 @@
 # Profile sources
 
-The agent manages the selected source. For a new profile, copy [the template](../../profiles/template/) including `.gitignore` into a new directory. Never replace an existing folder. Edit an existing profile in place. Replace placeholders, localize labels and remove unused sections before sharing.
+The agent manages the selected source. For a new profile, copy [the template](../../.agents/skills/cv-create/assets/template/) including `.gitignore` into a new directory. Never replace an existing folder. Edit an existing profile in place. Replace placeholders, localize labels and remove unused sections before sharing.
 
 Use Node 22. Run commands from Resume. See the [CV.md contract](markdown.md).
 
@@ -15,7 +15,7 @@ flowchart LR
 1. `npm run build -- --profile ../MyResume` overrides configuration for this command. A directory or its `CV.md` works.
 2. `RESUME_LOCAL_PATH=../MyResume` selects a local Markdown directory across commands.
 3. `RESUME_REPOSITORY=https://github.com/OWNER/REPO` selects a public, read-only snapshot. Set `RESUME_REF` to a branch, tag or commit. Default is `main`. Git reads only the document and referenced images from the fetched objects. No remote code runs.
-4. Local builds default to `profiles/local/CV.md`. Missing input stops the command. Reference builds default to `profiles/example/CV.md`. Set a trusted local path before a real release.
+4. With no source selected the command stops. Tests explicitly select synthetic input. Use a trusted local folder for releases.
 
 Copy [the environment example](../../.env.example) to `.env`. Shell variables override matching file values. Keep backups and `.env` out of Git. A configured source that fails stops the build.
 

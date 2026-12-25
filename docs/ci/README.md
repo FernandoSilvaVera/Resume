@@ -27,7 +27,7 @@ flowchart TD
 | `ready` | Every run | Require successful fast checks and both suites, except the expected Markdown skip |
 | `package` | Push or manual run on `master` after success | `npm run ci:release` and upload `site/` for seven days |
 
-Both suites report independently. A newer PR commit cancels its predecessor. If Git cannot confirm the Markdown-only scope, the full checks run. Jobs have read-only repository access. Pull requests cannot publish artifacts or deploy. The package job builds the fictional example on a clean runner. It never uploads local profiles or raw test workspaces.
+Both suites report independently. A newer PR commit cancels its predecessor. If Git cannot confirm the Markdown-only scope, the full checks run. Jobs have read-only repository access. Pull requests cannot publish artifacts or deploy. The package job explicitly selects `tests/fixtures/CV.md` on a clean runner. It never uploads local profiles or raw test workspaces.
 
 ## Reproduce locally
 
@@ -35,7 +35,7 @@ Use Node 22 and a Python 3.12 virtual environment. Install with `npm ci --ignore
 
 - `npm run ci` runs the same code checks sequentially. Start with the failed job's command to diagnose a failure.
 - If the CSS check fails, run `npm run styles` and inspect the diff.
-- `npm run ci:release` writes the reference site and checks local resource links, PDF paths, page size, empty pages and calendar field counts. Use a clean checkout. It never publishes to a server.
+- `RESUME_LOCAL_PATH=tests/fixtures npm run ci:release` writes the reference site and checks local resource links, PDF paths, page size, empty pages and calendar field counts. Use a clean checkout. It never publishes to a server.
 
 ## Activate on GitHub
 

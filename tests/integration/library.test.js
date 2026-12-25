@@ -14,7 +14,7 @@ test("adding a template and palette updates browser assets, PDF paths and profil
   fs.writeFileSync(path.join(dir, "layout.css"), "aside { color: red; }");
   fs.writeFileSync(path.join(system, "palettes/mint.css"),
     "/* " + JSON.stringify({ id: "mint", title }) + " */\n:root { --ink: blue; }");
-  run(root, "tools/build.js", "--profile", "profiles/example");
+  run(root, "tools/build.js", "--profile", "tests/fixtures");
   const read = file => fs.readFileSync(path.join(root, file), "utf8");
   const schema = require(path.join(root, "src/core/profile.js")).schema;
   assert(schema.properties.design.enum.includes("sample"));

@@ -1,6 +1,6 @@
 # CV.md contract
 
-[Full example](../../profiles/example/CV.md) · [Markdown parser](../../src/markdown/profile.js)
+[Full example](https://github.com/FernandoSilvaVera/MyResume/blob/main/CV.md) · [Markdown parser](../../src/markdown/profile.js)
 
 One Markdown document holds the editable profile. Store images beside it. Keep heading keys in English and write the visible content in the CV language.
 
