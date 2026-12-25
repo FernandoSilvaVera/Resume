@@ -28,7 +28,7 @@ Pick a prompt and replace bracketed details with your own.
 | Task | Prompt |
 | --- | --- |
 | [Connect](docs/architecture/sources.md) | Connect my local profile at [folder] and verify that the preview shows my CV. Keep the existing document intact. |
-| [Connect a repository](.agents/skills/cv-create/references/checkout.md) | Connect [repository URL] at [revision] to a local folder. Verify the owner and show a preview without publishing. |
+| [Connect a repository](.agents/skills/cv-connect/references/checkout.md) | Connect [repository URL] at [revision] to a local folder. Verify the owner and show a preview without publishing. |
 | [Import](.agents/skills/cv-create/references/import.md) | Import my attached CV into a new local profile. Flag conflicting dates and show me any details you could not map. |
 | [Update a section](.agents/skills/cv-profile/SKILL.md) | Update only [section] using [facts]. Preserve my other entries and show me the changes. |
 | [Review](.agents/skills/cv-review/SKILL.md) | Review my CV for [role]. Suggest up to three improvements and flag unsupported claims. Leave the file unchanged. |

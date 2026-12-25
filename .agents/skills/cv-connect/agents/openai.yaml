@@ -1,0 +1,4 @@
+interface:
+  display_name: "Connect a biography"
+  short_description: "Verify and select my Markdown biography"
+  default_prompt: "Use $cv-connect to verify and select my Markdown biography."
