@@ -1,0 +1,4 @@
+interface:
+  display_name: "Check print output"
+  short_description: "Diagnose A4 pagination and download issues"
+  default_prompt: "Use $cv-pdf to diagnose a4 pagination and download issues."
