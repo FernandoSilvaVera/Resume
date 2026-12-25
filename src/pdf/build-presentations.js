@@ -38,7 +38,7 @@ async function build() {
           preferCSSPageSize: true,
         });
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        if (await page.locator(".calendar-grid, #cv-icons symbol[data-credit]").count())
+        if (await page.locator('.calendar-grid, #cv-icons symbol[data-credit], link[rel="alternate"][type="text/markdown"]').count())
           execFileSync("python3", [
             path.join(__dirname, "enrich.py"),
             raw,

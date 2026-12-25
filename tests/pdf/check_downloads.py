@@ -1,6 +1,7 @@
 """Check actual PDF contents rather than inferring them from the DOM."""
 import re
 import sys
+from xml.etree import ElementTree
 import pymupdf as pdf
 
 
@@ -8,6 +9,13 @@ def check(filename, entry_count):
     with pdf.open(filename) as doc:
         if "Git by Jason Long" not in doc.metadata["subject"]:
             raise ValueError(f"{filename}: missing Git credit")
+        xml = ElementTree.fromstring(doc.get_xml_metadata())
+        source = xml.findtext(".//{http://purl.org/dc/elements/1.1/}source")
+        if source != "https://cv.example.org/CV.md" or source not in doc.metadata["subject"]:
+            raise ValueError(f"{filename}: missing public source")
+        relations = {node.text for node in xml.findall(".//{*}li")}
+        if relations != {"https://cv.example.org/", "https://cv.example.org/llms.txt", "https://example.org/repo"}:
+            raise ValueError(f"{filename}: unexpected related links")
         if len(doc) < 2:
             raise ValueError(f"{filename}: fixture did not span multiple pages")
         entries, labels, links = [], [], set()

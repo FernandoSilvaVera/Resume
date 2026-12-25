@@ -18,12 +18,13 @@ function person(profile, site, profiles = []) {
 }
 
 function metadata(profile, source) {
-  const { markdown, site, index } = publicLinks(source);
+  const { markdown, site, index, repository } = publicLinks(source);
   const links = [];
   if (markdown) links.push(`<link rel="alternate" type="text/markdown" href="${text(markdown.href)}" />`);
   if (index) {
     links.push(`<link rel="canonical" href="${text(site.href)}" />`);
     links.push(`<link rel="describedby" href="${text(index.href)}" />`);
+    if (repository) links.push(`<meta name="dcterms.source" content="${text(repository.href)}" />`);
     links.push(person(profile, site, source.publicProfiles));
   }
   return { alternate: links.join("\n    "), site };

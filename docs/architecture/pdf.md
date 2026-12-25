@@ -9,3 +9,7 @@ flowchart LR
 ```
 
 [The builder](../../src/pdf/build-presentations.js) waits for fonts, prints each registered combination and passes activity and selected icon credits to [PyMuPDF](../../src/pdf/enrich.py). The generated PDF keeps the credits in its subject metadata. Native print works without tooling. [Check page breaks](../testing/README.md) with a long fixture.
+
+## Source metadata
+
+For a [public biography](content.md#public-markdown-link), generated downloads include the Markdown URL in the PDF subject and XMP Dublin Core source. Related URLs point to the site, directory and approved repository when available. Icon credits remain in the subject. A native browser print may omit metadata. Keep the website contact readable as text.
