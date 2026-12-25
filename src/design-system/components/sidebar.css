@@ -84,6 +84,7 @@ aside .muted {
 }
 
 @media screen {
+  .contacts.print-site,
   .contact .print-site {
     display: none;
   }

@@ -148,3 +148,14 @@ test("Every section kind and skill group has working defaults in both locales", 
     }
   }
 });
+
+test("print a single site domain with or without a matching contact label", () => {
+  const links = { publicSiteUrl: "https://cv.example.org/", publicMarkdownUrl: "https://example.org/CV.md" };
+  const page = contacts => render({ name: "Alex", role: "Designer", contacts }, links).html;
+  assert.match(page(undefined), /class="group contacts print-site"/);
+  const label = { url: links.publicSiteUrl, text: "Portfolio", icon: "website" };
+  assert.match(page([label]), /class="screen-site">Portfolio<\/span><span class="print-site">cv.example.org/);
+  const direct = page([{ ...label, url: "https://cv.example.org", text: "cv.example.org" }]);
+  assert.equal(direct.match(/>cv\.example\.org</g).length, 1);
+  assert.doesNotMatch(direct, /class="print-site"/);
+});
