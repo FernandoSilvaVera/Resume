@@ -11,3 +11,66 @@
   --text: 13px;
   --title: 15px;
 }
+
+/* Shared typography and vertical rhythm. */
+:root {
+  --body-leading: 1.5;
+  --font-body: Inter, sans-serif;
+  --font-heading: var(--font-body);
+
+  --name-size: 36px;
+  --name-weight: 680;
+  --name-tracking: -0.045em;
+  --name-leading: 1.15;
+  --role-size: 16px;
+  --role-weight: 550;
+  --role-tracking: -0.02em;
+  --role-gap: 6px;
+  --summary-size: 14px;
+  --summary-leading: 1.55;
+  --summary-gap: 12px;
+
+  --section-size: 19px;
+  --section-weight: 650;
+  --section-leading: 1.3;
+  --section-tracking: -0.035em;
+  --section-gap: 12px;
+
+  --entry-title-size: 14px;
+  --entry-title-leading: 1.35;
+  --entry-title-weight: 630;
+  --entry-title-tracking: -0.02em;
+  --entry-leading: 1.3;
+  --entry-space: 5px;
+  --description-size: var(--text);
+
+  --company-size: 13px;
+  --company-weight: 620;
+  --sector-size: var(--secondary);
+  --date-size: 11.5px;
+  --badge-size: 11px;
+  --badge-weight: 500;
+
+  --caption-size: 11px;
+  --caption-weight: 600;
+  --award-size: var(--title);
+  --award-weight: 600;
+  --award-detail-size: var(--secondary);
+  --skill-size: 12px;
+  --featured-skill-size: 11px;
+}
+
+/* The named container is inactive during A4 pagination. */
+@container cv (max-width: 830px) {
+  .sheet {
+    --name-size: clamp(19px, 6vw, 30px);
+    --role-size: 14px;
+    --summary-size: var(--title);
+    --entry-leading: 1.5;
+    --entry-title-size: var(--title);
+    --description-size: 14px;
+    --entry-space: 15px;
+    --skill-size: 13px;
+    --featured-skill-size: 13px;
+  }
+}

@@ -1,8 +1,4 @@
 /* Classic uses the shared page geometry. */
-[data-featured-skills] #perfil aside {
-    --photo-size: 140px;
-    --photo-gap: 25px;
-}
 #perfil .featured-skills .skills > div + div {
     margin-top: 17px;
 }

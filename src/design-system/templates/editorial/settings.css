@@ -1,0 +1,57 @@
+:root {
+  --contact-icon: 15px;
+  --contact-size: 12px;
+  --contact-gap: 14px;
+  --sidebar-width: 226px;
+
+  --font-heading: Georgia, "Times New Roman", serif;
+  --name-size: 45px;
+  --name-weight: 400;
+  --name-leading: 1.07;
+  --role-size: 15px;
+  --role-weight: 560;
+  --role-gap: 5px;
+  --summary-gap: 11px;
+  --summary-leading: 1.45;
+  --section-size: 24px;
+  --section-weight: 400;
+  --section-tracking: -0.025em;
+  --section-leading: 1.15;
+  --section-gap: 16px;
+  --entry-leading: 1.31;
+  --entry-title-weight: 650;
+  --entry-title-tracking: -0.025em;
+  --company-weight: 610;
+  --date-size: 12px;
+  --badge-size: 11.5px;
+  --badge-weight: 480;
+  --caption-size: 10px;
+  --caption-weight: 690;
+  --award-size: 19px;
+  --award-weight: 700;
+}
+
+[data-featured-skills] #perfil {
+  --entry-space: 8px;
+}
+
+@container cv (max-width: 830px) {
+  .sheet {
+    --name-size: clamp(22px, 6.65vw, 34px);
+    --role-size: 13px;
+    --summary-size: 14px;
+    --summary-leading: 1.47;
+    --section-size: 22px;
+    --entry-space: 14px;
+    --entry-leading: 1.45;
+    --badge-size: 12px;
+    --award-size: 16px;
+    --award-detail-size: 11px;
+  }
+}
+
+@container cv (max-width: 530px) {
+  .sheet {
+    --company-size: 14px;
+  }
+}

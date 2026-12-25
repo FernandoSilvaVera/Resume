@@ -1,0 +1,78 @@
+:root {
+  --mono: "Plex CV", monospace;
+  --sidebar-width: 220px;
+  --photo-size: 154px;
+  --photo-gap: 30px;
+  --photo-top: 32px;
+
+  --name-size: 43px;
+  --name-weight: 740;
+  --name-tracking: -0.06em;
+  --name-leading: 1.1;
+  --role-size: 16.5px;
+  --role-weight: 620;
+  --role-gap: 4px;
+  --role-tracking: -0.035em;
+  --summary-size: 13.8px;
+  --summary-gap: 10px;
+  --summary-leading: 1.42;
+  --section-size: 18px;
+  --section-weight: 680;
+  --section-tracking: -0.04em;
+  --section-gap: 15px;
+  --entry-space: 7px;
+  --entry-leading: 1.33;
+  --description-size: 12.6px;
+  --entry-title-weight: 670;
+  --entry-title-leading: 1.3;
+  --entry-title-tracking: -0.025em;
+  --company-size: 12.6px;
+  --project-size: 14px;
+  --sector-size: 11.5px;
+  --date-size: 10.6px;
+  --badge-size: 10.7px;
+  --sidebar-size: 12.5px;
+  --caption-size: 10.5px;
+  --caption-weight: 500;
+  --award-size: 17px;
+  --award-weight: 650;
+  --skill-size: 11.5px;
+  --contact-size: 12px;
+}
+
+:root[data-featured-skills] {
+  --sidebar-width: 228px;
+}
+[data-featured-skills] #perfil {
+  --entry-space: 11px;
+}
+.sheet + .sheet {
+  --entry-space: 4px;
+  --entry-leading: 1.28;
+}
+
+@container cv (max-width: 830px) {
+  .sheet {
+    --name-size: clamp(19px, 6.05vw, 32px);
+    --role-size: 13.5px;
+    --role-weight: 520;
+    --role-tracking: -0.02em;
+    --summary-size: 14px;
+    --award-size: 15px;
+    --badge-size: 11.5px;
+    --skill-size: 12px;
+  }
+  .sheet,
+  .sheet + .sheet,
+  [data-featured-skills] #perfil {
+    --entry-leading: 1.45;
+    --entry-space: 13px;
+  }
+}
+
+@container cv (max-width: 530px) {
+  .sheet {
+    --company-size: 13px;
+    --project-size: var(--company-size);
+  }
+}

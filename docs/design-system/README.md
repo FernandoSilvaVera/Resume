@@ -19,9 +19,11 @@ flowchart LR
 | [Preview](tailwind.md) | Tailwind controls |
 | [Icons](../architecture/catalog.md) | Brand artwork and sector symbols |
 
+Use the [settings guide](settings.md) to adjust fonts, text sizes and spacing globally or for one template.
+
 ## Extend the library
 
-1. Copy a [template folder](../../src/design-system/templates/technical/). Give `template.json` a unique lowercase `id`, translated titles and a default color. Edit `layout.css`. Classic inherits the shared components.
+1. Copy a [template folder](../../src/design-system/templates/technical/). Give `template.json` a unique lowercase `id`, translated titles and a default color. Edit `layout.css` for structure and `settings.css` for design overrides.
 2. For a new color, copy a [palette](../../src/design-system/palettes/blue.css). Change the JSON header and the variables under `:root`. The build scopes these variables to the ID.
 3. Run `npm run build`. [Discovery](../../src/design-system/library.js) updates the browser options, profile validation and PDF matrix. No manual registration is needed.
 4. Check both locales and print a multi-page profile. Keep the existing IDs stable for bookmarks and downloads. Use `order` for sorting.
@@ -32,11 +34,11 @@ The [resolver](../../src/core/appearance.js) accepts `?design=tecnico&color=azul
 
 ## Template modules
 
-Keep the base geometry in `layout.css`. The [library](../../src/design-system/library.js) appends optional files in cascade order. Add only the modules a design needs.
+The [library](../../src/design-system/library.js) loads optional `settings.css` first, then required `layout.css`. It appends the following optional files in cascade order. Add only the modules a design needs.
 
 | Module | Scope |
 | --- | --- |
-| `content.css` | Main column, entries and typography |
+| `content.css` | Main column and entry layout |
 | `responsive.css` | Narrow containers |
 | `continuation.css` | Later sheets and their narrow rules |
 | `featured.css` | Adjustments for featured skills |

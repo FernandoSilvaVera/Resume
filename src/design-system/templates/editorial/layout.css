@@ -1,10 +1,5 @@
 /* B — Editorial */
 :root {
-    --contact-icon: 15px;
-    --contact-size: 12px;
-    --contact-gap: 14px;
-    --sidebar-width: 226px;
-    --serif: Georgia, "Times New Roman", serif;
     --spread: linear-gradient(
         to right,
         var(--panel) calc(var(--sidebar-width) - 1px),
@@ -44,8 +39,6 @@ aside {
     margin-bottom: 39px;
 }
 .cap {
-    font-size: 10px;
-    font-weight: 690;
     letter-spacing: 0.18em;
     margin-bottom: 12px;
 }
@@ -69,7 +62,8 @@ aside {
     gap: 12px;
 }
 .cert b {
-    font: bold 19px/1.3 var(--serif);
+    font-family: var(--font-heading);
+    line-height: 1.3;
     letter-spacing: -0.02em;
 }
 .cert .icon {

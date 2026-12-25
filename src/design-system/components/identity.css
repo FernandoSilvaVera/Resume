@@ -2,26 +2,27 @@
   padding: 32px 32px 22px;
 }
 .name {
-  font-size: 36px;
-  font-weight: 680;
-  letter-spacing: -0.045em;
-  line-height: 1.15;
+  font-family: var(--font-heading);
+  font-size: var(--name-size);
+  font-weight: var(--name-weight);
+  letter-spacing: var(--name-tracking);
+  line-height: var(--name-leading);
 }
 .name span {
   color: var(--accent);
 }
 .role {
-  margin-top: 6px;
-  font-size: 16px;
-  font-weight: 550;
-  letter-spacing: -0.02em;
+  margin-top: var(--role-gap);
+  font-size: var(--role-size);
+  font-weight: var(--role-weight);
+  letter-spacing: var(--role-tracking);
   color: var(--accent);
 }
 .role em {
   font-style: normal;
 }
 .bio {
-  margin-top: 12px;
-  font-size: 14px;
-  line-height: 1.55;
+  margin-top: var(--summary-gap);
+  font-size: var(--summary-size);
+  line-height: var(--summary-leading);
 }

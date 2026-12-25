@@ -22,24 +22,14 @@ aside {
     grid-area: 1/1/2/-1;
     padding-left: 157px;
 }
-.name {
-    font-size: 38px;
-    letter-spacing: -0.05em;
-    font-weight: 710;
-}
 .name span {
     color: var(--highlight);
 }
 .role {
-    font-size: 17px;
-    margin-top: 3px;
     color: var(--muted2);
 }
 aside .bio {
-    font-size: 14px;
-    line-height: 1.45;
     color: var(--muted);
-    margin-top: 9px;
 }
 .contacts {
     grid-column: 1/-1;
@@ -51,7 +41,6 @@ aside .bio {
 .contact {
     display: flex;
     justify-content: space-between;
-    font-size: 12px;
 }
 .contact > * {
     gap: 6px;
@@ -90,12 +79,7 @@ aside .bio {
     width: 20px;
     height: 20px;
 }
-.cert b {
-    font-size: 14px;
-    font-weight: 670;
-}
 .cert p {
-    font-size: 11.5px;
     color: var(--soft);
 }
 .cert {

@@ -22,15 +22,7 @@ main {
     grid-column: 1/-1;
     padding: 16px;
   }
-  .timeline article {
-    line-height: 1.5;
-  }
-  .timeline article ~ article {
-    margin-top: 15px;
-    padding-top: 15px;
-  }
   .work h3 {
-    font-size: var(--title);
     margin-bottom: 5px;
   }
   .tools {
@@ -44,7 +36,6 @@ main {
   }
   .skills .tools li {
     color: var(--body);
-    font-size: 13px;
   }
   .skills svg {
     background: none;
@@ -89,15 +80,9 @@ main {
     background: var(--surface);
     padding: 26px 14px;
   }
-  .name {
-    font-size: clamp(19px, 6vw, 30px);
-  }
   .name span,
   .role {
     color: var(--light);
-  }
-  .role {
-    font-size: 14px;
   }
   .role em {
     display: inline-block;
@@ -164,7 +149,6 @@ main {
   .bio {
     order: 1;
     margin: 22px 22px 0;
-    font-size: var(--title);
   }
   .contributions {
     grid-column: 1/-1;
@@ -184,9 +168,6 @@ main {
   }
   .right section:last-of-type {
     margin-bottom: 26px;
-  }
-  article p {
-    font-size: 14px;
   }
 }
 @container cv (max-width: 510px) {
@@ -248,9 +229,6 @@ main {
 @container cv (max-width: 830px) {
   :root:not([data-header="wide"]) #perfil :is(.distinction, .featured-skills, .contributions) {
     order: 4;
-  }
-  [data-featured-skills] .skills .tools li {
-    font-size: 13px;
   }
   [data-featured-skills] .skills .tools {
     grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));

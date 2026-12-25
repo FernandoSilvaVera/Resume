@@ -1,0 +1,49 @@
+:root {
+  --name-size: 38px;
+  --name-weight: 710;
+  --name-tracking: -0.05em;
+  --role-size: 17px;
+  --role-gap: 3px;
+  --summary-leading: 1.45;
+  --summary-gap: 9px;
+  --section-weight: 665;
+  --section-gap: 16px;
+  --entry-leading: 1.39;
+  --entry-space: 9px;
+  --entry-title-leading: 1.3;
+  --sector-size: 11.5px;
+  --date-size: 11px;
+  --description-size: 12.8px;
+  --badge-size: 10.7px;
+  --award-size: 14px;
+  --award-weight: 670;
+  --award-detail-size: 11.5px;
+  --contact-size: 12px;
+  --skill-size: 11.6px;
+}
+
+[data-featured-skills] #perfil {
+  --entry-space: 7px;
+}
+.sheet + .sheet {
+  --entry-space: 5px;
+  --entry-leading: 1.32;
+}
+
+@container cv (max-width: 830px) {
+  .sheet + .sheet {
+    --entry-space: 14px;
+    --entry-leading: 1.4;
+  }
+  .sheet {
+    --name-size: clamp(18px, 5.7vw, 32px);
+    --role-size: 13px;
+    --summary-size: 14px;
+    --entry-leading: 1.39;
+    --entry-space: 14px;
+    --badge-size: 11.5px;
+    --award-size: 13px;
+    --award-detail-size: 10.5px;
+    --skill-size: 11.6px;
+  }
+}

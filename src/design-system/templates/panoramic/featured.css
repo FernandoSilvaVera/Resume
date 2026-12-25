@@ -43,10 +43,6 @@
     background: white;
     box-shadow: 0 0 0 1px white;
 }
-[data-featured-skills] #perfil .timeline article ~ article {
-    margin-top: 7px;
-    padding-top: 7px;
-}
 [data-featured-skills] .sheet + .sheet aside:has(.skill-details) {
     gap: 14px;
     padding-block: 14px;
