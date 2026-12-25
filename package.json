@@ -13,7 +13,6 @@
     "styles": "tailwindcss -i src/design-system/preview.css -o src/design-system/preview.min.css --minify",
     "test:browser": "node --test \"tests/browser/*.test.js\"",
     "test:integration": "node --test \"tests/integration/*.test.js\"",
-    "verify": "npm test && npm run test:integration && npm run test:browser",
     "test:pdf": "python3 -B -m unittest discover -s tests/pdf && node --test \"tests/pdf/*.test.js\"",
     "check:styles": "node tools/ci/check-styles.js",
     "check:site": "node tools/ci/check-site.js",

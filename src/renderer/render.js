@@ -2,7 +2,6 @@ const fs = require("node:fs");
 const path = require("node:path");
 const icons = require("../catalog/icons.json");
 const { renderTechnologies } = require("../catalog/labels");
-const { designs, colors } = require("../core/appearance");
 const { calendar } = require("./calendar");
 
 function text(value = "") {
@@ -87,7 +86,6 @@ function sections(data, image, labels) {
     return ` id="${value}"`;
   }
   function entry(item) {
-    if (!item.title) throw new Error("An entry needs a title");
     const logo = item.logo
       ? `<img src="${image(item.logo)}" width="18" height="18" alt="" />`
       : item.initials
@@ -113,7 +111,6 @@ function sections(data, image, labels) {
   return data
     .filter((section) => section.items?.length)
     .map((section) => {
-      if (!section.id || !section.title) throw new Error("Sections require an id and title");
       return `<section${id(section.id)}${section.id === "freelance" ? ' class="freelance"' : ""}>
   <h2${id(section.headingId)}>${icon(section.icon)}${text(section.title)}</h2>
   <div class="timeline">
@@ -131,9 +128,6 @@ function linkTitle(item) {
 function render(profile, { image, contributions, pdf = "" } = {}) {
   require("../core/profile").validate(profile);
   const { name, role, specialty, photo, summary, design = "actual", color = "" } = profile;
-  if (!name || !role) throw new Error("Missing name or role");
-  if (!Object.hasOwn(designs, design) || (color && !colors.includes(color)))
-    throw new Error("Unknown design or color");
   if (pdf && !/^[a-zA-Z0-9_-]+\.pdf$/.test(pdf)) throw new Error("Invalid PDF filename");
   const initials = name
     .trim()
@@ -144,7 +138,6 @@ function render(profile, { image, contributions, pdf = "" } = {}) {
     .toUpperCase();
   // Profiles created before locale support use Spanish labels.
   const locale = profile.locale ?? "es";
-  if (!["en", "es"].includes(locale)) throw new Error("Unsupported locale");
   const labels = require("./labels.json")[locale];
   const options = { ...labels, locale, design, color, pdf };
   const page = template("profile.html", {

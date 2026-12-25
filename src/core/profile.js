@@ -25,7 +25,7 @@ function validate(value, rule = schema, path = "CV.md") {
   }
   if (rule.properties) {
     for (const key of rule.required) {
-      if (!Object.hasOwn(value, key)) fail("missing " + key);
+      if (!Object.hasOwn(value, key) || value[key] === undefined) fail("missing " + key);
     }
     for (const [key, child] of Object.entries(value)) {
       if (!Object.hasOwn(rule.properties, key)) fail("unknown field " + key);
