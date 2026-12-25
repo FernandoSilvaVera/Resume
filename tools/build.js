@@ -1,17 +1,21 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { designs, colors, resolve } = require("../site/assets/js/appearance");
-const { render } = require("./render-profile");
+const { designs, colors, resolve } = require("../src/core/appearance");
+const { render } = require("../src/renderer/render");
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "site");
-const local = path.join(root, "profile");
-const example = path.join(root, "template/example.json");
+// Keep existing local edits readable during the directory migration.
+const current = path.join(root, "profiles/local");
+const previous = path.join(root, "profile");
+const local = !fs.existsSync(path.join(current, "cv.json")) && fs.existsSync(path.join(previous, "cv.json"))
+  ? previous : current;
+const example = path.join(root, "examples/profile.json");
 
 function init() {
   fs.mkdirSync(local, { recursive: true });
   const file = path.join(local, "cv.json");
   if (!fs.existsSync(file)) fs.copyFileSync(example, file, fs.constants.COPYFILE_EXCL);
-  console.log("Edita profile/cv.json y ejecuta npm run build");
+  console.log("Edit " + path.relative(root, file) + " then run npm run build");
 }
 
 function readData(folder, file) {
@@ -22,20 +26,22 @@ function readData(folder, file) {
   return fs.readFileSync(source);
 }
 
-const resources = [
-  "assets/css/profile.css",
-  "assets/css/colors.css",
-  "assets/css/designs",
-  "assets/fonts",
-  "assets/js/appearance.js",
-  "assets/js/contributions.js",
-  "assets/js/pagination.js",
-];
+const resources = {
+  "src/design-system/profile.css": "assets/css/profile.css",
+  "src/design-system/colors.css": "assets/css/colors.css",
+  "src/design-system/designs": "assets/css/designs",
+  "src/design-system/fonts": "assets/fonts",
+  "src/core/appearance.js": "assets/js/appearance.js",
+  "src/web/resume/contributions.js": "assets/js/contributions.js",
+  "src/web/resume/pagination.js": "assets/js/pagination.js",
+};
 
 function build(owner = false) {
-  const folder = owner ? path.join(root, "profiles") : local;
+  const profilePath = owner ? path.join(root, "profiles", require("../package.json").siteProfile)
+    : path.join(local, "cv.json");
+  const folder = path.dirname(profilePath);
   const output = owner ? site : path.join(root, "public");
-  const file = owner ? require("../package.json").siteProfile : "cv.json";
+  const file = path.basename(profilePath);
   if (!owner && !fs.existsSync(path.join(folder, file))) init();
   const profile = JSON.parse(readData(folder, file));
   const contributions = profile.calendar ? JSON.parse(readData(folder, profile.calendar)) : null;
@@ -49,7 +55,7 @@ function build(owner = false) {
       if (
         !/^assets\/img\/[a-zA-Z0-9._/-]+$/.test(file) ||
         file.includes("..") ||
-        !fs.existsSync(path.join(site, file))
+        !fs.existsSync(path.join(folder, "static", file))
       )
         throw new Error("Imagen no válida " + file);
       return file;
@@ -58,7 +64,9 @@ function build(owner = false) {
   };
   const page = render(profile, { image, contributions, pdf: owner ? profile.pdf : "" });
   fs.mkdirSync(output, { recursive: true });
-  if (!owner) {
+  if (owner) {
+    fs.cpSync(path.join(folder, "static"), site, { recursive: true });
+  } else {
     // Impedir que la publicación de un perfil nuevo incluya los PDF del anterior.
     for (const design of Object.keys(designs)) {
       for (const color of colors) {
@@ -66,9 +74,10 @@ function build(owner = false) {
         fs.rmSync(path.join(output, pdf), { force: true });
       }
     }
-    for (const entry of resources)
-      fs.cpSync(path.join(site, entry), path.join(output, entry), { recursive: true });
     fs.writeFileSync(path.join(output, "favicon.svg"), page.favicon);
+  }
+  for (const [source, target] of Object.entries(resources)) {
+    fs.cpSync(path.join(root, source), path.join(output, target), { recursive: true });
   }
   fs.writeFileSync(path.join(output, "index.html"), page.html);
   fs.writeFileSync(path.join(output, "comparar.html"), page.comparator);

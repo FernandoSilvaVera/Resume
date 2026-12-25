@@ -4,10 +4,10 @@ const path = require("node:path");
 const os = require("node:os");
 const { execFileSync } = require("node:child_process");
 const { pathToFileURL } = require("node:url");
-const { designs, colors, resolve } = require("../site/assets/js/appearance");
+const { designs, colors, resolve } = require("../core/appearance");
 const owner = process.argv.includes("--owner");
-const site = path.resolve(__dirname, owner ? "../site" : "../public");
-const pdf = owner ? require(path.join(__dirname, "../profiles", require("../package.json").siteProfile)).pdf : "CV.pdf";
+const site = path.resolve(__dirname, owner ? "../../site" : "../../public");
+const pdf = owner ? require(path.join(__dirname, "../../profiles", require("../../package.json").siteProfile)).pdf : "CV.pdf";
 const html = path.join(site, "index.html");
 
 async function build() {

@@ -1,11 +1,5 @@
-const fs = require("node:fs");
-const path = require("node:path");
 const technologies = require("./technologies.json");
 const sectors = require("./sectors.json");
-
-// El repositorio público contiene site/. En el servidor la web está en la raíz.
-const root = path.join(__dirname, "..");
-const defaultPage = path.join(root, fs.existsSync(path.join(root, "site")) ? "site" : "", "index.html");
 
 function renderTechnologies(html) {
   const icons = new Map();
@@ -71,13 +65,4 @@ function renderTechnologies(html) {
   return result.replace(sprite, (_, opening) => [opening, ...symbols, "    </svg>"].join("\n"));
 }
 
-function buildTechnologies(file = defaultPage, check = false) {
-  const original = fs.readFileSync(file, "utf8");
-  const result = renderTechnologies(original);
-  if (result === original) return;
-  if (check) throw new Error("Regenera las etiquetas del CV con node scripts/build-technologies.js");
-  fs.writeFileSync(file, result);
-}
-
-if (require.main === module) buildTechnologies(defaultPage, process.argv.includes("--check"));
-module.exports = { buildTechnologies, renderTechnologies };
+module.exports = { renderTechnologies };

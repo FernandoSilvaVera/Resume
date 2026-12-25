@@ -1,8 +1,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const icons = require("../template/icons.json");
-const { renderTechnologies } = require("./build-technologies");
-const { designs, colors } = require("../site/assets/js/appearance");
+const icons = require("../catalog/icons.json");
+const { renderTechnologies } = require("../catalog/labels");
+const { designs, colors } = require("../core/appearance");
 const { calendar } = require("./calendar");
 
 function text(value = "") {
@@ -14,7 +14,7 @@ function text(value = "") {
 }
 
 function template(file, fields) {
-  const html = fs.readFileSync(path.join(__dirname, "../template", file), "utf8");
+  const html = fs.readFileSync(path.join(__dirname, "../web", file === "profile.html" ? "resume" : "preview", file), "utf8");
   return html.replace(/{{(\w+)}}/g, (_, key) => {
     if (!Object.hasOwn(fields, key)) throw new Error("Falta el campo " + key);
     return fields[key];

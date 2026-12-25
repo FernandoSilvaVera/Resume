@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { renderTechnologies, buildTechnologies } = require("./build-technologies");
+const { renderTechnologies } = require("../catalog/labels");
 const catalog = require("./technologies.json");
 
 const example = (ids) =>
@@ -27,8 +27,10 @@ test("detecta claves incorrectas y listas sin catálogo", () => {
   assert.throws(() => renderTechnologies(example("php") + '\n<ul class="tools"></ul>'), /data-tech/);
 });
 
-test("el HTML publicado está sincronizado con el catálogo", () => {
-  buildTechnologies(undefined, true);
+test("the fictional CV is synchronized with its catalog", () => {
+  const { render } = require("../renderer/render");
+  const { html } = render(require("../../examples/profile.json"));
+  assert.equal(renderTechnologies(html), html);
 });
 
 const sectors = require("./sectors.json");

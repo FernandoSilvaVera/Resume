@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { render } = require("./render-profile");
-const data = require("../template/example.json");
+const { render } = require("./render");
+const data = require("../../examples/profile.json");
 const { calendar } = require("./calendar");
 
 test("el ejemplo genera los dos documentos y conserva las secciones elegidas", () => {

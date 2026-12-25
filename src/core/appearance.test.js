@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { designs, colors, resolve } = require("../site/assets/js/appearance");
+const { designs, colors, resolve } = require("../core/appearance");
 
 test("la raíz mantiene el aspecto y el PDF actuales", () => {
   const view = resolve("");

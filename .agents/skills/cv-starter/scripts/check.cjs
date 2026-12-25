@@ -29,37 +29,34 @@ function checkFiles(dir) {
 
 try {
   fs.mkdirSync(source);
-  for (const name of ["LICENSE", "package.json", "scripts", "template", "site/assets"]) {
+  for (const name of ["LICENSE", "package.json", "tools", "src", "examples", "docs/development/setup.md"]) {
     fs.cpSync(path.join(root, name), path.join(source, name), {
       recursive: true,
       filter: file => {
-        if (file === path.join(root, "site/assets/img")) return false;
         assert(!fs.lstatSync(file).isSymbolicLink(), "Check source symlinks");
         return true;
       },
     });
   }
-  for (const name of ["profiles", "profile", "site/assets/img", "site/cv", "public"]) {
+  for (const name of ["profiles/local", "profiles/fernando", "profile", "site/assets/img", "site/cv", "public"]) {
     const dir = path.join(source, name);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "test.json"), marker);
   }
-  run(source, "scripts/export-starter.js");
+  run(source, "src/export/starter.js");
   fs.renameSync(path.join(source, "starter"), app);
   fs.rmSync(source, { recursive: true });
-  for (const name of ["profiles", "site/assets/img", "site/cv", "node_modules", ".git"]) {
+  for (const name of ["profiles/fernando", "site/assets/img", "site/cv", "node_modules", ".git"]) {
     assert(!fs.existsSync(path.join(app, name)), "Unexpected starter resource " + name);
   }
-  const profile = path.join(app, "profile/cv.json");
-  assert.deepEqual(JSON.parse(fs.readFileSync(profile)), JSON.parse(fs.readFileSync(path.join(root, "template/example.json"))));
-  const tests = fs.readdirSync(path.join(app, "scripts")).filter(n => n.endsWith(".test.js"));
-  assert(tests.length > 0);
-  run(app, "--test", ...tests.map(n => "scripts/" + n));
+  const profile = path.join(app, "profiles/local/cv.json");
+  assert.deepEqual(JSON.parse(fs.readFileSync(profile)), JSON.parse(fs.readFileSync(path.join(root, "examples/profile.json"))));
+  run(app, "--test", "src/**/*.test.js");
   const custom = JSON.parse(fs.readFileSync(profile));
   custom.name = "Vega Example";
   fs.writeFileSync(profile, JSON.stringify(custom));
-  run(app, "scripts/build-profile.js", "--init");
-  run(app, "scripts/build-profile.js");
+  run(app, "tools/build.js", "--init");
+  run(app, "tools/build.js");
   assert(fs.readFileSync(path.join(app, "public/index.html"), "utf8").includes(custom.name));
   assert(fs.existsSync(path.join(app, "public/comparar.html")));
   checkFiles(app);
