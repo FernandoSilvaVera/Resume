@@ -1,4 +1,4 @@
-// Servir únicamente la carpeta generada y solo en la máquina local.
+// Serve only the generated directory over loopback.
 const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
@@ -25,7 +25,7 @@ http
       fs.createReadStream(file).pipe(res);
     } catch {
       res.writeHead(404);
-      res.end("Archivo no encontrado");
+      res.end("File not found");
     }
   })
   .listen(port, "127.0.0.1", () => console.log("http://127.0.0.1:" + port + "/"));

@@ -9,7 +9,7 @@ const files = [
   "LICENSE", "examples/profile.json", "tools/serve.js", "tools/build.js",
   "src/web/resume/profile.html", "src/web/preview/comparar.html",
   "src/catalog/icons.json", "src/catalog/technologies.json", "src/catalog/sectors.json",
-  "src/catalog/labels.js", "src/catalog/labels.test.js", "src/core/appearance.test.js",
+  "src/catalog/labels.js", "src/catalog/labels.test.js", "src/core/appearance.test.js", "src/core/profile.schema.json",
   "src/renderer/render.js", "src/renderer/profile.test.js", "src/renderer/calendar.js",
   "src/pdf/build-presentations.js", "src/pdf/pdf-calendar.py",
   ...Object.keys(resources)

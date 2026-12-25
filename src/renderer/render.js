@@ -16,7 +16,7 @@ function text(value = "") {
 function template(file, fields) {
   const html = fs.readFileSync(path.join(__dirname, "../web", file === "profile.html" ? "resume" : "preview", file), "utf8");
   return html.replace(/{{(\w+)}}/g, (_, key) => {
-    if (!Object.hasOwn(fields, key)) throw new Error("Falta el campo " + key);
+    if (!Object.hasOwn(fields, key)) throw new Error("Missing field " + key);
     return fields[key];
   });
 }
@@ -24,13 +24,13 @@ function template(file, fields) {
 function link(url, label, cls = "", tag = "span") {
   const attr = cls ? ` class="${cls}"` : "";
   if (!url) return `<${tag}${attr}>${label}</${tag}>`;
-  if (!/^(https?:\/\/|mailto:|tel:|#[a-z])/i.test(url)) throw new Error("Enlace no válido");
+  if (!/^(https?:\/\/|mailto:|tel:|#[a-z])/i.test(url)) throw new Error("Invalid link");
   return `<a${attr} href="${text(url)}">${label}</a>`;
 }
 
 function icon(key) {
   if (!key) return "";
-  if (!Object.hasOwn(icons, key)) throw new Error("Icono desconocido " + key);
+  if (!Object.hasOwn(icons, key)) throw new Error("Unknown icon " + key);
   return icons[key];
 }
 
@@ -82,12 +82,12 @@ function sections(data, image) {
   function id(value) {
     if (!value) return "";
     if (!/^[a-z][a-z0-9-]*$/.test(value) || ids.has(value))
-      throw new Error("Identificador no válido o repetido " + value);
+      throw new Error("Invalid or duplicate ID " + value);
     ids.add(value);
     return ` id="${value}"`;
   }
   function entry(item) {
-    if (!item.title) throw new Error("Una experiencia necesita título");
+    if (!item.title) throw new Error("An entry needs a title");
     const logo = item.logo
       ? `<img src="${image(item.logo)}" width="18" height="18" alt="" />`
       : item.initials
@@ -113,7 +113,7 @@ function sections(data, image) {
   return data
     .filter((section) => section.items?.length)
     .map((section) => {
-      if (!section.id || !section.title) throw new Error("Una sección necesita id y title");
+      if (!section.id || !section.title) throw new Error("Sections require an id and title");
       return `<section${id(section.id)}${section.id === "freelance" ? ' class="freelance"' : ""}>
   <h2${id(section.headingId)}>${icon(section.icon)}${text(section.title)}</h2>
   <div class="timeline">
@@ -130,10 +130,10 @@ function linkTitle(item) {
 
 function render(profile, { image, contributions, pdf = "" } = {}) {
   const { name, role, specialty, photo, summary, design = "actual", color = "" } = profile;
-  if (!name || !role) throw new Error("Faltan name o role");
+  if (!name || !role) throw new Error("Missing name or role");
   if (!Object.hasOwn(designs, design) || (color && !colors.includes(color)))
-    throw new Error("Diseño o color desconocido");
-  if (pdf && !/^[a-zA-Z0-9_-]+\.pdf$/.test(pdf)) throw new Error("Nombre de PDF no válido");
+    throw new Error("Unknown design or color");
+  if (pdf && !/^[a-zA-Z0-9_-]+\.pdf$/.test(pdf)) throw new Error("Invalid PDF filename");
   const initials = name
     .trim()
     .split(/\s+/)

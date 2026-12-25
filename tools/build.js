@@ -19,10 +19,10 @@ function init() {
 }
 
 function readData(folder, file) {
-  // Aceptar únicamente archivos del directorio del perfil seleccionado.
+  // Restrict reads to the selected profile directory.
   const source = fs.realpathSync(path.resolve(folder, file));
   if (!source.startsWith(fs.realpathSync(folder) + path.sep))
-    throw new Error("Archivo fuera del perfil");
+    throw new Error("File outside profile directory");
   return fs.readFileSync(source);
 }
 
@@ -50,14 +50,14 @@ function build(owner = false) {
     const type = { ".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg", ".webp": "webp", ".svg": "svg+xml" }[
       ext
     ];
-    if (!type) throw new Error("Formato de imagen incorrecto");
+    if (!type) throw new Error("Invalid image format");
     if (owner) {
       if (
         !/^assets\/img\/[a-zA-Z0-9._/-]+$/.test(file) ||
         file.includes("..") ||
         !fs.existsSync(path.join(folder, "static", file))
       )
-        throw new Error("Imagen no válida " + file);
+        throw new Error("Invalid image " + file);
       return file;
     }
     return "data:image/" + type + ";base64," + readData(folder, file).toString("base64");
@@ -67,7 +67,7 @@ function build(owner = false) {
   if (owner) {
     fs.cpSync(path.join(folder, "static"), site, { recursive: true });
   } else {
-    // Impedir que la publicación de un perfil nuevo incluya los PDF del anterior.
+    // Remove stale local downloads before publishing another profile.
     for (const design of Object.keys(designs)) {
       for (const color of colors) {
         const { pdf } = resolve({ design, color });
@@ -81,7 +81,7 @@ function build(owner = false) {
   }
   fs.writeFileSync(path.join(output, "index.html"), page.html);
   fs.writeFileSync(path.join(output, "comparar.html"), page.comparator);
-  console.log("Generado " + path.relative(root, output) + "/index.html");
+  console.log("Generated " + path.relative(root, output) + "/index.html");
 }
 
 if (require.main === module) {
