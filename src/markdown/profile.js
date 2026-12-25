@@ -31,7 +31,10 @@ function parseMarkdown(source) {
   }
   for (i = 1; i < lines.length; i++) {
     const line = lines[i];
-    if (!line.trim()) continue;
+    if (!line.trim()) {
+      if (prose && record?.[prose] && lines[i + 1] && !/^(#|- )/.test(lines[i + 1])) record[prose] += "\n";
+      continue;
+    }
     if (line.startsWith("## ")) {
       finish();
       block = line.slice(3).trim();
@@ -104,7 +107,7 @@ function toMarkdown(profile, activity) {
   function write(row, keys) {
     for (const key of keys) {
       const value = row[key];
-      if (value !== undefined) lines.push("- " + key + ": " + (key === "tech" ? value.join(", ") : value));
+      if (value !== undefined) lines.push(("- " + key + ": " + (key === "tech" ? value.join(", ") : value)).trimEnd());
     }
   }
   function body(text) {

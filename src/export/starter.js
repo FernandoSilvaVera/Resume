@@ -6,14 +6,14 @@ const root = path.resolve(__dirname, "../..");
 const folder = path.join(root, "starter");
 if (fs.existsSync(folder)) throw new Error("Move the existing starter directory before exporting again.");
 const files = [
-  "LICENSE", ".vscode/settings.json", "src/core/profile.js", "src/core/profile.test.js", "profiles/example/cv.json", "tools/serve.js", "tools/build.js",
+  "LICENSE", ".vscode/settings.json", "src/core/profile.js", "src/core/profile.test.js", "profiles/example/cv.json", "profiles/example/CV.md", "tools/serve.js", "tools/build.js",
   "tools/editor.js", "src/web/editor",
   "src/web/resume/profile.html", "src/web/preview/comparar.html",
   "src/catalog/icons.json", "src/catalog/technologies.json", "src/catalog/sectors.json",
   "src/catalog/labels.js", "src/catalog/labels.test.js", "src/core/appearance.test.js", "src/core/profile.schema.json",
   "src/renderer/render.js", "src/renderer/labels.json", "src/renderer/profile.test.js", "src/renderer/calendar.js",
   "src/pdf/build-presentations.js", "src/pdf/pdf-calendar.py",
-  "src/core/appearance.js", "src/design-system/library.js", "src/design-system/components",
+  "src/markdown", "src/core/appearance.js", "src/design-system/library.js", "src/design-system/components",
   "src/design-system/templates", "src/design-system/palettes",
   ...Object.keys(resources)
 ];

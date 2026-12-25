@@ -196,6 +196,7 @@
                   "type": "string",
                   "pattern": "\\S"
                 },
+                "achievements": { "type": "string" },
                 "description": {
                   "type": "string"
                 },
