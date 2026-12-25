@@ -1,8 +1,9 @@
-"""Add icon credits and calendar tooltips to a Chrome PDF using PyMuPDF."""
+"""Add public source metadata, icon credits and calendar tooltips to a Chrome PDF using PyMuPDF."""
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
+from xml.sax.saxutils import escape
 
 import pymupdf as pdf
 
@@ -15,10 +16,18 @@ class Presentation(HTMLParser):
         super().__init__()
         self.credits = []
         self.counts = []
-
+        self.markdown = None
+        self.related = []
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == "link" and data.get("href"):
+            if data.get("rel") == "alternate" and data.get("type") == "text/markdown":
+                self.markdown = data["href"]
+            if data.get("rel") in ("canonical", "describedby"):
+                self.related.append(data["href"])
+        if tag == "meta" and data.get("name") == "dcterms.source" and data.get("content"):
+            self.related.append(data["content"])
         if tag == "symbol" and data.get("data-credit"):
             self.credits.append(data["data-credit"])
         if tag == "html":
@@ -83,13 +92,27 @@ def add_tooltips(page, calendar):
         annotation.set_flags(0)  # Screen only. Keep the original artwork for print.
 
 
+def source_xmp(markdown, related):
+    items = "".join(f"<rdf:li>{escape(url)}</rdf:li>" for url in related)
+    relations = f"<dc:relation><rdf:Bag>{items}</rdf:Bag></dc:relation>" if items else ""
+    return (
+        '<x:xmpmeta xmlns:x="adobe:ns:meta/">'
+        '<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+        '<rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+        f'<dc:source>{escape(markdown)}</dc:source>{relations}'
+        '</rdf:Description></rdf:RDF></x:xmpmeta>'
+    )
+
+
 def enrich(source, output, html):
     presentation = Presentation()
     presentation.feed(html.read_text(encoding="utf-8"))
     with pdf.open(source) as document:
-        if presentation.credits:
+        if presentation.markdown:
+            document.set_xml_metadata(source_xmp(presentation.markdown, presentation.related))
+        if presentation.credits or presentation.markdown:
             metadata = document.metadata
-            metadata["subject"] = "\n".join(filter(None, [metadata.get("subject"), *presentation.credits]))
+            metadata["subject"] = "\n".join(filter(None, [metadata.get("subject"), presentation.markdown, *presentation.credits]))
             document.set_metadata(metadata)
         if presentation.counts:
             add_tooltips(document[0], presentation)
