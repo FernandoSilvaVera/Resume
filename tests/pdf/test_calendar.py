@@ -5,7 +5,7 @@ import unittest
 
 import pymupdf as pdf
 
-cells = runpy.run_path(str(Path(__file__).parents[2] / "src/pdf/pdf-calendar.py"))["cells"]
+cells = runpy.run_path(str(Path(__file__).parents[2] / "src/pdf/enrich.py"))["cells"]
 
 
 class Page:

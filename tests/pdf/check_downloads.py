@@ -6,6 +6,8 @@ import pymupdf as pdf
 
 def check(filename, entry_count):
     with pdf.open(filename) as doc:
+        if "Git by Jason Long" not in doc.metadata["subject"]:
+            raise ValueError(f"{filename}: missing Git credit")
         if len(doc) < 2:
             raise ValueError(f"{filename}: fixture did not span multiple pages")
         entries, labels, links = [], [], set()

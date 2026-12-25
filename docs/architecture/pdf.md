@@ -4,8 +4,8 @@
 flowchart LR
   Registry --> Chrome
   Chrome --> A4
-  A4 -->|Has activity| Annotations --> Download
-  A4 -->|No activity| Download
+  A4 -->|Activity or icon credits| Enrich --> Download
+  A4 -->|Plain PDF| Download
 ```
 
-[The builder](../../src/pdf/build-presentations.js) waits for fonts, prints each registered combination and passes activity to [PyMuPDF](../../src/pdf/pdf-calendar.py). Native print works without tooling. [Check page breaks](../testing/README.md) with a long fixture.
+[The builder](../../src/pdf/build-presentations.js) waits for fonts, prints each registered combination and passes activity and selected icon credits to [PyMuPDF](../../src/pdf/enrich.py). The generated PDF keeps the credits in its subject metadata. Native print works without tooling. [Check page breaks](../testing/README.md) with a long fixture.

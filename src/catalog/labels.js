@@ -65,7 +65,10 @@ function renderTechnologies(html, locale = "es") {
         : `fill="${paint}"`;
       return `<path ${style} d="${path}"/>`;
     });
-    return `      <symbol id="${id}" viewBox="0 0 ${size} ${size}">${paths.join("")}</symbol>`;
+    const credit = graphic.credit
+      ? ' data-credit="' + graphic.credit.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;") + '"'
+      : "";
+    return `      <symbol id="${id}"${credit} viewBox="0 0 ${size} ${size}">${paths.join("")}</symbol>`;
   });
   return result.replace(sprite, (_, opening) => [opening, ...symbols, "    </svg>"].join("\n"));
 }

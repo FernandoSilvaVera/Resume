@@ -108,3 +108,12 @@ test("Only selected engineering symbols reach the page", () => {
   assert.match(page, /id="tech-postgresql"[^>]*><path fill="#4169E1"/);
   assert.doesNotMatch(page, /Postgres<|langgraph|simple-icons|aliases/);
 });
+
+test("Carry individual notices only on selected symbols", () => {
+  const page = renderTechnologies(example("angular opentelemetry git"));
+  assert.equal(page.match(/data-credit=/g).length, 3);
+  assert.match(page, /Git by Jason Long.*creativecommons.org\/licenses\/by\/3.0/);
+  assert.match(page, /Angular by Google.*creativecommons.org\/licenses\/by\/4.0/);
+  assert.match(page, /OpenTelemetry by CNCF.*creativecommons.org\/licenses\/by\/4.0/);
+  assert.doesNotMatch(renderTechnologies(example("go")), /data-credit=/);
+});

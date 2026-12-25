@@ -1,4 +1,4 @@
-"""Add calendar tooltips to a Chrome PDF using PyMuPDF."""
+"""Add icon credits and calendar tooltips to a Chrome PDF using PyMuPDF."""
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -10,9 +10,17 @@ MONTHS = ("enero", "febrero", "marzo", "abril", "mayo", "junio",
           "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
 
 
-class Calendar(HTMLParser):
+class Presentation(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.credits = []
+        self.counts = []
+
+
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == "symbol" and data.get("data-credit"):
+            self.credits.append(data["data-credit"])
         if tag == "html":
             self.language = data.get("lang", "es")
         if data.get("class") == "calendar-grid":
@@ -54,31 +62,39 @@ def cells(page, count):
     raise ValueError(f"Could not locate the {count} calendar days")
 
 
-def add_tooltips(source, output, html):
-    calendar = Calendar()
-    calendar.feed(html.read_text(encoding="utf-8"))
+def add_tooltips(page, calendar):
+    if page.first_widget:
+        raise ValueError("Expected an original PDF without fields")
+    for i, box in enumerate(cells(page, len(calendar.counts))):
+        day = calendar.start + timedelta(days=i)
+        n = calendar.counts[i]
+        unit = "contribución" if n == 1 else "contribuciones"
+        widget = pdf.Widget()
+        widget.field_type = pdf.PDF_WIDGET_TYPE_TEXT
+        widget.field_flags = pdf.PDF_FIELD_IS_READ_ONLY
+        widget.field_name = f"dia-{day}"
+        widget.field_label = f"{day.day} de {MONTHS[day.month-1]} de {day.year} · {n} {unit}"
+        if calendar.language == "en":
+            unit = "contribution" if n == 1 else "contributions"
+            widget.field_label = f"{day.isoformat()} · {n} {unit}"
+        widget.border_width = 0
+        widget.rect = box
+        annotation = page.add_widget(widget)
+        annotation.set_flags(0)  # Screen only. Keep the original artwork for print.
+
+
+def enrich(source, output, html):
+    presentation = Presentation()
+    presentation.feed(html.read_text(encoding="utf-8"))
     with pdf.open(source) as document:
-        page = document[0]
-        if page.first_widget:
-            raise ValueError("Expected an original PDF without fields")
-        for i, box in enumerate(cells(page, len(calendar.counts))):
-            day = calendar.start + timedelta(days=i)
-            n = calendar.counts[i]
-            unit = "contribución" if n == 1 else "contribuciones"
-            widget = pdf.Widget()
-            widget.field_type = pdf.PDF_WIDGET_TYPE_TEXT
-            widget.field_flags = pdf.PDF_FIELD_IS_READ_ONLY
-            widget.field_name = f"dia-{day}"
-            widget.field_label = f"{day.day} de {MONTHS[day.month-1]} de {day.year} · {n} {unit}"
-            if calendar.language == "en":
-                unit = "contribution" if n == 1 else "contributions"
-                widget.field_label = f"{day.isoformat()} · {n} {unit}"
-            widget.border_width = 0
-            widget.rect = box
-            annotation = page.add_widget(widget)
-            annotation.set_flags(0)  # Screen only. Keep the original artwork for print.
+        if presentation.credits:
+            metadata = document.metadata
+            metadata["subject"] = "\n".join(filter(None, [metadata.get("subject"), *presentation.credits]))
+            document.set_metadata(metadata)
+        if presentation.counts:
+            add_tooltips(document[0], presentation)
         document.save(output, garbage=4, deflate=True, use_objstms=1)
 
 
 if __name__ == "__main__":
-    add_tooltips(*(Path(arg) for arg in sys.argv[1:]))
+    enrich(*(Path(arg) for arg in sys.argv[1:]))
