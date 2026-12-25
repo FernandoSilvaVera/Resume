@@ -100,3 +100,11 @@ test("Technology hints reference known groups and unambiguous names", () => {
     }
   }
 });
+
+test("Only selected engineering symbols reach the page", () => {
+  const page = renderTechnologies(example("typescript postgresql"));
+  assert.equal(page.match(/<symbol /g).length, 2);
+  assert.match(page, /id="tech-typescript"[^>]*><path fill="#3178C6"/);
+  assert.match(page, /id="tech-postgresql"[^>]*><path fill="#4169E1"/);
+  assert.doesNotMatch(page, /Postgres<|langgraph|simple-icons|aliases/);
+});
