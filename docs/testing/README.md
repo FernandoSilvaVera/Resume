@@ -27,6 +27,7 @@ Node 22 runs unit and integration tests without an install. For browser and PDF 
 ## Coverage boundaries
 
 - **Integration** checks local Markdown links, source isolation, missing and stale compositions, and repeated reference builds.
+- [Composition](../../tests/integration/composition.test.js) builds independent fictional biographies in sequence, checks profile isolation and verifies role guide references. The tests supply explicit presentations. Editorial judgment stays with the agent.
 - **Browser** exercises every registered design and palette at 320, 390 and 1240 px. It checks that the preview serves only generated files, rejects write methods and handles overflow, native print invocation, preview controls and entry order after print.
 - **PDF** tests synthetic calendar geometry and opens every generated download from a long fictional profile. It checks A4 dimensions, blank pages, entry order, the project link and one-day annotation.
 - **Visual review** covers typography, contrast, keyboard focus and clipping. Attach matching before and after captures to the PR. Historical screenshots are review evidence rather than executable assertions.

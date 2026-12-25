@@ -23,4 +23,4 @@ Read the [keyword method](../../.agents/skills/cv-compose/references/keywords.md
 | [Tech lead](../../.agents/skills/cv-compose/references/roles/tech-lead.md) | Decisions, team scope and delivery |
 | [DevOps](../../.agents/skills/cv-compose/references/roles/devops.md) | Infrastructure, delivery and operations |
 
-Other roles work without a guide. Add a guide only for recurring needs. Link it here, use existing [group IDs](catalog.md#technology-groups) and include a concrete evidence boundary.
+Other roles work without a guide. Add a guide only for recurring needs. Link it here, use existing [group IDs](catalog.md#technology-groups) and include a concrete evidence boundary. Reserve inline code in role guides for group IDs so the [reference check](../../tests/integration/composition.test.js) can validate them.
