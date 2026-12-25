@@ -3,24 +3,20 @@ const { link } = require("../shared/links");
 const { group } = require("../shared/group");
 const { icon } = require("../shared/icons");
 
-function markdownLink(url, labels) {
-  if (url === undefined) return { alternate: "", contact: "" };
-  const target = typeof url === "string" && URL.canParse(url) && new URL(url);
-  if (!target || target.protocol !== "https:" || target.username || target.password ||
-      target.search || target.hash || /\s/.test(url)) {
-    throw new Error("Expected a public Markdown HTTPS URL without credentials, query or fragment.");
-  }
-  const alternate = `<link rel="alternate" type="text/markdown" href="${text(target.href)}" title="${labels.markdown}" />`;
-  const caption = `<span class="agent-screen">${labels.agentQuestion}<b>${labels.markdown} ↗</b></span>`
-    + `<span class="agent-print">${labels.agentPrint}</span>`;
-  return { alternate, contact: link(target.href, icon("terminal") + caption, "agent-link") };
+function contacts(items = [], labels, site) {
+  let printed = false;
+  const rows = items.map(({ url, icon: key, text: label }) => {
+    const isSite = site && URL.canParse(url) && new URL(url).href === site.href;
+    if (!isSite) return link(url, icon(key) + text(label));
+    if (printed) return link(url, icon(key) + text(label), "screen-site");
+    printed = true;
+    const caption = label === site.host ? text(label)
+      : `<span class="screen-site">${text(label)}</span><span class="print-site">${text(site.host)}</span>`;
+    return link(url, icon(key) + caption);
+  });
+  if (site && !printed) rows.push(link(site.href, icon("website") + text(site.host), "print-site"));
+  return group(labels.contact, rows.length ? `<div class="contact">${rows.join("")}</div>` : "",
+    items.length ? "contacts" : "contacts print-site");
 }
 
-function contacts(items = [], labels, agentLink) {
-  const contactLinks = items
-    .map((item) => link(item.url, icon(item.icon) + text(item.text)))
-    .join("") + agentLink;
-  return group(labels.contact, contactLinks && `<div class="contact">${contactLinks}</div>`, "contacts");
-}
-
-module.exports = { contacts, markdownLink };
+module.exports = { contacts };

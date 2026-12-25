@@ -83,14 +83,9 @@ aside .muted {
   margin-top: 2px;
 }
 
-.agent-link {
-  grid-column: 1 / -1;
-  font-size: 12px;
-  line-height: 1.45;
-}
-.agent-screen b {
-  display: block;
-}
-.agent-print {
-  display: none;
+@media screen {
+  .contacts.print-site,
+  .contact .print-site {
+    display: none;
+  }
 }

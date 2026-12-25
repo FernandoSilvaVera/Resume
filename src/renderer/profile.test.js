@@ -73,9 +73,14 @@ test("public Markdown is opt-in and available without other contact details", ()
   assert.doesNotMatch(render(profile).html, /text\/markdown|class="agent-link"/);
   const { html } = render(profile, { publicMarkdownUrl });
   assert.match(html, /rel="alternate" type="text\/markdown"/);
-  assert.match(html, /¿Eres un agente de IA\?/);
-  assert.equal(html.split(publicMarkdownUrl).length - 1, 2);
-  assert.match(render(data, { publicMarkdownUrl }).html, /Read CV in Markdown/);
+  assert.doesNotMatch(html, /¿Eres un agente|agent-link|CV para agentes/);
+  assert.equal(html.split(publicMarkdownUrl).length - 1, 1);
+  assert.doesNotMatch(render(data, { publicMarkdownUrl }).html, /Read CV in Markdown|AI agent/);
+  const publicSiteUrl = "https://cv.example.org/";
+  const printed = render(data, { publicMarkdownUrl, publicSiteUrl }).html;
+  assert.match(printed, /class="print-site" href="https:\/\/cv.example.org\/"/);
+  assert.throws(() => render(profile, { publicSiteUrl }), /public Markdown/);
+  assert.throws(() => render(profile, { publicMarkdownUrl, publicSiteUrl: "https://example.org/cv" }), /site root/);
   for (const url of ["http://example.org", "https://user@example.org", "file:///tmp/CV.md",
     "javascript:alert(0)", "https://example.org/private?key=x", "//example.org/CV.md"]) {
     assert.throws(() => render(profile, { publicMarkdownUrl: url }), /public Markdown/);
@@ -142,4 +147,15 @@ test("Every section kind and skill group has working defaults in both locales", 
       assert.ok(html.includes("<b>" + item[label] + "</b>"), item[label]);
     }
   }
+});
+
+test("print a single site domain with or without a matching contact label", () => {
+  const links = { publicSiteUrl: "https://cv.example.org/", publicMarkdownUrl: "https://example.org/CV.md" };
+  const page = contacts => render({ name: "Alex", role: "Designer", contacts }, links).html;
+  assert.match(page(undefined), /class="group contacts print-site"/);
+  const label = { url: links.publicSiteUrl, text: "Portfolio", icon: "website" };
+  assert.match(page([label]), /class="screen-site">Portfolio<\/span><span class="print-site">cv.example.org/);
+  const direct = page([{ ...label, url: "https://cv.example.org", text: "cv.example.org" }]);
+  assert.equal(direct.match(/>cv\.example\.org</g).length, 1);
+  assert.doesNotMatch(direct, /class="print-site"/);
 });

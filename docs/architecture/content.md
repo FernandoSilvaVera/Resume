@@ -38,7 +38,7 @@ Both builds embed only referenced images. An optional `images/favicon.svg` overr
 
 Default to private. Only after explicit authorization, add `publicMarkdownUrl` to `source.json`. Use a public HTTPS link to the raw Markdown without credentials, query or fragment. Verify the unauthenticated response matches CV.md and review its entire contents, including material omitted from the visual CV. Omit the field for private sources.
 
-The first contact group and the HTML alternate link point to the same URL. Print uses a compact label. Repository hints alone never enable these links.
+The HTML head advertises the public Markdown. To print a discreet website contact, also set `publicSiteUrl` to the approved HTTPS origin. Repository hints alone never enable these links.
 
 ## Education
 

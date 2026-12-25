@@ -16,6 +16,8 @@ def check(filename, entry_count):
             if abs(page.rect.width - 595.28) > 2 or abs(page.rect.height - 841.89) > 2:
                 raise ValueError(f"{filename}: page {page.number + 1} is not A4")
             text = page.get_text()
+            if "CV for AI agents" in text or (page.number == 0 and "cv.example.org" not in text):
+                raise ValueError(f"{filename}: unexpected print contact")
             normalized = re.sub(r"\s+", "", text).casefold()
             studies += normalized.count("examplecollegesep2018–jun2020")
             if page.number == 0 and not all(s in text for s in ("Orchestration", "MCP", "AGENTS.md", "Claude", "Codex CLI", "OpenCode")):
@@ -31,8 +33,8 @@ def check(filename, entry_count):
             raise ValueError(f"{filename}: unexpected entry order {entries}")
         if labels != ["2025-01-05 · 1 contribution"]:
             raise ValueError(f"{filename}: unexpected calendar annotations {labels}")
-        if "https://example.org/CV.md" not in links:
-            raise ValueError(f"{filename}: missing public Markdown link")
+        if "https://cv.example.org/" not in links:
+            raise ValueError(f"{filename}: missing public website link")
         if "https://example.org/" not in links:
             raise ValueError(f"{filename}: missing project link")
 
