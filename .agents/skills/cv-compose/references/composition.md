@@ -13,7 +13,7 @@ Use the [presentation contract](../../../../docs/architecture/content.md) for fi
 
 1. Keep source headings flexible. Choose the most useful [section defaults](../../../../docs/architecture/catalog.md#sections). Keep specific employers, freelance clients and projects distinct. Avoid repeating a project under multiple headings.
 2. Select a few relevant groups for the available space. Mark a group `featured` only when it merits early placement. Preserve deliberate ordering within each set. Use concise localized labels for custom groups.
-3. For each entry verify dates, role, links, actions, results and technology scope against its own evidence. Keep only authorized fields. Check for stale names, images and links when switching profiles.
+3. For each entry verify dates, role, links, actions, results and technology scope against its own evidence. Keep only authorized fields. Use the approved image path in `logo` for a project as well as an employer. A standalone project keeps its title and optional link without a company field. Check for stale names, images and links when switching profiles.
 4. After rendering, compare the visible summary, entries, badges and language with the source. Report omitted details, uncertain matches and catalog gaps separately from the CV.
 
 Example. A biography says “I built a reporting API in Go at Example Labs.” A backend focus could use `kind: experience` for an employment section if employment is confirmed, `group: languages` and `tech: ["go"]`. The API style remains unspecified.
