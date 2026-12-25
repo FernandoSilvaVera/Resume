@@ -11,7 +11,7 @@ function workspace(t) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "resume-test-"));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   const root = path.join(temp, "source");
-  for (const name of ["LICENSE", "package.json", "tools", "src", "profiles/example", "docs/development/setup.md"]) {
+  for (const name of ["LICENSE", ".vscode/settings.json", "package.json", "tools", "src", "profiles/example", "docs/development/setup.md"]) {
     fs.cpSync(path.join(repo, name), path.join(root, name), {
       recursive: true,
       filter(file) {

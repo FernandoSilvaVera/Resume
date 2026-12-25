@@ -4,3 +4,5 @@ node_modules
 /starter/
 /site/
 /profiles/local/
+# Keep old private files out of commits even after migration.
+/profile/

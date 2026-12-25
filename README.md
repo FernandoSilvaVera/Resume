@@ -7,6 +7,7 @@ With Node 22, run `npm run cv:init`, edit `profiles/local/cv.json` and run `npm 
 | Directory | Purpose |
 | --- | --- |
 | `.agents/` | Coding skills |
+| `.vscode/` | Profile suggestions and validation |
 | `.github/` | Pull request workflow |
 | `docs/` | Architecture and contributor guides |
 | `profiles/` | Example, local and reference profiles |
