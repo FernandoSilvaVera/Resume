@@ -1,5 +1,4 @@
 {
-  "title": "Resume",
   "name": "resume-template",
   "version": "7.0.7",
   "scripts": {
@@ -22,12 +21,7 @@
     "ci": "npm run ci:fast && npm run test:browser && npm run test:pdf",
     "ci:release": "npm run pdf:site && npm run check:site"
   },
-  "description": "Static CV builder with portable profiles, designs and palettes",
-  "keywords": [
-    "resume",
-    "cv",
-    "template"
-  ],
+  "description": "Agent-managed Markdown CV generator for static websites and A4 PDFs",
   "homepage": "https://github.com/FernandoSilvaVera/Resume",
   "license": "MIT",
   "repository": {
