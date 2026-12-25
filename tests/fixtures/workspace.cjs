@@ -64,7 +64,7 @@ function buildLongProfile(root, counts, metadata) {
   const ids = Array.from({ length: 25 }, (_, i) => "job-" + i);
   const profile = example();
   profile.skills.unshift(
-    { label: "AI agents", featured: true, tech: ["codex", "codex-cloud"] },
+    { label: "AI agents", featured: true, tech: ["codex", "codex-cloud", "claude", "codex-cli", "opencode"] },
     { label: "Orchestration", featured: true, tech: ["mcp", "agent-skills", "agents-md", "subagents"] },
   );
   const work = profile.sections[0];

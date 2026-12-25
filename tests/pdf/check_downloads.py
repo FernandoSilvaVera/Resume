@@ -15,7 +15,7 @@ def check(filename, entry_count):
             if abs(page.rect.width - 595.28) > 2 or abs(page.rect.height - 841.89) > 2:
                 raise ValueError(f"{filename}: page {page.number + 1} is not A4")
             text = page.get_text()
-            if page.number == 0 and not all(s in text for s in ("Orchestration", "MCP", "AGENTS.md")):
+            if page.number == 0 and not all(s in text for s in ("Orchestration", "MCP", "AGENTS.md", "Claude", "Codex CLI", "OpenCode")):
                 raise ValueError(f"{filename}: featured skills missing on the first page")
             if not text.strip():
                 raise ValueError(f"{filename}: blank page {page.number + 1}")
