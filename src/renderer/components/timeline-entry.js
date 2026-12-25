@@ -10,9 +10,12 @@ function timelineEntry(item, { image, labels, id }) {
       ? `<span class="monogram" aria-hidden="true">${text(item.initials)}</span>`
       : "";
   const label = text(item.title);
-  const title = `<h3>${item.url ? link(item.url, label) : label}</h3>`;
+  const heading = item.url ? link(item.url, label) : label;
   const dates = period(item, labels.locale);
   const organization = item.institution || item.company;
+  const title = !organization && logo
+    ? `<h3 class="company">${logo}${heading}</h3>`
+    : `<h3>${heading}</h3>`;
   const nameClass = item.institution ? "institution" : "company-name";
   const employer = organization
     ? `<div class="company">${logo}<span class="${nameClass}">${text(organization)}</span></div>`
