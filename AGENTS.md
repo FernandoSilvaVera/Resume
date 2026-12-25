@@ -16,7 +16,6 @@ Build a static CV from one profile. Keep the public example, local data and refe
 | [tools](tools/AGENTS.md) | Local server and build commands |
 | [tests](tests/) | Integration and visual checks |
 | public, site, starter | Local build, reference build and portable sources |
-| [legacy](legacy/bootstrap/) | Historical Bootstrap theme |
 
 Read the local guide for each affected area, including when working from the root. Follow [the contribution workflow](docs/development/workflow.md).
 

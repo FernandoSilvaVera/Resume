@@ -16,8 +16,5 @@ With Node 22, run `npm run cv:init`, edit `profiles/local/cv.json` and run `npm 
 | `tests/` | Cross-module and visual evidence |
 | `public/` | Generated local site |
 | `site/`, `starter/` | Reference build and portable export |
-| `legacy/bootstrap/` | Historical Bootstrap theme |
-
-To rebuild the historical theme, run `npm ci --prefix legacy/bootstrap` and `npm run build:legacy`.
 
 [Setup and PDF](docs/development/setup.md) · [Project guide](docs/README.md) · [Contributing](docs/development/workflow.md) · [License](LICENSE)
