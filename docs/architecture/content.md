@@ -14,6 +14,10 @@ flowchart TD
 
 Write the source record last. A changed input requires a fresh composition. Digests catch stale files. The agent verifies factual accuracy, source identity and publication consent separately.
 
+## Composition
+
+Use [role guidance](roles.md) to choose a focus and the [composition guide](../../.agents/skills/cv-compose/references/composition.md) to map evidence into [catalog entries](catalog.md). The source can use natural headings and tool names in any order.
+
 ## Featured skills
 
 Set `featured: true` on a short skill group to show it alongside the profile highlights. Other groups stay with education and languages. The agent chooses the groups and their order. The first rendered group keeps the `#stack` anchor. Omitting the flag keeps the original layout.
