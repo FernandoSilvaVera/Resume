@@ -1,53 +1,38 @@
 {
-    "title": "Resume",
-    "siteProfile": "fernando.json",
-    "name": "resume-template",
-    "version": "7.0.7",
-    "scripts": {
-        "build": "node scripts/build-profile.js",
-        "build:assets": "node scripts/build-assets.js",
-        "build:pug": "node scripts/build-pug.js",
-        "build:scripts": "node scripts/build-scripts.js",
-        "build:scss": "node scripts/build-scss.js",
-        "clean": "node scripts/clean.js",
-        "start": "npm run build && npm run serve",
-        "serve": "node scripts/serve.js",
-        "start:debug": "npm run build:legacy && node scripts/start-debug.js",
-        "build:legacy": "npm run clean && npm run build:pug && npm run build:scss && npm run build:scripts && npm run build:assets",
-        "start:legacy": "npm run build:legacy && node scripts/start.js",
-        "cv:init": "node scripts/build-profile.js --init",
-        "build:site": "node scripts/build-profile.js --owner",
-        "test": "node --test scripts/*.test.js",
-        "pdf": "npm run build && node scripts/build-presentations.js",
-        "pdf:site": "npm run build:site && node scripts/build-presentations.js --owner",
-        "starter": "node scripts/export-starter.js"
-    },
-    "description": "Plantilla estática de currículum con diseños y colores intercambiables",
-    "keywords": [
-        "resume",
-        "cv",
-        "template"
-    ],
-    "homepage": "https://github.com/FernandoSilvaVera/Resume",
-    "license": "MIT",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/FernandoSilvaVera/Resume.git"
-    },
-    "dependencies": {
-        "bootstrap": "5.2.3"
-    },
-    "devDependencies": {
-        "autoprefixer": "10.4.14",
-        "browser-sync": "2.29.1",
-        "chokidar": "3.5.3",
-        "concurrently": "6.3.0",
-        "postcss": "8.4.21",
-        "prettier": "2.8.6",
-        "pug": "3.0.2",
-        "sass": "1.60.0",
-        "shelljs": "^0.8.5",
-        "upath": "2.0.1"
-    },
-    "private": true
+  "title": "Resume",
+  "siteProfile": "fernando.json",
+  "name": "resume-template",
+  "version": "7.0.7",
+  "scripts": {
+    "build": "node scripts/build-profile.js",
+    "build:assets": "npm --prefix legacy/bootstrap run build:assets",
+    "build:pug": "npm --prefix legacy/bootstrap run build:pug",
+    "build:scripts": "npm --prefix legacy/bootstrap run build:scripts",
+    "build:scss": "npm --prefix legacy/bootstrap run build:scss",
+    "clean": "npm --prefix legacy/bootstrap run clean",
+    "start": "npm run build && npm run serve",
+    "serve": "node scripts/serve.js",
+    "start:debug": "npm --prefix legacy/bootstrap run start:debug",
+    "build:legacy": "npm --prefix legacy/bootstrap run build",
+    "start:legacy": "npm --prefix legacy/bootstrap run start",
+    "cv:init": "node scripts/build-profile.js --init",
+    "build:site": "node scripts/build-profile.js --owner",
+    "test": "node --test scripts/*.test.js",
+    "pdf": "npm run build && node scripts/build-presentations.js",
+    "pdf:site": "npm run build:site && node scripts/build-presentations.js --owner",
+    "starter": "node scripts/export-starter.js"
+  },
+  "description": "Static CV builder with portable profiles, designs and palettes",
+  "keywords": [
+    "resume",
+    "cv",
+    "template"
+  ],
+  "homepage": "https://github.com/FernandoSilvaVera/Resume",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FernandoSilvaVera/Resume.git"
+  },
+  "private": true
 }
