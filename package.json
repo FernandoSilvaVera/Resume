@@ -14,9 +14,11 @@
     "pdf:site": "npm run build:site && node src/pdf/build-presentations.js --owner",
     "starter": "node src/export/starter.js",
     "styles": "tailwindcss -i src/design-system/preview.css -o src/design-system/preview.min.css --minify",
-    "test:browser": "node tests/browser.cjs",
-    "test:integration": "node --test \"tests/*.test.js\" && node .agents/skills/cv-starter/scripts/check.cjs",
-    "verify": "npm test && npm run test:integration && npm run test:browser"
+    "test:browser": "node --test \"tests/browser/*.test.js\"",
+    "test:integration": "node --test \"tests/integration/*.test.js\"",
+    "verify": "npm test && npm run test:integration && npm run test:browser",
+    "test:starter": "node --test tests/integration/starter.test.js",
+    "test:pdf": "python3 -B -m unittest discover -s tests/pdf"
   },
   "description": "Static CV builder with portable profiles, designs and palettes",
   "keywords": [

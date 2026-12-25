@@ -1,43 +1,23 @@
-// Run in a checkout without touching user data or existing outputs.
 const fs = require("node:fs");
 const path = require("node:path");
-const os = require("node:os");
 const assert = require("node:assert/strict");
-const { execFileSync } = require("node:child_process");
+const test = require("node:test");
 const { randomUUID } = require("node:crypto");
+const { workspace, run } = require("../fixtures/workspace.cjs");
 
-const root = path.resolve(__dirname, "../../../..");
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), "resume-test-"));
-const source = path.join(temp, "source");
-const app = path.join(temp, "app");
-const marker = randomUUID();
-const run = (cwd, ...args) =>
-  execFileSync(process.execPath, args, {
-    cwd,
-    env: { ...process.env, NODE_PATH: "" },
-    stdio: "inherit",
-  });
-
-function checkFiles(dir) {
+function checkFiles(dir, marker) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
     assert(!entry.isSymbolicLink(), "Unexpected export symlink");
-    if (entry.isDirectory()) checkFiles(file);
+    if (entry.isDirectory()) checkFiles(file, marker);
     else assert(!fs.readFileSync(file).includes(marker), "Private marker in export");
   }
 }
 
-try {
-  fs.mkdirSync(source);
-  for (const name of ["LICENSE", "package.json", "tools", "src", "examples", "docs/development/setup.md"]) {
-    fs.cpSync(path.join(root, name), path.join(source, name), {
-      recursive: true,
-      filter: file => {
-        assert(!fs.lstatSync(file).isSymbolicLink(), "Check source symlinks");
-        return true;
-      },
-    });
-  }
+test("the exported starter rebuilds independently without private data", t => {
+  const source = workspace(t);
+  const marker = randomUUID();
+  const app = path.join(source, "..", "app");
   for (const name of ["profiles/local", "profiles/fernando", "profile", "site/assets/img", "site/cv", "public"]) {
     const dir = path.join(source, name);
     fs.mkdirSync(dir, { recursive: true });
@@ -50,17 +30,14 @@ try {
     assert(!fs.existsSync(path.join(app, name)), "Unexpected starter resource " + name);
   }
   const profile = path.join(app, "profiles/local/cv.json");
-  assert.deepEqual(JSON.parse(fs.readFileSync(profile)), JSON.parse(fs.readFileSync(path.join(root, "examples/profile.json"))));
-  run(app, "--test", "src/**/*.test.js");
   const custom = JSON.parse(fs.readFileSync(profile));
+  assert.deepEqual(custom, require("../../examples/profile.json"));
+  run(app, "--test", "src/**/*.test.js");
   custom.name = "Vega Example";
   fs.writeFileSync(profile, JSON.stringify(custom));
   run(app, "tools/build.js", "--init");
   run(app, "tools/build.js");
   assert(fs.readFileSync(path.join(app, "public/index.html"), "utf8").includes(custom.name));
   assert(fs.existsSync(path.join(app, "public/comparar.html")));
-  checkFiles(app);
-  console.log("Standalone starter check passed.");
-} finally {
-  fs.rmSync(temp, { recursive: true, force: true });
-}
+  checkFiles(app, marker);
+});

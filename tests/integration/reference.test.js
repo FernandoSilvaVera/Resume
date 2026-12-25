@@ -2,15 +2,10 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const os = require("node:os");
-const { execFileSync } = require("node:child_process");
+const { workspace, run } = require("../fixtures/workspace.cjs");
 
 test("a second site build preserves generated PDFs but refreshes static downloads", t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "resume-site-"));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  for (const dir of ["src", "tools"]) {
-    fs.cpSync(path.resolve(__dirname, "..", dir), path.join(root, dir), { recursive: true });
-  }
+  const root = workspace(t);
   const fixture = path.join(root, "profiles/demo");
   fs.mkdirSync(path.join(fixture, "static/cv/designs"), { recursive: true });
   fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({ siteProfile: "demo/profile.json" }));
@@ -19,7 +14,7 @@ test("a second site build preserves generated PDFs but refreshes static download
   }));
   const files = ["Example.pdf", "designs/tecnico-azul.pdf", "guide.pdf"];
   for (const file of files) fs.writeFileSync(path.join(fixture, "static/cv", file), "seed");
-  const build = () => execFileSync(process.execPath, ["tools/build.js", "--owner"], { cwd: root });
+  const build = () => run(root, "tools/build.js", "--owner");
   build();
   for (const file of files) {
     const output = path.join(root, "site/cv", file);
