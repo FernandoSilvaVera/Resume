@@ -87,6 +87,12 @@ test("all CV variants, preview navigation and print ordering", async t => {
         await page.setViewportSize({ width, height: 840 });
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           [design, width].join(" "));
+        if (design === "tecnico" && width < 831) {
+          const readable = await page.locator(".skills li").evaluateAll(items =>
+            items.every(item => getComputedStyle(item).color === getComputedStyle(document.querySelector(".work p")).color)
+          );
+          assert(readable, "Mobile technical skills should use the body text color");
+        }
       }
       await page.pdf({ preferCSSPageSize: true, printBackground: true });
       assert.deepEqual(await ids(), sequence);
