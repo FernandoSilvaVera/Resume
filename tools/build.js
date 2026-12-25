@@ -69,7 +69,7 @@ function checkDestination(folder, { record = false } = {}) {
 }
 
 function build(owner = false, checkOnly = false) {
-  const { folder, file } = select({ owner });
+  const { folder, file } = select();
   const output = owner ? site : path.join(root, "public");
   const { profile, activity } = load({ folder, file });
   if (owner && !profile.pdf) profile.pdf = "CV.pdf";

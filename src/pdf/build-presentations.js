@@ -8,7 +8,7 @@ const { designs, colors, resolve } = require("../core/appearance");
 const owner = process.argv.includes("--owner");
 const site = path.resolve(__dirname, owner ? "../../site" : "../../public");
 const { select, load } = require("../sources/profile");
-const pdf = owner ? load(select({ owner })).profile.pdf || "CV.pdf" : "CV.pdf";
+const pdf = owner ? load(select()).profile.pdf || "CV.pdf" : "CV.pdf";
 const html = path.join(site, "index.html");
 
 async function build() {

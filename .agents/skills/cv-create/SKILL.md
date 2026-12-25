@@ -5,12 +5,13 @@ description: Create a first CV, import a document or connect an existing Markdow
 
 ## Identify the source
 
-Read [source selection](../../../docs/architecture/sources.md). Check the resolved folder and whether it already has a CV. Keep the public example, template and personal repositories separate. Do not print environment values or edit a read-only snapshot.
+Read [source selection](../../../docs/architecture/sources.md). Verify the intended owner and local path first. Keep secrets out of chat and Git.
 
-- Existing CV.md. Verify the owner and destination. Use the existing document. For a remote source, use a local checkout for edits.
-- First CV. Copy [the template](assets/template/) including `.gitignore` to a **new** sibling folder. Leave existing paths intact. Use a local repository if requested. Creating or publishing a remote requires authorization.
+- First CV. Copy [the blank template](assets/template/) including `.gitignore` into a **new** sibling folder. Preserve existing folders. Start with the owner's facts. Never clone the public example as a starting profile.
+- Existing folder. Use its CV.md in place. A local profile needs no Git repository.
+- Repository. Follow [checkout and update](references/checkout.md) for a requested URL, branch or revision. Use the example URL only for an explicit demo or when managing that owner's profile.
 
-Connect the chosen folder with `RESUME_LOCAL_PATH` in Resume's ignored `.env`. Preserve other settings. If another CV is selected, use `--profile` for a temporary preview unless asked to switch. Confirm the effective source before writing.
+Set `RESUME_LOCAL_PATH` in Resume's ignored `.env`. Keep unrelated settings. Replace or clear sample repository hints when connecting another person. If a different CV is already selected, use `--profile` for a temporary preview unless asked to switch. Confirm the effective source before editing.
 
 ## Fill and verify
 

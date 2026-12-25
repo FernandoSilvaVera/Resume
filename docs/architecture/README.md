@@ -39,7 +39,7 @@ Apply the [product model](../../.agents/rules/product.md) first. A parallel mana
 
 | Source | Owns |
 | --- | --- |
-| [Sources](../../src/sources/) | Resolve a local document or read-only GitHub snapshot |
+| [Sources](../../src/sources/) | Select and read a local CV.md and assets |
 | [Markdown](../../src/markdown/) | Parse CV.md |
 | [Core](../../src/core/) | Validation, appearance and download resolution |
 | [Catalog](../../src/catalog/) | Labels, aliases and SVG colors |
