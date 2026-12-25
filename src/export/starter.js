@@ -7,7 +7,7 @@ const folder = path.join(root, "starter");
 if (fs.existsSync(folder)) throw new Error("Move the existing starter directory before exporting again.");
 const files = [
   "LICENSE", ".vscode/settings.json", "src/core/profile.js", "src/core/profile.test.js", "profiles/example/cv.json", "profiles/example/CV.md", "tools/serve.js", "tools/build.js",
-  "tools/new-profile.js", ".env.example", "tools/editor.js", "src/web/editor",
+  "profiles/template/CV.md", "profiles/template/AGENTS.md", "profiles/template/.gitignore", ".env.example", "tools/editor.js", "src/web/editor",
   "src/web/resume/profile.html", "src/web/preview/comparar.html",
   "src/catalog/icons.json", "src/catalog/technologies.json", "src/catalog/sectors.json",
   "src/catalog/labels.js", "src/catalog/labels.test.js", "src/core/appearance.test.js", "src/core/profile.schema.json",
@@ -21,7 +21,7 @@ for (const file of files) fs.cpSync(path.join(root, file), path.join(folder, fil
 
 const { scripts } = require("../../package.json");
 const selected = Object.fromEntries(
-  ["cv:new", "cv:init", "cv:validate", "editor", "build", "start", "serve", "test", "pdf"].map(name => [name, scripts[name]])
+  ["cv:init", "cv:validate", "editor", "build", "start", "serve", "test", "pdf"].map(name => [name, scripts[name]])
 );
 fs.writeFileSync(path.join(folder, "package.json"),
   JSON.stringify({ name: "my-cv", private: true, scripts: selected }, null, 2) + "\n");

@@ -2,7 +2,6 @@
 
 | Command | Result |
 | --- | --- |
-| `npm run cv:new -- ../MyResume` | Create a blank Markdown profile in a new directory |
 | `npm run cv:init` | Create a local profile if missing |
 | `npm run cv:validate` | Check the profile without publishing files |
 | `npm run editor` | Edit a local CV with live previews and explicit saves |

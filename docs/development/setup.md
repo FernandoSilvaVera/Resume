@@ -4,7 +4,7 @@ Use Node 22. Web generation requires no install.
 
 ## One Markdown file
 
-Run `npm run cv:new -- ../MyResume` in the engine to create a fresh content folder. Open it with `npm run editor -- --profile ../MyResume`. For recurring use, set `RESUME_LOCAL_PATH=../MyResume` in the engine's ignored `.env`. Only commit approved content and public images to your profile repository. Markdown backups stay in `CV.backup.md`.
+Copy `profiles/template/` (including its ignore file) to a **new** sibling folder such as `../MyResume`. Use an existing profile in place. Open it with `npm run editor -- --profile ../MyResume`. For recurring use, set `RESUME_LOCAL_PATH=../MyResume` in the engine's ignored `.env`. Only commit approved content and public images to your profile repository. Markdown backups stay in `CV.backup.md`.
 
 ## Local editor
 
