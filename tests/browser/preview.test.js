@@ -147,6 +147,16 @@ test("all CV variants, preview navigation and print ordering", async t => {
         );
         assert(readable, design + " study dates must inherit the sidebar foreground");
       }
+      if (design === "panoramico") {
+        for (const media of ["print", "screen"]) {
+          await page.emulateMedia({ media });
+          const readable = await page.locator(".sidebar-details .skills li").evaluateAll(items =>
+            items.length > 0 && items.every(item =>
+              getComputedStyle(item).color === getComputedStyle(document.querySelector(".work p")).color)
+          );
+          assert(readable, "Panoramic skill labels need the body text color in " + media);
+        }
+      }
       const ids = () => page.locator("article").evaluateAll(items => items.map(el => el.id));
       const sequence = await ids();
       for (const width of [320, 390, 1240]) {
