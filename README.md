@@ -4,6 +4,23 @@ La [web actual](https://cv.fernandosilvavera.com/) se publica desde `site/`. Con
 
 Los cambios de la web se revisan mediante una PR a `master`. Después del merge se despliegan los archivos de `site/` en la raíz del sitio y se comprueba la descarga del PDF.
 
+## Tecnologías del CV
+
+El catálogo [scripts/technologies.json](scripts/technologies.json) define el nombre visible y el icono de cada tecnología. Las tres secciones de experiencia y la barra lateral usan las mismas claves. El HTML incluye texto y símbolos SVG reutilizables para que funcionen sin JavaScript, sin red y al imprimir desde disco.
+
+1. Edita el atributo `data-tech` de la lista correspondiente en [site/index.html](site/index.html). El orden de las claves determina el de las etiquetas. Para una lista nueva puedes partir de `<ul class="tools" aria-label="Tecnologías" data-tech="laravel react openai"></ul>` en su propia línea.
+2. Si falta una tecnología, añade una clave al catálogo con `label` y `path` (el atributo `d` de un trazado SVG). El lienzo por defecto es de 24 × 24. Usa `size` para otra medida, `outline: true` para dibujar con trazo y `source` para identificar el origen. Para reutilizar un icono existente basta con `{ "label": "Laravel Blade", "icon": "laravel" }`.
+3. Ejecuta los comandos de abajo desde la raíz con Node.js 22. El generador actualiza los elementos de cada lista y el bloque `technology-icons`. No edites a mano su contenido generado.
+4. Regenera el PDF según la sección siguiente. Incluye la página y el PDF actualizado en la misma revisión.
+
+```sh
+node scripts/build-technologies.js
+node scripts/build-technologies.js --check
+node --test scripts/build-technologies.test.js
+```
+
+Se utilizan trazados propios, de [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0) y de [Devicon](https://github.com/devicons/devicon) (MIT, aviso incluido en el HTML). El catálogo identifica los trazados importados.
+
 ## Calendario del CV
 
 El SVG conserva el aspecto del calendario al imprimir. La web y el PDF leen la fecha inicial y los recuentos diarios de `data-start` y `data-counts` en `site/index.html`. Al actualizar la actividad, usa la misma consulta de GitHub para los recuentos, los colores del SVG, el total y la fecha de corte.
