@@ -1,5 +1,6 @@
 # Project guide
 
+- [Start with an agent](../README.md)
 - [Single-file CV](architecture/markdown.md)
 - [Profile sources](architecture/sources.md)
 - [Architecture and data flow](architecture/README.md)
