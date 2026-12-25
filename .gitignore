@@ -7,3 +7,4 @@ node_modules
 # Keep old private files out of commits even after migration.
 /profile/
 /.env
+/CV.backup.md
