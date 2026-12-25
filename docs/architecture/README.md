@@ -21,6 +21,23 @@ flowchart LR
 
 [Frontend](frontend.md) · [Design system](../design-system/README.md)
 
+## Choose the smallest change
+
+```mermaid
+flowchart TD
+  A[Requested outcome] --> B{Existing capability}
+  B -->|Yes| C[Reuse it]
+  B -->|No| D{Contextual judgment}
+  D -->|Yes| E{Recurring task}
+  E -->|Yes| F[Skill]
+  E -->|No| G[Direct agent action]
+  D -->|No| H{Repeatable technical operation}
+  H -->|Yes| I[Code and tests]
+  H -->|No| J[Rule or documentation]
+```
+
+Apply the [product model](../../.agents/rules/product.md) first. A parallel management path is out of scope regardless of implementation.
+
 ## Modules
 
 | Source | Owns |

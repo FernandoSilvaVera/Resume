@@ -1,6 +1,6 @@
 # Resume
 
-Create a CV with a coding agent. Keep your content in **one CV.md** and generate a static website and A4 PDFs from it.
+Resume is an **Agent-only** CV generator. Your agent manages the profile and publication. Keep your content in **one CV.md** and generate a static website and A4 PDFs from it.
 
 [Live example](https://cv.fernandosilvavera.com/) · [Design gallery](https://cv.fernandosilvavera.com/comparar.html?view=gallery) · [Blank template](profiles/template/CV.md) · [Filled example](profiles/example/CV.md)
 
@@ -19,7 +19,7 @@ recommend a design and generate a PDF. Show me what needs review.
 Keep everything local until I ask you to publish.
 ```
 
-If the agent cannot discover skills, point it to [cv-create](.agents/skills/cv-create/SKILL.md). Prefer manual editing? See [setup](docs/development/setup.md).
+If the agent cannot discover skills, point it to [cv-create](.agents/skills/cv-create/SKILL.md).
 
 ## Continue by task
 
@@ -68,17 +68,17 @@ flowchart LR
 
 | Root directory | Responsibility |
 | --- | --- |
-| [.agents/](.agents/skills/) | Skills for creating, editing, reviewing and delivering a CV |
+| [.agents/](.agents/skills/) | Product rules and task-specific skills |
 | [.github/](.github/) | Pull request template |
 | [docs/](docs/README.md) | Architecture, setup, testing and release guides |
 | [profiles/](profiles/) | Blank template, fictional example and ignored local profile |
 | [src/](src/) | Profile reader, validation, catalogs, layouts, rendering and export |
 | [tests/](tests/) | Integration, browser and PDF checks with fictional data |
-| [tools/](tools/) | Build commands, local editor, server and CI checks |
+| [tools/](tools/) | Agent tooling for builds, preview and CI checks |
 | `public/` | Generated personal website and downloads |
 | `site/` | Generated reference release |
 | `starter/` | Portable source copy with a blank local CV |
 
 ## Contribute
 
-Keep editorial decisions in [skills](.agents/skills/) and follow [AGENTS.md](AGENTS.md). Use code for predictable operations that can be tested. See [architecture](docs/architecture/README.md), [commands](docs/development/commands.md), [tests](docs/testing/README.md), [CI](docs/ci/README.md), [PR workflow](docs/development/workflow.md) and [license](LICENSE).
+Start with [AGENTS.md](AGENTS.md) and the [product rules](.agents/rules/product.md). See [architecture](docs/architecture/README.md), [commands](docs/development/commands.md), [tests](docs/testing/README.md), [CI](docs/ci/README.md), [PR workflow](docs/development/workflow.md) and [license](LICENSE).
