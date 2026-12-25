@@ -242,3 +242,14 @@
 @container cv (max-width: 830px) {
   .pic .initials { width: 60px; height: 60px; border-radius: 50%; font-size: 22px; }
 }
+@container cv (max-width: 830px) {
+  .group.featured-skills {
+    order: 2;
+  }
+  [data-featured-skills] .skills .tools li {
+    font-size: 13px;
+  }
+  [data-featured-skills] .skills .tools {
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  }
+}

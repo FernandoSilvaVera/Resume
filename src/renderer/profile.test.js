@@ -81,3 +81,22 @@ test("public Markdown is opt-in and available without other contact details", ()
     assert.throws(() => render(profile, { publicMarkdownUrl: url }), /public Markdown/);
   }
 });
+
+test("Only selected skill groups move ahead of sidebar details", () => {
+  const skill = { label: "Agents", tech: ["codex", "codex-cloud"] };
+  const orchestration = { label: "Orchestration", tech: ["mcp", "agent-skills", "agents-md", "subagents"] };
+  const featured = [skill, orchestration].map(item => ({ ...item, featured: true }));
+  const withSkills = skills => render({ ...data, skills }).html;
+  const mixed = withSkills([data.skills[0], ...featured]);
+  const [intro, details] = mixed.split('<div class="sidebar-details">');
+  assert.match(intro, /<b>Agents<\/b>.*<b>Orchestration<\/b>/s);
+  assert.match(details, /<b>Development<\/b>/);
+  assert.doesNotMatch(details, /<b>Agents<\/b>|<b>Orchestration<\/b>/);
+  assert.doesNotMatch(intro, /<b>Development<\/b>|href="#codex-cloud"/);
+  for (const html of [mixed, withSkills(featured), withSkills([skill])]) {
+    assert.equal(html.match(/id="stack"/g).length, 1);
+    assert.equal(html.match(/<b>Agents<\/b>/g).length, 1);
+  }
+  assert.doesNotMatch(withSkills([]), /id="stack"/);
+  assert.throws(() => withSkills([{ ...skill, featured: "yes" }]), /featured/);
+});

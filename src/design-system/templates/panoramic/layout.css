@@ -71,7 +71,7 @@ aside .bio {
     margin-left: -34px;
     padding-left: 34px;
 }
-.group.distinction:last-child {
+.group.distinction:nth-last-child(1 of .distinction) {
     margin-right: -34px;
     padding-right: 34px;
 }
@@ -230,7 +230,7 @@ h2:after {
     padding: 0;
     border: 0;
 }
-#stack {
+.skill-details {
     grid-row: 1/3;
 }
 .sidebar-details .cap {
@@ -425,7 +425,7 @@ h2:after {
         padding: 0;
         background: none;
     }
-    #stack {
+    .skill-details {
         grid-area: 3/1/4/-1;
     }
     #education {
@@ -491,4 +491,103 @@ h2:after {
   .right > .sidebar-details { display:block; }
   .right > .sidebar-details .group { margin-top:12px; }
   .right > .sidebar-details .cap { color:var(--accent); }
+}
+[data-featured-skills] #perfil aside {
+    padding-top: 18px;
+}
+[data-featured-skills] #perfil aside .pic {
+    width: 112px;
+    height: 112px;
+}
+[data-featured-skills] aside .contacts {
+    padding-block: 7px;
+}
+[data-featured-skills] aside .distinction {
+    padding-block: 9px;
+}
+.featured-skills.group {
+    grid-area: 3/1/4/-1;
+    margin: 0;
+    border: 0;
+    padding: 0 0 8px;
+}
+.featured-skills .cap {
+    display: none;
+}
+.featured-skills .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+[data-featured-skills] .featured-skills .skills > div {
+    flex: auto;
+    margin: 0;
+    font-size: 11.5px;
+}
+.featured-skills .tools {
+    justify-content: space-between;
+    gap: 5px 9px;
+    margin-top: 4px;
+}
+[data-featured-skills] .featured-skills .tools li {
+    font-size: 10.7px;
+    color: var(--muted);
+}
+.featured-skills .tools svg {
+    background: white;
+    box-shadow: 0 0 0 1px white;
+}
+[data-featured-skills] #perfil .timeline article ~ article {
+    margin-top: 7px;
+    padding-top: 7px;
+}
+[data-featured-skills] .sheet + .sheet aside:has(.skill-details) {
+    gap: 14px;
+    padding-block: 14px;
+}
+[data-featured-skills] .sidebar-details:has(.skill-details) {
+    grid-template-columns: 1fr 182px;
+    gap: 10px 12px;
+}
+[data-featured-skills] .skill-details .skills > div {
+    grid-template-columns: 110px 1fr;
+    align-items: baseline;
+    margin-top: 3px;
+    font-size: 11px;
+}
+[data-featured-skills] .skill-details .tools {
+    gap: 4px 6px;
+    margin-top: 0;
+}
+[data-featured-skills] .skill-details .tools li {
+    font-size: 11px;
+}
+[data-featured-skills] .skill-details .tools svg {
+    height: 11px;
+    width: 11px;
+}
+@container cv (max-width:830px) {
+    [data-featured-skills] #perfil aside .pic {
+        width: clamp(59px, 17vw, 80px);
+        height: auto;
+    }
+    .featured-skills.group {
+        background: var(--surface);
+        color: white;
+        padding: 10px 0 14px;
+    }
+    .featured-skills .skills {
+        display: grid;
+    }
+    .featured-skills .tools {
+        display: grid;
+        justify-content: start;
+    }
+    [data-featured-skills] .skill-details .skills > div {
+        margin-top: 9px;
+    }
+    [data-featured-skills] #perfil .timeline article ~ article {
+        margin-top: 14px;
+        padding-top: 14px;
+    }
 }
