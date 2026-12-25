@@ -12,7 +12,7 @@ Run `npm run cv:validate` after composing. This checks inputs without writing ou
 | `RESUME_REPOSITORY` | Agent | Optional repository URL |
 | `RESUME_REF` | Agent | Optional branch, tag or commit |
 
-[.env.example](../../.env.example) describes the public [MyResume](https://github.com/FernandoSilvaVera/MyResume) reference. The agent sets the selected folder in Resume's ignored `.env`. Copying the example alone selects nothing. Keep secrets and personal files out of the engine repository.
+[.env.example](../../.env.example) describes the public [MyResume](https://github.com/FernandoSilvaVera/MyResume) reference. For a persistent default, set the selected folder in Resume's ignored `.env`. Copying the example alone selects nothing. Keep secrets and personal files out of the engine repository.
 
 ## Selection order
 
