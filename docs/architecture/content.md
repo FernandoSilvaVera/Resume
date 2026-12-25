@@ -1,0 +1,15 @@
+# Presentation contract
+
+The agent reads a biography in any Markdown style and prepares a local `.generated/` directory in Resume. Keep these files outside both repositories and all public outputs.
+
+```mermaid
+flowchart TD
+  A[Biography and approved images] --> B[Agent]
+  B --> C[Presentation and source record]
+  C --> D[Validate and render]
+```
+
+- `profile.json` contains the [presentation fields](../../src/core/profile.schema.json). Name and role are required. The [runtime schema](../../src/core/profile.js) adds current catalog and appearance keys.
+- `source.json` records `markdownSha256` and `profileSha256` as lowercase SHA-256 digests of the exact CV.md and profile.json bytes. Include `repository` and the full `revision` for Git sources. Never include credentials.
+
+Write the source record last. A changed input requires a fresh composition. Digests catch stale files. The agent verifies factual accuracy, source identity and publication consent separately.
