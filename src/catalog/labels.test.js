@@ -29,7 +29,7 @@ test("Reject unknown and duplicate keys", () => {
 
 test("Keep the sample synchronized with the catalog", () => {
   const { render } = require("../renderer/render");
-  const { html } = render(require("../../examples/profile.json"));
+  const { html } = render(require("../../profiles/example/cv.json"));
   assert.equal(renderTechnologies(html, "en"), html);
 });
 

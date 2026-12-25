@@ -10,8 +10,7 @@ Build a static CV from one profile. Keep the public example, local data and refe
 | [docs](docs/README.md) | Architecture, checks and delivery |
 | [.agents/skills](.agents/skills/) | Repeatable CV tasks |
 | [.github](.github/) | Pull request template |
-| [profiles](profiles/AGENTS.md) | Reference data and assets |
-| [examples](examples/) | Fictional profiles |
+| [profiles](profiles/AGENTS.md) | Example, local and reference profiles |
 | [src](docs/architecture/README.md) | Independent CV modules |
 | [tools](tools/AGENTS.md) | Local server and build commands |
 | [tests](tests/AGENTS.md) | Integration, browser and PDF checks |

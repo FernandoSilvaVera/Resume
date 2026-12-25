@@ -11,7 +11,7 @@ function workspace(t) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "resume-test-"));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   const root = path.join(temp, "source");
-  for (const name of ["LICENSE", "package.json", "tools", "src", "examples", "docs/development/setup.md"]) {
+  for (const name of ["LICENSE", "package.json", "tools", "src", "profiles/example", "docs/development/setup.md"]) {
     fs.cpSync(path.join(repo, name), path.join(root, name), {
       recursive: true,
       filter(file) {
@@ -30,7 +30,7 @@ function run(cwd, ...args) {
 }
 
 function longProfile() {
-  const profile = structuredClone(require("../../examples/profile.json"));
+  const profile = structuredClone(require("../../profiles/example/cv.json"));
   const entries = profile.sections[0].items;
   profile.sections[0].items = Array.from({ length: 25 }, (_, i) => ({
     ...entries[0], id: "job-" + i, title: "Test entry " + i,

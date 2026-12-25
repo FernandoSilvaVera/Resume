@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { render } = require("./render");
-const data = require("../../examples/profile.json");
+const data = require("../../profiles/example/cv.json");
 const { calendar } = require("./calendar");
 
 test("Render both documents and preserve sections", () => {

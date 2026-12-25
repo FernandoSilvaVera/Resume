@@ -4,12 +4,8 @@ const { designs, colors, resolve } = require("../src/core/appearance");
 const { render } = require("../src/renderer/render");
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "site");
-// Keep existing local edits readable during the directory migration.
-const current = path.join(root, "profiles/local");
-const previous = path.join(root, "profile");
-const local = !fs.existsSync(path.join(current, "cv.json")) && fs.existsSync(path.join(previous, "cv.json"))
-  ? previous : current;
-const example = path.join(root, "examples/profile.json");
+const local = path.join(root, "profiles/local");
+const example = path.join(root, "profiles/example/cv.json");
 
 function init() {
   fs.mkdirSync(local, { recursive: true });

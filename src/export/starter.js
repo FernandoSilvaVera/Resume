@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, "../..");
 const folder = path.join(root, "starter");
 if (fs.existsSync(folder)) throw new Error("Move the existing starter directory before exporting again.");
 const files = [
-  "LICENSE", "examples/profile.json", "tools/serve.js", "tools/build.js",
+  "LICENSE", "profiles/example/cv.json", "tools/serve.js", "tools/build.js",
   "src/web/resume/profile.html", "src/web/preview/comparar.html",
   "src/catalog/icons.json", "src/catalog/technologies.json", "src/catalog/sectors.json",
   "src/catalog/labels.js", "src/catalog/labels.test.js", "src/core/appearance.test.js", "src/core/profile.schema.json",
@@ -24,6 +24,6 @@ fs.writeFileSync(path.join(folder, "package.json"),
   JSON.stringify({ name: "my-cv", private: true, scripts: selected }, null, 2) + "\n");
 fs.copyFileSync(path.join(root, "docs/development/setup.md"), path.join(folder, "README.md"));
 fs.mkdirSync(path.join(folder, "profiles/local"), { recursive: true });
-fs.copyFileSync(path.join(root, "examples/profile.json"), path.join(folder, "profiles/local/cv.json"));
-fs.writeFileSync(path.join(folder, ".gitignore"), "node_modules/\npublic/\nprofiles/local/\nprofile/\n");
+fs.copyFileSync(path.join(root, "profiles/example/cv.json"), path.join(folder, "profiles/local/cv.json"));
+fs.writeFileSync(path.join(folder, ".gitignore"), "node_modules/\npublic/\nprofiles/local/\n");
 console.log("Starter ready. Edit starter/profiles/local/cv.json.");

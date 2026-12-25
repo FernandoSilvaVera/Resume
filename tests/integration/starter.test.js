@@ -31,7 +31,7 @@ test("the exported starter rebuilds independently without private data", t => {
   }
   const profile = path.join(app, "profiles/local/cv.json");
   const custom = JSON.parse(fs.readFileSync(profile));
-  assert.deepEqual(custom, require("../../examples/profile.json"));
+  assert.deepEqual(custom, require("../../profiles/example/cv.json"));
   run(app, "--test", "src/**/*.test.js");
   custom.name = "Vega Example";
   fs.writeFileSync(profile, JSON.stringify(custom));
