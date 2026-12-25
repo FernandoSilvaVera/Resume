@@ -40,10 +40,6 @@
       "pattern": "^[a-zA-Z0-9_-]+\\.pdf$",
       "description": "Filename for the reference site only."
     },
-    "calendar": {
-      "type": "string",
-      "description": "Relative path to daily contribution data."
-    },
     "design": {
       "type": "string"
     },

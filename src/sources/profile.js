@@ -62,12 +62,12 @@ function select({ owner = false, editor = false } = {}) {
   const configured = settings();
   if (configured.repo && (editor || owner))
     throw new Error("Use a local checkout for editing or publishing a reference site");
-  if (configured.folder || configured.repo) {
-    const folder = configured.folder || remote(configured);
-    return { folder, file: "CV.md" };
+  const folder = configured.folder ?? (configured.repo ? remote(configured)
+    : owner ? path.join(root, "profiles/example") : local);
+  if (!fs.existsSync(path.join(folder, "CV.md"))) {
+    throw new Error("Missing CV.md in " + folder + ". Select a profile or start from profiles/template/. See README.md");
   }
-  if (owner) return { folder: path.join(root, "profiles/example"), file: "CV.md" };
-  return { folder: local, file: fs.existsSync(path.join(local, "CV.md")) ? "CV.md" : "cv.json" };
+  return { folder, file: "CV.md" };
 }
 
 function readData(folder, file) {
@@ -79,8 +79,7 @@ function readData(folder, file) {
 
 function load({ folder, file }) {
   const source = readData(folder, file).toString();
-  if (file === "CV.md") return { ...parseMarkdown(source), source };
-  return { profile: JSON.parse(source), source };
+  return { ...parseMarkdown(source), source };
 }
 
 module.exports = { settings, select, readData, load, local };

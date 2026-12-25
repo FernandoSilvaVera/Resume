@@ -29,15 +29,13 @@ test("the exported starter rebuilds independently without private data", t => {
   for (const name of ["profiles/fernando", "site/assets/img", "site/cv", "node_modules", ".git"]) {
     assert(!fs.existsSync(path.join(app, name)), "Unexpected starter resource " + name);
   }
-  const profile = path.join(app, "profiles/local/cv.json");
-  const custom = JSON.parse(fs.readFileSync(profile));
-  assert.deepEqual(custom, require("../../profiles/example/cv.json"));
+  const profile = path.join(app, "profiles/local/CV.md");
+  const blank = fs.readFileSync(profile, "utf8");
+  assert.equal(blank, fs.readFileSync(path.join(app, "profiles/template/CV.md"), "utf8"));
   run(app, "--test", "src/**/*.test.js");
-  custom.name = "Vega Example";
-  fs.writeFileSync(profile, JSON.stringify(custom));
-  run(app, "tools/build.js", "--init");
+  fs.writeFileSync(profile, blank.replace("Your name", "Vega Example"));
   run(app, "tools/build.js");
-  assert(fs.readFileSync(path.join(app, "public/index.html"), "utf8").includes(custom.name));
+  assert(fs.readFileSync(path.join(app, "public/index.html"), "utf8").includes("Vega Example"));
   assert(fs.existsSync(path.join(app, "public/comparar.html")));
   checkFiles(app, marker);
 });

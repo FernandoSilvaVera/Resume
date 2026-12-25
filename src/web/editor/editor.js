@@ -87,7 +87,7 @@ window.onbeforeunload = event => {
 const names = {
   name: "Full name", role: "Job title", specialty: "Specialty", summary: "Summary",
   description: "Description", locale: "CV language", photo: "Photo file",
-  calendar: "Activity file", design: "Template", color: "Palette",
+  design: "Template", color: "Palette",
   school: "School and year", tech: "Technologies", url: "Link", headingId: "Heading ID",
   id: "ID", logo: "Logo file", items: "Entries", skills: "Skill groups",
 };
@@ -235,7 +235,7 @@ function show(tab) {
     form.replaceChildren(tag("h2", "Personal details"), ...fields("name", "role", "specialty", "summary"),
       tag("h2", "Appearance"), pair("design", "color"), ...fields("locale"),
       tag("h2", "Local files"), help("Use paths relative to your profile. Leave the photo blank for initials."),
-      data.markdown ? fields("photo")[0] : pair("photo", "calendar"), ...fields("description"));
+      ...fields("photo"), ...fields("description"));
   } else if (tab === "sidebar") {
     form.replaceChildren(...fields("contacts", "highlights", "skills"), tag("h2", "Background"),
       ...fields("education", "school", "languages"));

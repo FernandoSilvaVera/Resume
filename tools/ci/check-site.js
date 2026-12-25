@@ -10,9 +10,8 @@ const { select, load } = require("../../src/sources/profile");
 const { checkDestination } = require("../build");
 const input = select({ owner: true });
 checkDestination(input.folder);
-const { profile, activity: embedded } = load(input);
+const { profile, activity } = load(input);
 profile.pdf ||= "CV.pdf";
-const activity = embedded ?? (profile.calendar ? require(path.join(input.folder, profile.calendar)) : null);
 const site = path.join(root, "site");
 const downloads = [];
 for (const design of Object.keys(designs)) {

@@ -8,7 +8,6 @@
     "start": "npm run build && npm run serve",
     "serve": "node tools/serve.js",
     "cv:validate": "node tools/build.js --validate",
-    "cv:init": "node tools/build.js --init",
     "build:site": "node tools/build.js --owner",
     "test": "node --test \"src/**/*.test.js\"",
     "pdf": "npm run build && node src/pdf/build-presentations.js",

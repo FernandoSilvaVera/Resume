@@ -11,7 +11,8 @@ test("portable editor previews drafts and saves validated changes only", async t
   const root = workspace(t);
   run(root, "src/export/starter.js");
   const cwd = path.join(root, "starter");
-  const file = path.join(cwd, "profiles/local/cv.json");
+  const file = path.join(cwd, "profiles/local/CV.md");
+  fs.copyFileSync(path.join(cwd, "profiles/example/CV.md"), file);
   const initial = fs.readFileSync(file, "utf8");
   const server = spawn(process.execPath, ["tools/editor.js"], {
     cwd, env: testEnv({ PORT: "0" }), stdio: ["ignore", "pipe", "inherit"],
@@ -25,7 +26,7 @@ test("portable editor previews drafts and saves validated changes only", async t
   }};
   assert.equal((await fetch(url + "save", post)).status, 403);
   assert.equal((await fetch(url + "profile")).status, 404);
-  assert.equal((await fetch(url + "profiles/local/cv.json")).status, 404);
+  assert.equal((await fetch(url + "profiles/local/CV.md")).status, 404);
 
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
   t.after(() => browser.close());
@@ -56,11 +57,11 @@ test("portable editor previews drafts and saves validated changes only", async t
   assert.equal(fs.readFileSync(file, "utf8"), initial);
   await page.locator("#save").click();
   await page.getByText("Saved locally", { exact: true }).waitFor();
-  const saved = JSON.parse(fs.readFileSync(file));
+  const saved = require("../../src/markdown/profile").parseMarkdown(fs.readFileSync(file, "utf8")).profile;
   assert.equal(saved.name, "Vega Example");
   assert(saved.skills[0].tech.includes("php"));
   assert.equal(saved.sections[0].items[0].title, "Designer");
-  assert.equal(fs.readFileSync(path.join(cwd, "profiles/local/cv.backup.json"), "utf8"), initial);
+  assert.equal(fs.readFileSync(path.join(cwd, "profiles/local/CV.backup.md"), "utf8"), initial);
   assert.match(fs.readFileSync(path.join(cwd, "public/index.html"), "utf8"), /Vega Example/);
   assert(!fs.existsSync(path.join(cwd, "public/editor.js")));
   // Force a late error after the index has been replaced. Neither version may be lost.
@@ -81,7 +82,7 @@ test("portable editor previews drafts and saves validated changes only", async t
   assert.equal(failed, 400);
   assert.equal(fs.readFileSync(index, "utf8"), before);
   assert.equal(fs.readFileSync(file, "utf8"), current);
-  assert.equal(fs.readFileSync(path.join(cwd, "profiles/local/cv.backup.json"), "utf8"), initial);
+  assert.equal(fs.readFileSync(path.join(cwd, "profiles/local/CV.backup.md"), "utf8"), initial);
   fs.rmdirSync(preview);
   fs.renameSync(preview + ".saved", preview);
   const tab = page.waitForEvent("popup");
