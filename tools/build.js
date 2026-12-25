@@ -7,6 +7,9 @@ const root = path.resolve(__dirname, "..");
 const site = path.join(root, "site");
 const { select, readImage, load } = require("../src/sources/profile");
 
+const { directory, publishMarkdown } = require("../src/discovery/markdown");
+const { publicLinks } = require("../src/discovery/urls");
+
 const resources = {
   "src/web/preview/preview.js": "assets/js/preview.js",
   "src/design-system/preview.min.css": "assets/css/preview.css",
@@ -24,7 +27,10 @@ function renderProfile({ profile, activity, source }, folder, pdf) {
     const type = { jpg: "jpeg", svg: "svg+xml" }[ext] || ext;
     return "data:image/" + type + ";base64," + bytes.toString("base64");
   };
-  const page = render(profile, { image, contributions: activity, pdf, publicMarkdownUrl: source.publicMarkdownUrl, publicSiteUrl: source.publicSiteUrl });
+  const { publicMarkdownUrl, publicSiteUrl, publishMarkdown, publicRepositoryUrl } = source;
+  const page = render(profile, {
+    image, contributions: activity, pdf, publicMarkdownUrl, publicSiteUrl, publishMarkdown, publicRepositoryUrl,
+  });
   const icon = "images/favicon.svg";
   if (fs.existsSync(path.join(folder, icon))) page.favicon = readImage(folder, icon);
   return page;
@@ -65,9 +71,20 @@ function checkDestination(folder, { record = false } = {}) {
   if (record) fs.writeFileSync(marker, source);
 }
 
+function checkSeparation(folder, file, output) {
+  const source = fs.realpathSync(folder);
+  const target = fs.existsSync(output) ? fs.realpathSync(output) : output;
+  const inside = (parent, child) => child === parent || child.startsWith(parent + path.sep);
+  if (inside(target, source) || inside(source, target) ||
+      inside(target, fs.realpathSync(path.join(folder, file)))) {
+    throw new Error("Profile and generated output must not overlap.");
+  }
+}
+
 function build(owner = false, checkOnly = false) {
   const { folder, file } = select();
   const output = owner ? site : path.join(root, "public");
+  checkSeparation(folder, file, output);
   const composition = load({ folder, file });
   const { profile } = composition;
   if (owner && !profile.pdf) profile.pdf = "CV.pdf";
@@ -75,6 +92,7 @@ function build(owner = false, checkOnly = false) {
   const downloads = names.map(name => path.join(output, name));
   const available = owner && downloads.every(file => fs.existsSync(file));
   const page = renderProfile(composition, folder, available ? profile.pdf : "");
+  const index = directory(profile, publicLinks(composition.source), composition.source.publicSections);
   if (checkOnly) return console.log("Profile validated.");
   if (owner) checkDestination(folder, { record: true });
   fs.mkdirSync(output, { recursive: true });
@@ -82,6 +100,7 @@ function build(owner = false, checkOnly = false) {
     for (const file of downloads) fs.rmSync(file, { force: true });
   }
   fs.writeFileSync(path.join(output, "favicon.svg"), page.favicon);
+  publishMarkdown(output, composition.markdown, index);
   publishAssets(output);
   publishPages(output, page, available ? names : []);
   console.log("Generated " + path.relative(root, output) + "/index.html");

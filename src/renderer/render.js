@@ -17,7 +17,7 @@ function template(file, fields) {
   });
 }
 
-function render(profile, { image, contributions, pdf = "", publicMarkdownUrl, publicSiteUrl } = {}) {
+function render(profile, { image, contributions, pdf = "", ...discovery } = {}) {
   require("../core/profile").validate(profile);
   const { design = "actual", color = "" } = profile;
   if (pdf && !/^[a-zA-Z0-9_-]+\.pdf$/.test(pdf)) throw new Error("Invalid PDF filename");
@@ -30,7 +30,7 @@ function render(profile, { image, contributions, pdf = "", publicMarkdownUrl, pu
     stack: localizedLabel(sectionKinds.skills, locale),
     languages: localizedLabel(sectionKinds.languages, locale),
   };
-  const { alternate, site } = metadata({ publicMarkdownUrl, publicSiteUrl });
+  const { alternate, site } = metadata(discovery);
   const options = { ...labels, design, color, pdf };
   const { sections, education } = content(profile.sections || [], image, labels);
   const page = template("profile.html", {
