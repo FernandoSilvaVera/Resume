@@ -95,10 +95,12 @@ function build(owner = false, checkOnly = false) {
     const versions = path.join(folder, "versions.html");
     if (fs.existsSync(versions)) {
       fs.mkdirSync(path.join(site, "cv"), { recursive: true });
-      const link = available
-        ? `href="${profile.pdf}" download>Descargar CV en PDF`
-        : 'href="../">Ver CV';
-      const archive = fs.readFileSync(versions, "utf8").replace("{{primaryDownload}}", link);
+      const template = fs.readFileSync(versions, "utf8");
+      if (!template.includes("{{primaryLink}}")) {
+        throw new Error("Place {{primaryLink}} inside the primary anchor in versions.html and provide its label.");
+      }
+      const link = available ? `href="${profile.pdf}" download` : 'href="../"';
+      const archive = template.replaceAll("{{primaryLink}}", link);
       fs.writeFileSync(path.join(site, "cv/index.html"), versionLinks(path.join(site, "cv"), archive));
     }
   } else {
