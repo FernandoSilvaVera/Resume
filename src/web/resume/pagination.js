@@ -1,7 +1,9 @@
 (() => {
   const main = document.querySelector("main");
-  const first = main.querySelector(".sheet");
-  const portrait = first.querySelector(".pic");
+  const first = main.firstElementChild;
+  const content = first.querySelector("[data-content]");
+  const sidebar = first.querySelector("[data-sidebar]");
+  const portrait = sidebar.querySelector("[data-portrait]");
 
   // Keep the layout stable while pagination temporarily detaches the sidebar.
   document.documentElement.toggleAttribute("data-featured-skills", !!first.querySelector(".featured-skills"));
@@ -17,11 +19,16 @@
   }
 
   function addSheet() {
-    const sheet = document.createElement("section");
-    sheet.className = "sheet";
-    sheet.innerHTML = '<div class="columns"><aside></aside><div class="right"></div></div>';
-    sheet.querySelector("aside").append(portrait.cloneNode(true));
-    if (wide && !details.isConnected) sheet.querySelector("aside").append(details);
+    const sheet = first.cloneNode(false);
+    sheet.removeAttribute("id");
+    sheet.removeAttribute("aria-label");
+    sheet.removeAttribute("style");
+    const columns = content.parentElement.cloneNode(false);
+    const aside = sidebar.cloneNode(false);
+    aside.append(portrait.cloneNode(true));
+    if (wide && !details.isConnected) aside.append(details);
+    columns.append(aside, content.cloneNode(false));
+    sheet.append(columns);
     main.append(sheet);
     return sheet;
   }
@@ -33,7 +40,7 @@
     const heading = section.querySelector("h2").cloneNode(true);
     heading.removeAttribute("id");
     heading.setAttribute("aria-hidden", "true");
-    part.append(heading, section.querySelector(".timeline").cloneNode(false));
+    part.append(heading, section.querySelector("[data-entries]").cloneNode(false));
     return part;
   }
 
@@ -57,27 +64,25 @@
     }
   }
 
-  function paginate() {
-    changes.disconnect();
-    main.classList.add("measuring");
-    fitCompanyNames();
-
-    // Reassemble fragments before measuring again. Preserve links and listeners.
+  // Reassemble fragments before measuring again. Preserve links and listeners.
+  function restoreSections() {
     for (const part of main.querySelectorAll("[data-continues]")) {
       const section = document.getElementById(part.dataset.continues);
-      section.querySelector(".timeline").append(...part.querySelectorAll("article"));
+      section.querySelector("[data-entries]").append(...part.querySelector("[data-entries]").children);
       part.remove();
     }
-    const sections = [...main.querySelectorAll(".right > section")];
-    // Wide headers reserve technical details for the second page.
-    const groups = wide ? [] : [...main.querySelectorAll("aside > :not(.pic)")];
+    const sections = [...main.querySelectorAll("[data-content] > section")];
+    const groups = wide ? [] : [...main.querySelectorAll("[data-sidebar] > :not([data-portrait])")];
     if (wide) details.remove();
     for (const block of [...sections, ...groups]) block.remove();
-    for (const sheet of main.querySelectorAll(".sheet + .sheet")) sheet.remove();
+    while (first.nextElementSibling) first.nextElementSibling.remove();
+    return { sections, groups };
+  }
 
-    let right = first.querySelector(".right");
+  function paginateContent(sections) {
+    let right = content;
     for (const section of sections) {
-      let timeline = section.querySelector(".timeline");
+      let timeline = section.querySelector("[data-entries]");
       const entries = [...timeline.children];
       timeline.replaceChildren();
       right.append(section);
@@ -88,35 +93,47 @@
         // Keep each heading with its first entry.
         if (timeline.childElementCount === 1) {
           if (right.childElementCount === 1) continue;
-          right = addSheet().querySelector(".right");
+          right = addSheet().querySelector("[data-content]");
           right.append(section);
         } else {
           const part = continuation(section);
-          right = addSheet().querySelector(".right");
+          right = addSheet().querySelector("[data-content]");
           right.append(part);
-          timeline = part.querySelector(".timeline");
+          timeline = part.querySelector("[data-entries]");
           timeline.append(entry);
         }
       }
     }
+  }
 
-    let aside = first.querySelector("aside");
+  function paginateSidebar(groups) {
+    let sheet = first;
+    let aside = sidebar;
     for (const group of groups) {
       aside.append(group);
       if (overflows(aside) && aside.childElementCount > 2) {
-        const next = aside.closest(".sheet").nextElementSibling || addSheet();
-        aside = next.querySelector("aside");
+        sheet = sheet.nextElementSibling || addSheet();
+        aside = sheet.querySelector("[data-sidebar]");
         aside.append(group);
       }
     }
     if (wide && !details.isConnected && details.childElementCount) {
       // Short profiles can fit the details on the first page.
-      first.querySelector(".right").append(details);
-      if (overflows(first.querySelector(".right"))) {
+      content.append(details);
+      if (overflows(content)) {
         details.remove();
         addSheet();
       }
     }
+  }
+
+  function paginate() {
+    changes.disconnect();
+    main.classList.add("measuring");
+    fitCompanyNames();
+    const { sections, groups } = restoreSections();
+    paginateContent(sections);
+    paginateSidebar(groups);
     main.classList.remove("measuring");
     changes.observe(main, { childList: true, characterData: true, subtree: true });
   }

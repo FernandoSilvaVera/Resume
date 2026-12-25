@@ -12,7 +12,7 @@ function timeline(section, context) {
   const variant = ["freelance", "education"].includes(kind) ? ` class="${kind}"` : "";
   return `<section${id(section.id)}${variant}>
   <h2${id(section.headingId)}>${icon(section.icon ?? defaults.icon)}${text(title)}</h2>
-  <div class="timeline">
+  <div class="timeline" data-entries>
     ${section.items.map(item => timelineEntry(item, context)).join("\n")}
   </div>
 </section>`;
