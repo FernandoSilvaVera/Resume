@@ -33,7 +33,7 @@
     },
     "photo": {
       "type": "string",
-      "description": "Image path relative to the profile folder."
+      "description": "Relative file path under images/ in the profile folder."
     },
     "pdf": {
       "type": "string",
@@ -177,7 +177,7 @@
                 },
                 "logo": {
                   "type": "string",
-                  "description": "Image path relative to the profile folder."
+                  "description": "Relative file path under images/ in the profile folder."
                 },
                 "initials": {
                   "type": "string"

@@ -16,5 +16,5 @@ Set `RESUME_LOCAL_PATH` in Resume's ignored `.env`. Keep unrelated settings. Rep
 ## Fill and verify
 
 1. Use [import](references/import.md) for supplied material and [interview](references/interview.md) for gaps. Skip completed steps. Follow the [Markdown format](../../../docs/architecture/markdown.md) and [catalogs](../../../docs/architecture/catalog.md).
-2. Edit CV.md directly. Localize visible headings and remove unused sections. Keep images relative and approved for the intended audience. Never use example facts.
+2. Edit CV.md directly. Localize visible headings and remove unused sections. Use approved [profile images](../../../docs/architecture/markdown.md#images). Never use example facts.
 3. Validate and build the same profile. Inspect the local result, including identity, sections and links. Report missing evidence separately. Offer [design comparison](../cv-appearance/SKILL.md) or [PDF](../cv-pdf/SKILL.md) when relevant. Stop at local delivery unless publication is requested.

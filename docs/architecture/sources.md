@@ -27,7 +27,7 @@ flowchart LR
 2. A process-level `RESUME_LOCAL_PATH` overrides the same key in `.env`.
 3. Without a local path, or if CV.md is missing, the command stops. No other profile is selected.
 
-For a connected sibling profile, use `RESUME_LOCAL_PATH=../MyResume` across validation, preview, PDF generation and [release checks](../deployment/README.md). A single-command override does not persist. Only trusted local profiles may supply release assets.
+For a connected sibling profile, use `RESUME_LOCAL_PATH=../MyResume` across validation, preview, PDF generation and [release checks](../deployment/README.md). A single-command override does not persist. Check [profile images](markdown.md#images) before release.
 
 ## Migrating URL-only configurations
 

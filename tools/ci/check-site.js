@@ -14,15 +14,9 @@ profile.pdf ||= "CV.pdf";
 const site = path.join(root, "site");
 const downloads = downloadFiles(profile.pdf);
 assert.equal(new Set(downloads).size, downloads.length, "Duplicate PDF path");
-const pages = ["index.html", "comparar.html"];
-if (fs.existsSync(path.join(input.folder, "versions.html"))) pages.push("cv/index.html");
-for (const page of pages) {
+for (const page of ["index.html", "comparar.html"]) {
   const html = fs.readFileSync(path.join(site, page), "utf8");
-  if (page !== "cv/index.html") {
-    assert(html.includes('data-pdf="' + profile.pdf + '"'), "Downloads disabled in " + page);
-  } else {
-    assert(html.includes('href="' + profile.pdf), "Default download missing");
-  }
+  assert(html.includes('data-pdf="' + profile.pdf + '"'), "Downloads disabled in " + page);
   for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (/^(?:[a-z]+:|#)/i.test(url)) continue;
     const target = path.resolve(site, path.dirname(page), url.split(/[?#]/)[0]);

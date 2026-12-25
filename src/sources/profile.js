@@ -33,8 +33,19 @@ function readData(folder, file) {
   return fs.readFileSync(source);
 }
 
+function readImage(folder, file) {
+  const root = fs.realpathSync(folder);
+  const target = path.join(root, file);
+  if (!file.startsWith("images/") || file.includes("\\") ||
+      file.split("/").some(part => !part || part.startsWith(".")) ||
+      !/\.(png|jpe?g|webp|svg)$/i.test(file) || fs.realpathSync(target) !== target) {
+    throw new Error("Invalid image path. Use a file under images/.");
+  }
+  return fs.readFileSync(target);
+}
+
 function load({ folder, file }) {
   return parseMarkdown(readData(folder, file).toString());
 }
 
-module.exports = { select, readData, load };
+module.exports = { select, readImage, load };
