@@ -1,10 +1,3 @@
-.sheet + .sheet .timeline article ~ article {
-    margin-top: 5px;
-    padding-top: 5px;
-}
-.sheet + .sheet .timeline article {
-    line-height: 1.32;
-}
 .sheet + .sheet .work .tools {
     gap: 3px;
 }
@@ -22,15 +15,6 @@
 }
 .sheet + .sheet .employer h3 ~ .sector {
     font-size: 11px;
-}
-@container cv (max-width:830px) {
-    .sheet + .sheet .timeline article ~ article {
-        margin-top: 14px;
-        padding-top: 14px;
-    }
-    .sheet + .sheet .timeline article {
-        line-height: 1.4;
-    }
 }
 @container cv (max-width:830px) {
     #perfil .group.distinction:nth-child(odd of .distinction) {

@@ -29,13 +29,8 @@
     font-size: 10px;
     margin-top: 2px;
 }
-.right section:where(:not(:first-child)) {
-    margin-top: 16px;
-}
 h2 {
-    font-size: 19px;
     gap: 14px;
-    font-weight: 665;
     margin-bottom: 12px;
 }
 h2 .icon {
@@ -48,26 +43,16 @@ h2:after {
 .timeline article {
     grid-template-columns: 157px minmax(0, 1fr) 155px;
     gap: 2px 15px;
-    line-height: 1.39;
-}
-.timeline article ~ article {
-    margin-top: 9px;
-    padding-top: 9px;
 }
 .employer {
     grid-area: 1/1/3/2;
 }
 .company,
 .employer h3 {
-    font-size: 13px;
     color: var(--accent);
 }
 .dates {
     margin-top: 2px;
-    font-size: 11px;
-}
-.sector {
-    font-size: 11.5px;
 }
 .work {
     display: contents;
@@ -75,13 +60,10 @@ h2:after {
 .work h3 {
     grid-area: 1/2;
     margin: 0;
-    font-size: 14px;
-    line-height: 1.3;
 }
 .work p {
     grid-area: 2/2;
     align-self: start;
-    font-size: 12.8px;
 }
 .work p:first-child {
     grid-row: 1/3;
@@ -93,8 +75,6 @@ h2:after {
     margin-top: 1px;
 }
 .work .tools li {
-    font-size: 10.7px;
-    font-weight: 500;
     line-height: 1.4;
     padding: 2px 5px;
     color: var(--body);
@@ -135,7 +115,6 @@ h2:after {
     color: var(--accent);
 }
 .sidebar-details p,
-.skills .tools li,
 .muted {
     color: var(--body);
     font-size: 11.6px;

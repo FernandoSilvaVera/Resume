@@ -1,26 +1,14 @@
 .right {
     padding: 30px 28px 20px;
 }
-.name {
-    font-size: 37px;
-    letter-spacing: -0.052em;
-    font-weight: 735;
-}
 .name span {
     color: var(--accent);
 }
 .role {
-    font-size: 16px;
-    font-weight: 620;
-    margin-top: 4px;
     color: var(--ink);
 }
 .role em {
     color: var(--accent);
-}
-.bio {
-    margin-top: 11px;
-    line-height: 1.45;
 }
 .contributions {
     margin-top: 13px;
@@ -34,12 +22,7 @@
     font-size: 10px;
     margin-top: 1px;
 }
-.right section:where(:not(:first-child)) {
-    margin-top: 15px;
-}
 h2 {
-    font-size: 18px;
-    font-weight: 690;
     gap: 13px;
     margin-bottom: 10px;
 }
@@ -56,7 +39,6 @@ h2::after {
     flex-wrap: wrap;
     align-items: center;
     gap: 3px 9px;
-    line-height: 1.34;
 }
 .employer,
 .work {
@@ -65,9 +47,7 @@ h2::after {
 .company,
 .employer h3 {
     max-width: 145px;
-    font-size: 13px;
     letter-spacing: -0.025em;
-    font-weight: 670;
     padding: 0;
 }
 .company {
@@ -75,30 +55,25 @@ h2::after {
 }
 .work h3 {
     order: 1;
-    font-size: 13.6px;
     flex: 1;
     margin: 0;
     padding-left: 9px;
     border-left: 1px solid var(--edge);
-    line-height: 1.24;
 }
 .dates {
     order: 2;
     margin: 0 0 0 auto;
     color: var(--soft);
-    font-size: 11.3px;
     font-weight: 490;
 }
 .work p {
     order: 3;
     flex: 1 0 100%;
-    font-size: 12.8px;
 }
 .sector {
     order: 4;
     align-items: center;
     gap: 4px;
-    font-size: 11px;
     font-weight: 500;
     line-height: 16px;
     margin: 0;
@@ -123,21 +98,16 @@ article:not(:has(.tools)) .sector::after {
     display: none;
 }
 .work .tools li {
-    font-size: 10.8px;
-    font-weight: 470;
     color: var(--body);
     padding: 0;
     gap: 4px;
     background: none;
 }
 .timeline article ~ article {
-    margin-top: 7px;
-    padding-top: 7px;
     border-color: var(--line);
 }
 .employer h3 {
     max-width: none;
-    font-size: 14px;
 }
 .employer a {
     text-decoration: none;

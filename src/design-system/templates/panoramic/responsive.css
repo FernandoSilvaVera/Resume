@@ -28,11 +28,7 @@
         padding: 0;
         min-height: clamp(59px, 17vw, 80px);
     }
-    .name {
-        font-size: clamp(18px, 5.7vw, 32px);
-    }
     .role {
-        font-size: 13px;
         line-height: 1.4;
     }
     aside .bio {
@@ -58,12 +54,6 @@
         width: 100%;
         gap: 5px;
         min-height: 29px;
-    }
-    .cert b {
-        font-size: 13px;
-    }
-    .cert p {
-        font-size: 10.5px;
     }
     .cert .icon {
         width: 17px;
@@ -97,19 +87,6 @@
         display: flex;
         flex-direction: column;
         gap: 4px;
-    }
-    .timeline article ~ article {
-        margin-top: 14px;
-        padding-top: 14px;
-    }
-    .work h3 {
-        font-size: 15px;
-    }
-    .work p {
-        font-size: 14px;
-    }
-    .work .tools li {
-        font-size: 11.5px;
     }
     .employer {
         display: flex;

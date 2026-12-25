@@ -14,17 +14,8 @@
     header {
         padding: 22px 10px 22px 16px;
     }
-    .name {
-        font-size: clamp(19px, 6.05vw, 32px);
-    }
-    .role {
-        font-size: 13.5px;
-        font-weight: 520;
-        letter-spacing: -0.02em;
-    }
     .bio {
         margin: 18px 18px 0;
-        font-size: 14px;
     }
     .contributions {
         margin: 14px 18px 0;
@@ -52,35 +43,17 @@
     .distinction .cap {
         margin: 0;
     }
-    .cert b {
-        font-size: 15px;
-    }
     .cert {
         gap: 8px;
     }
-    .timeline article ~ article,
-    .sheet + .sheet .timeline article ~ article {
-        margin-top: 13px;
-        padding-top: 13px;
-    }
-    .timeline article,
-    .sheet + .sheet .timeline article {
-        font-size: 14px;
-        line-height: 1.45;
-    }
     .work h3 {
-        font-size: 15px;
         margin-bottom: 4px;
     }
     .work .tools {
         margin-top: 7px;
     }
-    .work .tools li {
-        font-size: 11.5px;
-    }
     .skills .tools li {
         color: var(--body);
-        font-size: 12px;
     }
 }
 @container cv (max-width: 530px) {
@@ -103,7 +76,6 @@
     .company,
     .employer h3 {
         color: var(--accent);
-        font-size: 13px;
     }
     .dates {
         flex-basis: auto;
@@ -113,7 +85,7 @@
         margin-top: 0;
     }
     .calendar-footer {
-        font-family: Inter, sans-serif;
+        font-family: var(--font-body);
     }
 }
 @container cv (max-width: 380px) {

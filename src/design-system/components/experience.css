@@ -1,15 +1,16 @@
 .right section:where(:not(:first-child)) {
-  margin-top: 12px;
+  margin-top: var(--section-gap);
 }
 h2 {
+  font-family: var(--font-heading);
   break-after: avoid;
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 19px;
-  line-height: 1.3;
-  font-weight: 650;
-  letter-spacing: -0.035em;
+  font-size: var(--section-size);
+  line-height: var(--section-leading);
+  font-weight: var(--section-weight);
+  letter-spacing: var(--section-tracking);
   margin-bottom: 8px;
 }
 h2 .icon {
@@ -48,14 +49,14 @@ h3 {
   display: grid;
   grid-template-columns: 152px minmax(0, 1fr);
   gap: 12px;
-  line-height: 1.3;
+  line-height: var(--entry-leading);
   break-inside: avoid;
   scroll-margin-top: 20px;
 }
 .timeline article ~ article {
-  margin-top: 5px;
+  margin-top: var(--entry-space);
   border-top: 1px solid var(--line);
-  padding-top: 5px;
+  padding-top: var(--entry-space);
 }
 .employer {
   color: var(--soft);
@@ -64,10 +65,13 @@ h3 {
 .company,
 .employer h3 {
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--company-size);
   line-height: 1.3;
-  font-weight: 620;
+  font-weight: var(--company-weight);
   letter-spacing: -0.025em;
+}
+.employer h3 {
+  font-size: var(--project-size, var(--company-size));
 }
 .company {
   display: flex;
@@ -85,6 +89,7 @@ h3 {
   object-fit: contain;
 }
 .sector {
+  font-size: var(--sector-size);
   display: flex;
   align-items: flex-start;
   gap: 6px;
@@ -100,13 +105,18 @@ h3 {
   display: block;
   margin-top: 1px;
   font-variant-numeric: tabular-nums;
-  font-size: 11.5px;
+  font-size: var(--date-size);
 }
 .work h3 {
+  font-weight: var(--entry-title-weight);
+  line-height: var(--entry-title-leading);
+  letter-spacing: var(--entry-title-tracking);
   margin-bottom: 2px;
-  font-size: 14px;
+  font-size: var(--entry-title-size);
 }
 .work p {
+  font-size: var(--description-size);
+  line-height: var(--description-leading, inherit);
   text-wrap: pretty;
 }
 .employer a {

@@ -1,0 +1,13 @@
+@container (min-width: 210mm) {
+  .sheet {
+    --entry-space: 12px;
+    --section-gap: 26px;
+    --description-size: 14px;
+    --description-leading: 1.42;
+  }
+}
+
+[data-featured-skills] #perfil aside {
+  --photo-size: 140px;
+  --photo-gap: 25px;
+}
