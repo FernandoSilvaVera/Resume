@@ -9,6 +9,7 @@ An agent turns a Markdown biography into a read-only website and A4 PDFs.
 ```text
 Read AGENTS.md. Use cv-connect to verify my biography at [folder or repository].
 Use cv-compose to prepare a CV for [role] in [language].
+Use relevant role guidance and catalog terms supported by my biography.
 Keep my source intact. Check the facts and show a local preview.
 Tell me what you left out. Wait for authorization before publishing.
 ```
@@ -21,6 +22,7 @@ Starting from scratch? Use the [authoring skill](https://github.com/FernandoSilv
 | --- | --- |
 | [Connect](.agents/skills/cv-connect/SKILL.md) | Verify the owner and revision of [repository]. Connect my local copy. |
 | [Compose](.agents/skills/cv-compose/SKILL.md) | Focus my CV on [role]. Preserve dates and support each claim with my biography. |
+| [Target a vacancy](docs/architecture/roles.md) | Compare [posting] with my biography. Prioritize supported skills and list gaps privately. Keep my actual job titles. |
 | [Update](https://github.com/FernandoSilvaVera/MyResume/blob/main/.agents/skills/cv-profile/SKILL.md) | Update [section] with [confirmed facts] in my biography. Refresh the presentation after review. |
 | [Review](.agents/skills/cv-review/SKILL.md) | Check coverage and unsupported claims. Leave files unchanged. |
 | [Appearance](.agents/skills/cv-appearance/SKILL.md) | Compare two designs at mobile and A4 sizes. |

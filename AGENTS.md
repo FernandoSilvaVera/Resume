@@ -18,7 +18,7 @@ For CV work, read the selected profile repository's guide and use only the relev
 | Request | Skill |
 | --- | --- |
 | Select a local or remote biography | [cv-connect](.agents/skills/cv-connect/SKILL.md) |
-| Prepare or refresh presentation data | [cv-compose](.agents/skills/cv-compose/SKILL.md) |
+| Compose a CV for a [target role](docs/architecture/roles.md) or refresh it | [cv-compose](.agents/skills/cv-compose/SKILL.md) |
 | Audit a CV or suggest improvements | [cv-review](.agents/skills/cv-review/SKILL.md) |
 | Compare or change designs and colors | [cv-appearance](.agents/skills/cv-appearance/SKILL.md) |
 | Prepare or check downloads | [cv-pdf](.agents/skills/cv-pdf/SKILL.md) |
