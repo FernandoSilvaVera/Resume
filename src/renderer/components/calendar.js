@@ -1,4 +1,4 @@
-const { validateActivity } = require("../core/activity");
+const { validateActivity } = require("../../core/activity");
 const spanishMonths = "Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic".split(" ");
 const day = 86400000;
 
