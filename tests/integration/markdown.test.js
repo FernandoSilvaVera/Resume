@@ -17,10 +17,10 @@ test("local CV overrides remote configuration and uses the CLI path first", t =>
   assert.equal(fs.readFileSync(source, "utf8"), "# Casey\n- role: Designer\n");
   assert.deepEqual(fs.readdirSync(local), ["CV.md"]);
   assert(!fs.existsSync(path.join(root, "public/CV.md")));
-  run(root, "tools/build.js", "--profile", "profiles/example/CV.md");
+  run(root, "tools/build.js", "--profile", "tests/fixtures/CV.md");
   assert.match(html(), /Alex Rivera/);
   fs.writeFileSync(path.join(root, ".env"), "RESUME_REPOSITORY=https://example.org/not-github\n");
   assert.throws(() => run(root, "tools/build.js"), /public GitHub URL/);
   assert.throws(() => run(root, "tools/build.js", "--owner"), /local checkout/);
-  assert(!fs.existsSync(path.join(root, "profiles/local")));
+  assert(!fs.existsSync(path.join(root, "profiles")));
 });

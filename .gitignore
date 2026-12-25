@@ -5,8 +5,8 @@ node_modules
 /starter/
 /site/
 /.site-source
-/profiles/local/
 # Keep old private files out of commits even after migration.
+/profiles/local/
 /profile/
 /.env
 /CV.backup.md

@@ -6,9 +6,9 @@ const assert = require("node:assert/strict");
 test("local documentation and skill links resolve", () => {
   const root = path.resolve(__dirname, "../..");
   const files = ["AGENTS.md", "README.md"];
-  for (const dir of ["docs", ".agents", "profiles", "src", "tools", "tests"]) {
+  for (const dir of ["docs", ".agents", "src", "tools", "tests"]) {
     for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
-      if (file.endsWith(".md") && !file.startsWith("local" + path.sep)) files.push(path.join(dir, file));
+      if (file.endsWith(".md")) files.push(path.join(dir, file));
     }
   }
   for (const file of files) {

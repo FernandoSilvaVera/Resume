@@ -6,7 +6,6 @@ const { parseEnv } = require("node:util");
 const { parseMarkdown } = require("../markdown/profile");
 
 const root = path.resolve(__dirname, "../..");
-const local = path.join(root, "profiles/local");
 
 function settings(argv = process.argv.slice(2)) {
   const file = path.join(root, ".env");
@@ -62,10 +61,11 @@ function select({ owner = false } = {}) {
   const configured = settings();
   if (configured.repo && owner)
     throw new Error("Use a local checkout for publishing a reference site");
-  const folder = configured.folder ?? (configured.repo ? remote(configured)
-    : owner ? path.join(root, "profiles/example") : local);
+  if (!configured.folder && !configured.repo)
+    throw new Error("Select a CV with RESUME_LOCAL_PATH or --profile. See README.md");
+  const folder = configured.folder ?? remote(configured);
   if (!fs.existsSync(path.join(folder, "CV.md"))) {
-    throw new Error("Missing CV.md in " + folder + ". Select a profile or start from profiles/template/. See README.md");
+    throw new Error("Missing CV.md in " + folder + ". See the cv-create skill.");
   }
   return { folder, file: "CV.md" };
 }

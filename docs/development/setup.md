@@ -6,17 +6,17 @@ Use Node 22. Web generation requires no install.
 
 ## Choose one CV
 
-- New profile. Copy `profiles/template/` including `.gitignore` into a **new** sibling folder. Set `RESUME_LOCAL_PATH=../MyCV` in the engine's ignored `.env` using the actual folder name.
+- New profile. Copy [the blank template](../../.agents/skills/cv-create/assets/template/) including `.gitignore` into a **new** sibling folder. Set `RESUME_LOCAL_PATH=../MyCV` in the engine's ignored `.env` using the actual folder name.
 - Existing profile. Connect the folder that contains `CV.md`. Preserve its assets. Keep a backup before editing.
-- Demo. Run `npm run build -- --profile profiles/example` and `npm run serve`. This selection lasts for one build.
+- Public example. Use [MyResume](https://github.com/FernandoSilvaVera/MyResume) when the owner requests a demo. Keep it separate from personal profiles.
 
 ## Moving existing profiles
 
-When replacing an older standalone copy, keep its original folder. Connect its `profiles/local/CV.md` through `RESUME_LOCAL_PATH` or move a copy and its assets into a separate profile repository. Verify the result before changing any published files. For older JSON input follow the [migration guide](../architecture/profiles.md).
+Keep any previous local profile or standalone copy intact. Connect its `profiles/local/CV.md` through `RESUME_LOCAL_PATH` or move a copy and its assets into a separate profile repository. Verify the result before changing any published files. For older JSON input follow the [migration guide](../architecture/profiles.md).
 
 ## Edit and preview
 
-Follow `profiles/example/CV.md` for syntax. Replace the name and role, use `locale: es` for Spanish and localize section titles. Use catalog keys from `src/catalog/`. Keep photos and logos relative to the document. Daily counts go in the optional Contributions block.
+Follow the [Markdown format](../architecture/markdown.md). Replace the name and role, use `locale: es` for Spanish and localize section titles. Use catalog keys from `src/catalog/`. Keep photos and logos relative to the document. Daily counts go in the optional Contributions block.
 
 Edit the selected CV.md directly. Review the diff, run `npm run cv:validate` and `npm start`. Check the printed loopback address. Stop the server before switching tools.
 

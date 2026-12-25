@@ -6,12 +6,12 @@ const { workspace, run } = require("../fixtures/workspace.cjs");
 
 test("validation only reads the local Markdown and never initializes a second profile", t => {
   const root = workspace(t);
-  const local = path.join(root, "profiles/local");
+  const local = path.resolve(root, "../mine");
   fs.mkdirSync(local);
   const file = path.join(local, "CV.md");
   const original = "# Casey\n- role: Engineering\n";
   fs.writeFileSync(file, original);
-  run(root, "tools/build.js", "--validate");
+  run(root, "tools/build.js", "--validate", "--profile", local);
   assert.deepEqual(fs.readdirSync(local), ["CV.md"]);
   assert.equal(fs.readFileSync(file, "utf8"), original);
   assert(!fs.existsSync(path.join(root, "public")));
@@ -19,10 +19,10 @@ test("validation only reads the local Markdown and never initializes a second pr
 
 test("missing Markdown stops the build without masking an old CV", t => {
   const root = workspace(t);
-  const local = path.join(root, "profiles/local");
+  const local = path.resolve(root, "../mine");
   fs.mkdirSync(local);
   fs.writeFileSync(path.join(local, "cv.json"), "{}");
-  assert.throws(() => run(root, "tools/build.js"), /Missing CV.md/);
+  assert.throws(() => run(root, "tools/build.js", "--profile", local), /Missing CV.md/);
   assert.deepEqual(fs.readdirSync(local), ["cv.json"]);
   assert(!fs.existsSync(path.join(root, "public")));
 });

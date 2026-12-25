@@ -2,7 +2,7 @@
 
 Resume is an **Agent-only** CV generator. Your agent manages the profile and publication. Keep your content in **one CV.md** and generate a static website and A4 PDFs from it.
 
-[Live example](https://cv.fernandosilvavera.com/) · [Design gallery](https://cv.fernandosilvavera.com/comparar.html?view=gallery) · [Blank template](profiles/template/CV.md) · [Filled example](profiles/example/CV.md)
+[Live example](https://cv.fernandosilvavera.com/) · [Design gallery](https://cv.fernandosilvavera.com/comparar.html?view=gallery) · [Blank template](.agents/skills/cv-create/assets/template/CV.md) · [Public CV.md](https://github.com/FernandoSilvaVera/MyResume/blob/main/CV.md)
 
 ## Start with one prompt
 
@@ -68,10 +68,9 @@ flowchart LR
 
 | Root directory | Responsibility |
 | --- | --- |
-| [.agents/](.agents/skills/) | Product rules and task-specific skills |
+| [.agents/](.agents/skills/) | Product rules, task-specific skills and the blank CV template |
 | [.github/](.github/) | Pull request template |
 | [docs/](docs/README.md) | Architecture, setup, testing and release guides |
-| [profiles/](profiles/) | Blank template, fictional example and ignored local profile |
 | [src/](src/) | Profile reader, validation, catalogs, layouts, rendering and PDF generation |
 | [tests/](tests/) | Integration, browser and PDF checks with fictional data |
 | [tools/](tools/) | Agent tooling for builds, preview and CI checks |
