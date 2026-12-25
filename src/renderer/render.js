@@ -30,7 +30,7 @@ function render(profile, { image, contributions, pdf = "", ...discovery } = {}) 
     stack: localizedLabel(sectionKinds.skills, locale),
     languages: localizedLabel(sectionKinds.languages, locale),
   };
-  const { alternate, site } = metadata(discovery);
+  const { alternate, site } = metadata(profile, discovery);
   const options = { ...labels, design, color, pdf };
   const { sections, education } = content(profile.sections || [], image, labels);
   const page = template("profile.html", {

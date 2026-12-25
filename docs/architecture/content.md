@@ -67,3 +67,5 @@ Migration. Recompose local inputs from the biography. Replace the former top-lev
 ## Public biography downloads
 
 After explicit approval to republish the **entire** verified biography, set `publishMarkdown: true` alongside both public URLs in `source.json`. This writes the verified bytes to `CV.md` and `index.md` and builds `llms.txt`. Optional `publicRepositoryUrl` and `publicSections` expose approved links only. Each section needs a `title` and a public HTTPS `url` with a fragment on a rendered page. Keep private repository hints separate. Omitting the flag clears those generated files on rebuild.
+
+A public release includes a Schema.org Person with the visible name, title and site. For verified social profiles list exact public contact URLs in `publicProfiles`. Omit this field to skip `sameAs`.
