@@ -81,6 +81,17 @@ function publishAssets(output = path.join(root, "public")) {
   require("../src/design-system/library").publishStyles(output);
 }
 
+function downloadFiles(output, filename = "CV.pdf") {
+  const downloads = new Set();
+  for (const design of Object.keys(designs)) {
+    for (const color of colors) {
+      const { pdf } = resolve({ design, color }, { pdf: filename });
+      downloads.add(path.join(output, pdf));
+    }
+  }
+  return downloads;
+}
+
 function build(owner = false, checkOnly = false) {
   const profilePath = owner ? path.join(root, "profiles", require("../package.json").siteProfile)
     : path.join(local, "cv.json");
@@ -89,13 +100,7 @@ function build(owner = false, checkOnly = false) {
   const file = path.basename(profilePath);
   if (!owner && !fs.existsSync(path.join(folder, file))) init();
   const profile = parse(folder, file);
-  const downloads = new Set();
-  for (const design of Object.keys(designs)) {
-    for (const color of colors) {
-      const { pdf } = resolve({ design, color }, { pdf: owner ? profile.pdf : "CV.pdf" });
-      downloads.add(path.join(output, pdf));
-    }
-  }
+  const downloads = downloadFiles(output, owner ? profile.pdf : "CV.pdf");
   const available = owner && [...downloads].every(file => fs.existsSync(file));
   const page = renderProfile(profile, folder, owner, available ? profile.pdf : "");
   if (!owner) writeSchema();
@@ -134,4 +139,4 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { resources, build, renderProfile, local, readData, init, publishAssets };
+module.exports = { resources, build, renderProfile, local, readData, init, publishAssets, downloadFiles };

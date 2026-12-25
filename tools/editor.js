@@ -1,8 +1,7 @@
 // Local editing is opt-in. The static server and exported website have no write endpoints.
 const fs = require("node:fs");
 const path = require("node:path");
-const { randomUUID } = require("node:crypto");
-const { init, publishAssets, build, local, readData, renderProfile } = require("./build");
+const { init, publishAssets, downloadFiles, local, readData, renderProfile } = require("./build");
 const { schema } = require("../src/core/profile");
 const { designs, colorTitles } = require("../src/core/appearance");
 const editor = path.resolve(__dirname, "../src/web/editor");
@@ -16,31 +15,55 @@ init(true);
 publishAssets();
 const { serve, listen } = require("./serve");
 
-function replace(name, contents) {
-  const temp = path.join(local, randomUUID() + ".tmp");
-  fs.writeFileSync(temp, contents, { flag: "wx", mode: 0o600 });
-  try {
-    fs.renameSync(temp, path.join(local, name));
-  } finally {
-    fs.rmSync(temp, { force: true });
-  }
-}
-
-function save(profile, original) {
+// The app serves shared assets from startup. Only replace profile-specific output on save.
+function save(profile, original, page) {
   const previous = readData(local, "cv.json").toString();
   if (previous !== original) throw new Error("The CV changed on disk. Reload before saving.");
   const source = JSON.stringify(profile, null, 2) + "\n";
+  const output = path.resolve(__dirname, "../public");
+  const files = new Map([
+    [path.join(output, "index.html"), page.html],
+    [path.join(output, "comparar.html"), page.comparator],
+    [path.join(output, "favicon.svg"), page.favicon],
+  ]);
   if (source !== previous) {
-    replace("cv.backup.json", previous);
-    replace("cv.json", source);
+    files.set(path.join(local, "cv.backup.json"), previous);
+    files.set(path.join(local, "cv.json"), source);
+  }
+  // Withhold stale downloads until the next PDF build.
+  for (const pdf of downloadFiles(output)) if (fs.existsSync(pdf)) files.set(pdf, null);
+
+  const stage = fs.mkdtempSync(path.join(local, ".save-"));
+  const undo = [];
+  let preserve = false;
+  function move(from, to) {
+    fs.renameSync(from, to);
+    undo.push(() => fs.renameSync(to, from));
   }
   try {
-    build();
+    const changes = [...files].map(([target, contents], index) => {
+      const temp = path.join(stage, String(index));
+      if (contents !== null) fs.writeFileSync(temp, contents, { mode: 0o600 });
+      return { target, temp, remove: contents === null };
+    });
+    for (const { target, temp, remove } of changes) {
+      const existing = fs.lstatSync(target, { throwIfNoEntry: false });
+      if (existing) {
+        if (!existing.isFile()) throw new Error("Expected a file at " + path.basename(target));
+        move(target, temp + ".old");
+      }
+      if (!remove) move(temp, target);
+    }
+    return source;
   } catch (error) {
-    replace("cv.json", previous);
+    for (const restore of undo.reverse()) {
+      try { restore(); } catch { preserve = true; }
+    }
+    if (preserve) throw new Error("Could not restore every file. Recovery directory: " + stage);
     throw error;
+  } finally {
+    if (!preserve) fs.rmSync(stage, { recursive: true, force: true });
   }
-  return source;
 }
 
 listen(async (req, res) => {
@@ -87,9 +110,9 @@ listen(async (req, res) => {
       chunks.push(chunk);
     }
     const { profile, original } = JSON.parse(Buffer.concat(chunks).toString());
-    const { html } = renderProfile(profile);
-    if (req.url === "/preview") return reply(200, { html });
-    return reply(200, { source: save(profile, original) });
+    const page = renderProfile(profile);
+    if (req.url === "/preview") return reply(200, { html: page.html });
+    return reply(200, { source: save(profile, original, page) });
   } catch (error) {
     reply(400, { error: error.message });
   }

@@ -63,6 +63,27 @@ test("portable editor previews drafts and saves validated changes only", async t
   assert.equal(fs.readFileSync(path.join(cwd, "profiles/local/cv.backup.json"), "utf8"), initial);
   assert.match(fs.readFileSync(path.join(cwd, "public/index.html"), "utf8"), /Vega Example/);
   assert(!fs.existsSync(path.join(cwd, "public/editor.js")));
+  // Force a late error after the index has been replaced. Neither version may be lost.
+  const index = path.join(cwd, "public/index.html");
+  const preview = path.join(cwd, "public/comparar.html");
+  const before = fs.readFileSync(index, "utf8");
+  const current = fs.readFileSync(file, "utf8");
+  fs.renameSync(preview, preview + ".saved");
+  fs.mkdirSync(preview);
+  const failed = await page.evaluate(async ({ current, saved }) => {
+    const response = await fetch("/save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Resume-Editor": "1" },
+      body: JSON.stringify({ original: current, profile: { ...saved, name: "Rejected edit" } }),
+    });
+    return response.status;
+  }, { current, saved });
+  assert.equal(failed, 400);
+  assert.equal(fs.readFileSync(index, "utf8"), before);
+  assert.equal(fs.readFileSync(file, "utf8"), current);
+  assert.equal(fs.readFileSync(path.join(cwd, "profiles/local/cv.backup.json"), "utf8"), initial);
+  fs.rmdirSync(preview);
+  fs.renameSync(preview + ".saved", preview);
   const tab = page.waitForEvent("popup");
   await page.locator("#gallery").click();
   const gallery = await tab;
