@@ -77,14 +77,23 @@ test("all CV variants, preview navigation and print ordering", async t => {
     assert.equal(await page.locator("#color").inputValue(), "azul");
 
     const expected = buildLongProfile(root);
-    await page.goto(url);
-    await page.evaluate(() => document.fonts.ready);
-    assert(await page.locator(".sheet").count() > 1);
-    const ids = () => page.locator("article").evaluateAll(items => items.map(el => el.id));
-    const sequence = await ids();
-    await page.pdf({ preferCSSPageSize: true, printBackground: true });
-    assert.deepEqual(await ids(), sequence);
-    assert.deepEqual(sequence.filter(id => id.startsWith("job-")), expected);
+    for (const design of Object.keys(designs)) {
+      await page.goto(url + "?design=" + design);
+      await page.evaluate(() => document.fonts.ready);
+      assert(await page.locator(".sheet").count() > 1);
+      const ids = () => page.locator("article").evaluateAll(items => items.map(el => el.id));
+      const sequence = await ids();
+      for (const width of [320, 390, 1240]) {
+        await page.setViewportSize({ width, height: 840 });
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          [design, width].join(" "));
+      }
+      await page.pdf({ preferCSSPageSize: true, printBackground: true });
+      assert.deepEqual(await ids(), sequence);
+      assert.deepEqual(sequence.filter(id => id.startsWith("job-")), expected);
+      assert.equal(await page.locator("#perfil #stack .skills > div").count(), 2);
+      assert.equal(await page.locator(".sidebar-details .skills > div").count(), 2);
+    }
     assert.deepEqual(errors, []);
   } finally {
     server?.kill();

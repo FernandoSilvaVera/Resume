@@ -91,3 +91,20 @@ aside .muted {
 .agent-print {
   display: none;
 }
+[data-featured-skills] .skills > div + div {
+  margin-top: 16px;
+}
+[data-featured-skills] .skills .tools {
+  column-gap: 3px;
+  margin-top: 6px;
+}
+[data-featured-skills] .skills .tools li {
+  font-size: 11px;
+  gap: 4px;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+[data-featured-skills] .skills .tools svg {
+  width: 12px;
+  height: 12px;
+}

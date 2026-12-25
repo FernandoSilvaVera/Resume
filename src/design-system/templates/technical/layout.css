@@ -383,3 +383,29 @@ article:has(.employer h3) {
         flex-basis: 100%;
     }
 }
+:root[data-featured-skills] {
+    --sidebar-width: 228px;
+}
+[data-featured-skills] #perfil aside {
+    display: flex;
+    flex-direction: column;
+}
+[data-featured-skills] #perfil aside .distinction {
+    order: 4;
+}
+[data-featured-skills] #perfil .timeline article ~ article {
+    margin-top: 11px;
+    padding-top: 11px;
+}
+@container cv (max-width: 830px) {
+    [data-featured-skills] #perfil aside {
+        display: contents;
+    }
+    [data-featured-skills] #perfil aside .distinction {
+        order: 0;
+    }
+    [data-featured-skills] #perfil .timeline article ~ article {
+        margin-top: 13px;
+        padding-top: 13px;
+    }
+}

@@ -20,6 +20,7 @@ async function build() {
     const page = await browser.newPage({
       viewport: { width: 1280, height: 940 },
     });
+    await page.emulateMedia({ media: "print" });
     const raw = path.join(temp, "raw.pdf");
     for (const design of Object.keys(designs)) {
       for (const color of colors) {

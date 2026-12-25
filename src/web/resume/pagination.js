@@ -3,6 +3,8 @@
   const first = main.querySelector(".sheet");
   const portrait = first.querySelector(".pic");
 
+  // Keep the layout stable while pagination temporarily detaches the sidebar.
+  document.documentElement.toggleAttribute("data-featured-skills", !!first.querySelector(".featured-skills"));
   const wide = document.documentElement.dataset.header === "wide";
   const details = first.querySelector(".sidebar-details");
   if (wide) {
