@@ -13,7 +13,7 @@ The example uses `"locale": "en"`. Set `"locale": "es"` for Spanish. Existing pr
 
 Follow `profiles/example/cv.json`. Keep section IDs unique and update links when renaming anchors. Use `tech` keys from `src/catalog/technologies.json` and `sector` keys from `src/catalog/sectors.json`. Set `calendar` to an optional local file with a Sunday start and 1–371 daily counts, for example `{"start":"2025-01-05","counts":[0,1,2]}`.
 
-Set `design` and `color` in JSON. Override either in a link such as `?design=tecnico&color=azul`. The preview lists every combination.
+Set `design` and `color` in JSON. Override either in a link such as `?design=tecnico&color=azul`. Open the [gallery](http://127.0.0.1:8080/comparar.html?view=gallery) to compare every template with your own data. Pick a color and select a layout for the full preview. Copy its design and color keys to your profile to make them permanent.
 
 ## PDF
 

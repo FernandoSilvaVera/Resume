@@ -52,6 +52,21 @@ test("all CV variants, preview navigation and print ordering", async t => {
     assert.equal(await frame.locator("body").evaluate(el => el.clientWidth), 390);
     assert.match(await page.locator("#open").getAttribute("href"), /design=tecnico&color=verde/);
 
+    await page.locator("#browse").click();
+    assert.equal(await page.locator(".template").count(), Object.keys(designs).length);
+    assert.equal(await page.locator(".swatches button").count(), colors.length);
+    await page.locator('button[value="azul"]').click();
+    for (const width of [320, 1240]) {
+      await page.setViewportSize({ width, height: 840 });
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    const card = page.locator('[data-key="editorial"]');
+    await card.frameLocator("iframe").locator("html[data-design=editorial][data-color=azul] article").first().waitFor();
+    await card.click();
+    await page.locator("#design").waitFor();
+    assert.equal(await page.locator("#design").inputValue(), "editorial");
+    assert.equal(await page.locator("#color").inputValue(), "azul");
+
     const profile = longProfile();
     render(root, profile);
     await page.goto(url);
