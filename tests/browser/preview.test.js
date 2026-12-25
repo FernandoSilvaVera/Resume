@@ -80,11 +80,13 @@ test("all CV variants, preview navigation and print ordering", async t => {
     assert.equal(await page.locator("#design").inputValue(), "editorial");
     assert.equal(await page.locator("#color").inputValue(), "azul");
 
-    const expected = buildLongProfile(root, undefined, { publicMarkdownUrl: "https://example.org/CV.md" });
+    const expected = buildLongProfile(root, undefined, { publicMarkdownUrl: "https://example.org/CV.md", publicSiteUrl: "https://cv.example.org/" });
     for (const design of Object.keys(designs)) {
       await page.goto(url + "?design=" + design);
       await page.evaluate(() => document.fonts.ready);
       assert(await page.locator(".sheet").count() > 1);
+      assert.equal(await page.locator(".print-site").isVisible(), false);
+      assert.equal(await page.locator(".agent-link").count(), 0);
       assert.equal(await page.locator("#perfil .featured-skills li").count(), 11, design);
       if (["compacto", "tecnico"].includes(design)) {
         const readable = await page.locator(".study-period").evaluate(date =>

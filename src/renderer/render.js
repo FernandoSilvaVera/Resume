@@ -4,7 +4,7 @@ const sectionKinds = require("../catalog/sections.json");
 const { renderTechnologies, localizedLabel } = require("../catalog/labels");
 const { calendar } = require("./components/calendar");
 const { identity } = require("./components/identity");
-const { markdownLink } = require("./components/contacts");
+const { metadata } = require("../discovery/metadata");
 const { sidebar } = require("./layouts/sidebar");
 const { content } = require("./layouts/content");
 const { link } = require("./shared/links");
@@ -17,7 +17,7 @@ function template(file, fields) {
   });
 }
 
-function render(profile, { image, contributions, pdf = "", publicMarkdownUrl } = {}) {
+function render(profile, { image, contributions, pdf = "", publicMarkdownUrl, publicSiteUrl } = {}) {
   require("../core/profile").validate(profile);
   const { design = "actual", color = "" } = profile;
   if (pdf && !/^[a-zA-Z0-9_-]+\.pdf$/.test(pdf)) throw new Error("Invalid PDF filename");
@@ -30,13 +30,13 @@ function render(profile, { image, contributions, pdf = "", publicMarkdownUrl } =
     stack: localizedLabel(sectionKinds.skills, locale),
     languages: localizedLabel(sectionKinds.languages, locale),
   };
-  const markdown = markdownLink(publicMarkdownUrl, labels);
+  const { alternate, site } = metadata({ publicMarkdownUrl, publicSiteUrl });
   const options = { ...labels, design, color, pdf };
   const { sections, education } = content(profile.sections || [], image, labels);
   const page = template("profile.html", {
     ...options,
-    alternate: markdown.alternate,
-    ...sidebar(profile, labels, markdown.contact, education),
+    alternate,
+    ...sidebar(profile, labels, site, education),
     ...header,
     calendar: contributions ? calendar(contributions, link, locale) : "",
     sections,

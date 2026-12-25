@@ -73,9 +73,14 @@ test("public Markdown is opt-in and available without other contact details", ()
   assert.doesNotMatch(render(profile).html, /text\/markdown|class="agent-link"/);
   const { html } = render(profile, { publicMarkdownUrl });
   assert.match(html, /rel="alternate" type="text\/markdown"/);
-  assert.match(html, /¿Eres un agente de IA\?/);
-  assert.equal(html.split(publicMarkdownUrl).length - 1, 2);
-  assert.match(render(data, { publicMarkdownUrl }).html, /Read CV in Markdown/);
+  assert.doesNotMatch(html, /¿Eres un agente|agent-link|CV para agentes/);
+  assert.equal(html.split(publicMarkdownUrl).length - 1, 1);
+  assert.doesNotMatch(render(data, { publicMarkdownUrl }).html, /Read CV in Markdown|AI agent/);
+  const publicSiteUrl = "https://cv.example.org/";
+  const printed = render(data, { publicMarkdownUrl, publicSiteUrl }).html;
+  assert.match(printed, /class="print-site" href="https:\/\/cv.example.org\/"/);
+  assert.throws(() => render(profile, { publicSiteUrl }), /public Markdown/);
+  assert.throws(() => render(profile, { publicMarkdownUrl, publicSiteUrl: "https://example.org/cv" }), /site root/);
   for (const url of ["http://example.org", "https://user@example.org", "file:///tmp/CV.md",
     "javascript:alert(0)", "https://example.org/private?key=x", "//example.org/CV.md"]) {
     assert.throws(() => render(profile, { publicMarkdownUrl: url }), /public Markdown/);
