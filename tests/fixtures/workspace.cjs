@@ -63,9 +63,16 @@ function buildLongProfile(root, counts, metadata) {
   fs.mkdirSync(dir);
   const ids = Array.from({ length: 25 }, (_, i) => "job-" + i);
   const profile = example();
+  profile.contacts.push(
+    { icon: "phone", text: "+1 202 555 0100" },
+    { icon: "linkedin", text: "LinkedIn" },
+  );
+  profile.highlights[0].detail = "Inclusive design";
+  profile.highlights[1].detail = "Volunteer";
+  profile.highlights.push({ label: "Award", title: "Mentor", detail: "Community" });
   profile.skills.unshift(
     { label: "AI agents", featured: true, tech: ["codex", "codex-cloud", "claude", "codex-cli", "opencode"] },
-    { label: "Orchestration", featured: true, tech: ["mcp", "agent-skills", "agents-md", "subagents"] },
+    { label: "Orchestration", featured: true, tech: ["mcp", "agent-skills", "agents-md", "subagents", "openai", "rag"] },
   );
   const work = profile.sections[0];
   work.items[0].tech.push("git");
