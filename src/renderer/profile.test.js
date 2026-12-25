@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const { render } = require("./render");
 const data = require("../../tests/fixtures/presentation/profile.json");
-const { calendar } = require("./calendar");
+const { calendar } = require("./components/calendar");
 
 test("Render both documents and preserve sections", () => {
   const { html, comparator } = render(data);
