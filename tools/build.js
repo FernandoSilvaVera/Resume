@@ -4,7 +4,7 @@ const { designs, colors, resolve } = require("../src/core/appearance");
 const { render } = require("../src/renderer/render");
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "site");
-const local = path.join(root, "profiles/local");
+const { select, readData, load, local } = require("../src/sources/profile");
 const example = path.join(root, "profiles/example/cv.json");
 
 function writeSchema() {
@@ -25,14 +25,6 @@ function init(quiet = false) {
   if (!quiet) console.log("Edit " + path.relative(root, file) + " then run npm run build");
 }
 
-function readData(folder, file) {
-  // Restrict reads to the selected profile directory.
-  const source = fs.realpathSync(path.resolve(folder, file));
-  if (!source.startsWith(fs.realpathSync(folder) + path.sep))
-    throw new Error("File outside profile directory");
-  return fs.readFileSync(source);
-}
-
 const resources = {
   "src/web/preview/preview.js": "assets/js/preview.js",
   "src/design-system/preview.min.css": "assets/css/preview.css",
@@ -51,9 +43,9 @@ function parse(folder, file) {
   }
 }
 
-function renderProfile(profile, folder = local, owner = false, pdf = "") {
+function renderProfile(profile, folder = local, owner = false, pdf = "", activity) {
   require("../src/core/profile").validate(profile);
-  const contributions = profile.calendar ? parse(folder, profile.calendar) : null;
+  const contributions = activity ?? (profile.calendar ? parse(folder, profile.calendar) : null);
   const image = (file) => {
     const ext = path.extname(file).toLowerCase();
     const type = { ".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg", ".webp": "webp", ".svg": "svg+xml" }[
@@ -69,7 +61,8 @@ function renderProfile(profile, folder = local, owner = false, pdf = "") {
         throw new Error("Invalid image " + file);
       return file;
     }
-    return "data:image/" + type + ";base64," + readData(folder, file).toString("base64");
+    const name = fs.existsSync(path.resolve(folder, file)) ? file : path.join("static", file);
+    return "data:image/" + type + ";base64," + readData(folder, name).toString("base64");
   };
   return render(profile, { image, contributions, pdf });
 }
@@ -93,17 +86,15 @@ function downloadFiles(output, filename = "CV.pdf") {
 }
 
 function build(owner = false, checkOnly = false) {
-  const profilePath = owner ? path.join(root, "profiles", require("../package.json").siteProfile)
-    : path.join(local, "cv.json");
-  const folder = path.dirname(profilePath);
+  const { folder, file } = select({ owner });
   const output = owner ? site : path.join(root, "public");
-  const file = path.basename(profilePath);
-  if (!owner && !fs.existsSync(path.join(folder, file))) init();
-  const profile = parse(folder, file);
+  if (folder === local && file === "cv.json" && !fs.existsSync(path.join(folder, file))) init();
+  const { profile, activity } = load({ folder, file });
+  if (owner && !profile.pdf) profile.pdf = "CV.pdf";
   const downloads = downloadFiles(output, owner ? profile.pdf : "CV.pdf");
   const available = owner && [...downloads].every(file => fs.existsSync(file));
-  const page = renderProfile(profile, folder, owner, available ? profile.pdf : "");
-  if (!owner) writeSchema();
+  const page = renderProfile(profile, folder, owner, available ? profile.pdf : "", activity);
+  if (!owner && folder === local) writeSchema();
   if (checkOnly) return console.log("Profile validated.");
   fs.mkdirSync(output, { recursive: true });
   if (owner) {

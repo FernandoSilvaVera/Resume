@@ -13,7 +13,7 @@ const files = [
   "src/catalog/labels.js", "src/catalog/labels.test.js", "src/core/appearance.test.js", "src/core/profile.schema.json",
   "src/renderer/render.js", "src/renderer/labels.json", "src/renderer/profile.test.js", "src/renderer/calendar.js",
   "src/pdf/build-presentations.js", "src/pdf/pdf-calendar.py",
-  "src/markdown", "src/core/appearance.js", "src/design-system/library.js", "src/design-system/components",
+  "src/sources", "src/markdown", "src/core/appearance.js", "src/design-system/library.js", "src/design-system/components",
   "src/design-system/templates", "src/design-system/palettes",
   ...Object.keys(resources)
 ];
