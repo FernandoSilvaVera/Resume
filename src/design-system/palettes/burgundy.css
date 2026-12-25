@@ -1,0 +1,23 @@
+/* {"id": "burdeos", "order": 1, "title": {"en": "Burgundy", "es": "Burdeos"}} */
+:root {
+  --ink: #2f2625;
+  --surface: #762f39;
+  --accent: #8e3b42;
+  --tint: #f6f0e9;
+  --light: #f2d4c7;
+  --line: #ded3c6;
+  --soft: #70645d;
+  --body: #453e39;
+  --muted: #fff8f2;
+  --muted2: #f4dcd4;
+  --canvas: #ebe7e1;
+  --paper: #fffefb;
+  --panel: #f7f2eb;
+  --edge: #c5a197;
+  --highlight: #e9b399;
+  --scale0: #f3ede7;
+  --scale1: #edcec2;
+  --scale2: #d89283;
+  --scale3: #b65951;
+  --scale4: #792e38;
+}

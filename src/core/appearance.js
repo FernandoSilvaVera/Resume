@@ -1,18 +1,8 @@
 // Keep shared URLs stable when translating visible labels.
 (() => {
-    const designs = {
-        actual: { title: { en: "Classic", es: "Actual" }, color: "verde" },
-        compacto: { title: { en: "A · Compact", es: "A · Compacto" }, color: "verde", css: "compacto.css" },
-        editorial: { title: { en: "B · Editorial", es: "B · Editorial" }, color: "burdeos", css: "editorial.css" },
-        tecnico: { title: { en: "C · Technical", es: "C · Técnico" }, color: "azul", css: "tecnico.css" },
-        panoramico: { title: { en: "D · Panoramic", es: "D · Panorámico" }, color: "violeta", css: "panoramico.css", header: true },
-    };
-    const colorTitles = {
-        verde: { en: "Green", es: "Verde" },
-        burdeos: { en: "Burgundy", es: "Burdeos" },
-        azul: { en: "Blue", es: "Azul" },
-        violeta: { en: "Violet", es: "Violeta" },
-    };
+    const { designs, colorTitles } = typeof document === "undefined"
+        ? require("../design-system/library").catalog
+        : window.CVLibrary;
     const colors = Object.keys(colorTitles);
 
     const defaults = typeof document === "undefined" ? {} : document.documentElement.dataset;

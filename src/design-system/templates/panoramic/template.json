@@ -1,0 +1,10 @@
+{
+  "id": "panoramico",
+  "order": 4,
+  "title": {
+    "en": "D · Panoramic",
+    "es": "D · Panorámico"
+  },
+  "color": "violeta",
+  "header": true
+}

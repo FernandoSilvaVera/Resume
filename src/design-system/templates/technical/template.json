@@ -1,0 +1,9 @@
+{
+  "id": "tecnico",
+  "order": 3,
+  "title": {
+    "en": "C · Technical",
+    "es": "C · Técnico"
+  },
+  "color": "azul"
+}

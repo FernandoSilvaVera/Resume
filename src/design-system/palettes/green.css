@@ -1,0 +1,23 @@
+/* {"id": "verde", "order": 0, "title": {"en": "Green", "es": "Verde"}} */
+:root {
+  --ink: #172f2c;
+  --surface: #123d36;
+  --accent: #166753;
+  --tint: #eff5f3;
+  --light: #a7d9c9;
+  --line: #d7e3df;
+  --soft: #526963;
+  --body: #374b48;
+  --muted: #e0ece9;
+  --muted2: #c1d9d3;
+  --canvas: #edf2f0;
+  --paper: #ffffff;
+  --panel: #f1f7f4;
+  --edge: #a7d6c9;
+  --highlight: #15a584;
+  --scale0: #e5edea;
+  --scale1: #bde3d5;
+  --scale2: #75c1a8;
+  --scale3: #339577;
+  --scale4: #115b49;
+}
