@@ -36,4 +36,4 @@ Node 22 runs unit and integration tests without an install. For browser and PDF 
 
 Keep fast tests beside the implementation. Name Node tests `*.test.js` and Python geometry tests `test_*.py`. Use an isolated workspace for filesystem effects. Start with a failing case and verify the fix against the same input. When adding a unit test or source to a portable module, check the [starter manifest](../../src/export/starter.js).
 
-See [architecture](../architecture/README.md) and [release checks](../deployment/README.md).
+See [architecture](../architecture/README.md), [CI jobs](../ci/README.md) and [release checks](../deployment/README.md).

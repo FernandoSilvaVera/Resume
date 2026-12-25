@@ -9,7 +9,7 @@ Build a static CV from one profile. Keep the public example, local data and refe
 | [README](README.md) | How to run the project and where files live |
 | [docs](docs/README.md) | Architecture, checks and delivery |
 | [.agents/skills](.agents/skills/) | Repeatable CV tasks |
-| [.github](.github/) | Pull request template and automation |
+| [.github](.github/) | Pull request template |
 | [profiles](profiles/AGENTS.md) | Reference data and assets |
 | [examples](examples/) | Fictional profiles |
 | [src](docs/architecture/README.md) | Independent CV modules |
@@ -21,7 +21,7 @@ Read the local guide for each affected area, including when working from the roo
 
 ## Module guides
 
-[Architecture](docs/architecture/README.md) · [Frontend](docs/architecture/frontend.md) · [Tailwind](docs/design-system/tailwind.md)
+[Architecture](docs/architecture/README.md) · [Frontend](docs/architecture/frontend.md) · [Tailwind](docs/design-system/tailwind.md) · [CI](docs/ci/README.md)
 
 [Web](src/web/AGENTS.md) · [Design system](src/design-system/AGENTS.md) · [PDF](src/pdf/AGENTS.md) · [Export](src/export/AGENTS.md)
 

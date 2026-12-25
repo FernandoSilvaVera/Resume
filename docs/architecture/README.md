@@ -33,4 +33,4 @@ flowchart LR
 
 [Profile contract](profiles.md) · [Rendering](renderer.md) · [Catalogs](catalog.md) · [PDF](pdf.md) · [Export](export.md)
 
-[Testing architecture](../testing/README.md) · [Release process](../deployment/README.md)
+[Testing architecture](../testing/README.md) · [Continuous integration](../ci/README.md) · [Release process](../deployment/README.md)
