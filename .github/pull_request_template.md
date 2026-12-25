@@ -9,6 +9,8 @@
 - [ ] Existing capabilities are reused where possible.
 - [ ] New executable components have a demonstrated need and tests.
 - [ ] Superseded paths are removed and user data is preserved.
+- [ ] Rules, commands and contracts have one source of truth.
+- [ ] Unused files and dependencies were checked against generated output and releases.
 
 ## Checks
 
