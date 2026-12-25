@@ -68,6 +68,7 @@ function buildLongProfile(root, counts, metadata) {
     { label: "Orchestration", featured: true, tech: ["mcp", "agent-skills", "agents-md", "subagents"] },
   );
   const work = profile.sections[0];
+  work.items[0].tech.push("git");
   work.items = ids.map((id, i) => ({ ...work.items[0], id, title: "Test entry " + i }));
   profile.sections = [work, profile.sections[2]];
   const prose = work.items.map(item => item.title + "\n" + item.description).join("\n\n");
