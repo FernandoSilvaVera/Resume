@@ -100,3 +100,14 @@ test("Only selected skill groups move ahead of sidebar details", () => {
   assert.doesNotMatch(withSkills([]), /id="stack"/);
   assert.throws(() => withSkills([{ ...skill, featured: "yes" }]), /featured/);
 });
+
+test("Section defaults are localized independently of published anchors", () => {
+  const section = { id: "history", kind: "experience", items: [{ title: "Engineer" }] };
+  const page = (overrides, locale) => render({ ...data, locale, sections: [{ ...section, ...overrides }] }).html;
+  assert.match(page({}, "en"), /id="history">\s*<h2><svg.*Work experience<\/h2>/s);
+  assert.match(page({}, "es"), /Experiencia profesional<\/h2>/);
+  assert.match(page({ title: "R&D" }), /R&amp;D<\/h2>/);
+  assert.match(page({ kind: undefined, title: "Custom" }), /<h2>Custom<\/h2>/);
+  assert.throws(() => page({ kind: "constructor" }), /kind/);
+  assert.throws(() => page({ kind: undefined }), /kind or title/);
+});

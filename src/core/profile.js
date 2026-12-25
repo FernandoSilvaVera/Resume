@@ -8,6 +8,7 @@ fields.color.enum = colors;
 for (const group of [fields.contacts.items.properties, fields.highlights.items.properties, section]) {
   group.icon.enum = Object.keys(require("../catalog/icons.json"));
 }
+section.kind.enum = Object.keys(require("../catalog/sections.json"));
 entry.sector.enum = Object.keys(require("../catalog/sectors.json"));
 entry.tech.items.enum = fields.skills.items.properties.tech.items.enum =
   Object.keys(require("../catalog/technologies.json"));
@@ -24,6 +25,11 @@ function validate(value, rule = schema, path = "profile.json") {
     fail(path.endsWith(".pdf") ? "expected a PDF filename" : "use a lowercase ID starting with a letter");
   }
   if (rule.properties) {
+    // The schema only uses anyOf for alternative sets of required fields.
+    if (rule.anyOf && !rule.anyOf.some(option =>
+      option.required.every(key => Object.hasOwn(value, key) && value[key] !== undefined))) {
+      fail("provide " + rule.anyOf.map(option => option.required.join(" and ")).join(" or "));
+    }
     for (const key of rule.required) {
       if (!Object.hasOwn(value, key) || value[key] === undefined) fail("missing " + key);
     }

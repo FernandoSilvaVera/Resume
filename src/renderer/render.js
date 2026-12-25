@@ -1,7 +1,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const icons = require("../catalog/icons.json");
-const { renderTechnologies } = require("../catalog/labels");
+const sectionKinds = require("../catalog/sections.json");
+const { renderTechnologies, localizedLabel } = require("../catalog/labels");
 const { calendar } = require("./calendar");
 
 function text(value = "") {
@@ -129,8 +130,10 @@ function sections(data, image, labels) {
   return data
     .filter((section) => section.items?.length)
     .map((section) => {
-      return `<section${id(section.id)}${section.id === "freelance" ? ' class="freelance"' : ""}>
-  <h2${id(section.headingId)}>${icon(section.icon)}${text(section.title)}</h2>
+      const defaults = section.kind ? sectionKinds[section.kind] : {};
+      const title = section.title ?? localizedLabel(defaults, labels.locale);
+      return `<section${id(section.id)}${(section.kind ?? section.id) === "freelance" ? ' class="freelance"' : ""}>
+  <h2${id(section.headingId)}>${icon(section.icon ?? defaults.icon)}${text(title)}</h2>
   <div class="timeline">
     ${section.items.map(entry).join("\n")}
   </div>
@@ -156,9 +159,15 @@ function render(profile, { image, contributions, pdf = "", publicMarkdownUrl } =
     .toUpperCase();
   // Profiles created before locale support use Spanish labels.
   const locale = profile.locale ?? "es";
-  const labels = require("./labels.json")[locale];
+  const labels = {
+    ...require("./labels.json")[locale],
+    locale,
+    stack: localizedLabel(sectionKinds.skills, locale),
+    education: localizedLabel(sectionKinds.education, locale),
+    languages: localizedLabel(sectionKinds.languages, locale),
+  };
   const markdown = markdownLink(publicMarkdownUrl, labels);
-  const options = { ...labels, locale, design, color, pdf };
+  const options = { ...labels, design, color, pdf };
   const page = template("profile.html", {
     ...options,
     alternate: markdown.alternate,
