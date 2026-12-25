@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-default-design="{{design}}" data-default-color="{{color}}" data-pdf="{{pdf}}">
+<html lang="{{locale}}" data-default-design="{{design}}" data-default-color="{{color}}" data-pdf="{{pdf}}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,11 +7,13 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta name="description" content="{{description}}" />
     <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/profile.css?v=20" />
-    <link rel="stylesheet" href="assets/css/colors.css?v=20" />
-    <script src="assets/js/appearance.js?v=20"></script>
-    <script defer src="assets/js/contributions.js?v=20"></script>
-    <script defer src="assets/js/pagination.js?v=20"></script>
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/profile.css?v=24" />
+    <link rel="stylesheet" href="assets/css/print.css" />
+    <link rel="stylesheet" href="assets/css/colors.css?v=24" />
+    <script src="assets/js/appearance.js?v=24"></script>
+    <script defer src="assets/js/contributions.js?v=24"></script>
+    <script defer src="assets/js/pagination.js?v=24"></script>
   </head>
   <body>
     <!-- Iconos de Simple Icons (CC0), Devicon y diseños propios.
@@ -43,8 +45,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       class="download"
       href="cv/{{pdf}}"
       download
-      aria-label="Descargar CV en PDF"
-      title="Descargar CV en PDF"
+      aria-label="{{download}}"
+      title="{{download}}"
     >
       <svg
         viewBox="0 0 24 24"
@@ -61,7 +63,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </svg>
     </a>
     <main>
-      <section class="sheet" id="perfil" aria-label="Trayectoria profesional">
+      <section class="sheet" id="perfil" aria-label="{{journey}}">
         <div class="columns">
           <aside>
             <div class="pic">{{portrait}}</div>

@@ -225,7 +225,7 @@ h2::after {
 .employer a {
     text-decoration-color: var(--edge);
 }
-/* El título de los proyectos ocupa la misma columna que el de los puestos. */
+/* Align project and role titles. */
 article:has(.employer h3) {
     row-gap: 1px;
 }

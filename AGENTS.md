@@ -22,6 +22,8 @@ Read the local guide for each affected area, including when working from the roo
 
 ## Module guides
 
+[Architecture](docs/architecture/README.md) · [Frontend](docs/architecture/frontend.md) · [Tailwind](docs/design-system/tailwind.md)
+
 [Web](src/web/AGENTS.md) · [Design system](src/design-system/AGENTS.md) · [PDF](src/pdf/AGENTS.md) · [Export](src/export/AGENTS.md)
 
 ## Contracts

@@ -1,0 +1,32 @@
+{
+  "en": {
+    "download": "Download PDF",
+    "journey": "Work history",
+    "contact": "Contact",
+    "stack": "Technologies",
+    "education": "Education",
+    "languages": "Languages",
+    "previewTitle": "Design and color · CV",
+    "preview": "CV preview",
+    "designLabel": "Design",
+    "mobile": "Mobile",
+    "open": "Open CV",
+    "save": "Download PDF",
+    "document": "Resume"
+  },
+  "es": {
+    "download": "Descargar CV en PDF",
+    "journey": "Trayectoria profesional",
+    "contact": "Contacto",
+    "stack": "Tecnologías",
+    "education": "Formación",
+    "languages": "Idioma",
+    "previewTitle": "Diseño y color · CV",
+    "preview": "Vista previa del CV",
+    "designLabel": "Diseño",
+    "mobile": "Móvil",
+    "open": "Abrir CV",
+    "save": "Descargar PDF",
+    "document": "Currículum"
+  }
+}

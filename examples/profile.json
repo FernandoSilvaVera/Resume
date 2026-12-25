@@ -1,49 +1,50 @@
 {
+  "locale": "en",
   "name": "Alex Rivera",
-  "role": "Desarrollador de software",
-  "specialty": "Aplicaciones web",
-  "summary": "Creo herramientas que ayudan a los equipos a organizar su trabajo. Me especializo en desarrollo web y accesibilidad.",
+  "role": "Software Developer",
+  "specialty": "Web applications",
+  "summary": "I build accessible web applications that help teams manage bookings and customer records.",
   "design": "compacto",
   "color": "verde",
   "photo": "",
   "contacts": [
-    { "icon": "location", "text": "Valencia · Remoto" },
+    { "icon": "location", "text": "Valencia · Remote" },
     { "icon": "email", "text": "alex@example.org", "url": "mailto:alex@example.org" },
     { "icon": "github", "text": "GitHub", "url": "https://github.com/" }
   ],
   "highlights": [
-    { "icon": "award", "label": "Especialidad", "title": "Accesibilidad web" },
-    { "icon": "agent", "label": "Proyectos", "title": "Código abierto", "url": "#projects" }
+    { "icon": "award", "label": "Specialty", "title": "Web accessibility" },
+    { "icon": "agent", "label": "Projects", "title": "Open source", "url": "#projects" }
   ],
   "skills": [
-    { "label": "Desarrollo", "tech": ["javascript", "react", "html", "css"] },
-    { "label": "Datos", "tech": ["python", "sql"] }
+    { "label": "Development", "tech": ["javascript", "react", "html", "css"] },
+    { "label": "Data", "tech": ["python", "sql"] }
   ],
-  "education": "Desarrollo de Aplicaciones Web",
-  "school": "Centro de ejemplo · 2020",
-  "languages": "Español",
+  "education": "Web Application Development",
+  "school": "Example College · 2020",
+  "languages": "English",
   "sections": [
     {
       "id": "experience",
       "icon": "experience",
-      "title": "Experiencia profesional",
+      "title": "Work experience",
       "items": [
         {
-          "company": "Atlas Ejemplo",
+          "company": "Atlas Example",
           "initials": "AE",
-          "title": "Desarrollador web",
+          "title": "Web Developer",
           "sector": "aplicacion-web",
-          "dates": "2023 – hoy",
-          "description": "Unifiqué la gestión de reservas y el registro de clientes en una aplicación web accesible desde el móvil.",
+          "dates": "2023 – present",
+          "description": "Combined bookings and customer registration in a mobile-friendly web application.",
           "tech": ["javascript", "react", "sql"]
         },
         {
-          "company": "Taller Demo",
+          "company": "Demo Studio",
           "initials": "TD",
-          "title": "Desarrollador de software",
+          "title": "Software Developer",
           "sector": "desarrollo-web",
           "dates": "2020 – 2023",
-          "description": "Desarrollé formularios de alta accesibles y automaticé la importación de datos.",
+          "description": "Built accessible sign-up forms and automated data imports.",
           "tech": ["python", "html", "css"]
         }
       ]
@@ -51,15 +52,15 @@
     {
       "id": "freelance",
       "icon": "freelance",
-      "title": "Experiencia freelance",
+      "title": "Freelance experience",
       "items": [
         {
-          "company": "Librería Demo",
+          "company": "Demo Books",
           "initials": "LD",
-          "title": "Tienda online",
+          "title": "Online store",
           "sector": "ecommerce",
           "dates": "2024",
-          "description": "Conecté el inventario de la librería con el catálogo de su tienda online.",
+          "description": "Connected the bookstore inventory to its online catalog.",
           "tech": ["woocommerce", "php"]
         }
       ]
@@ -67,13 +68,13 @@
     {
       "id": "projects",
       "icon": "projects",
-      "title": "Proyectos personales",
+      "title": "Personal projects",
       "items": [
         {
-          "title": "Rutas accesibles",
+          "title": "Accessible routes",
           "url": "https://example.org/",
           "dates": "2025",
-          "description": "Mapa colaborativo de rutas sin escalones para recorrer la ciudad.",
+          "description": "Built a community map of step-free routes across the city.",
           "tech": ["react", "rest"]
         }
       ]

@@ -1,0 +1,16 @@
+# Frontend
+
+```mermaid
+flowchart LR
+  URL --> Registry
+  Registry --> Preview
+  Registry --> CV
+  Preview --> Frame[CV iframe]
+  CV --> Pagination --> Print
+```
+
+[Preview controls](../../src/web/preview/preview.js) use the same [registry](../../src/core/appearance.js) as the download builder. Keep query keys stable across languages. Scripts run over loopback and from disk.
+
+[Pagination](../../src/web/resume/pagination.js) measures the A4 layout after fonts load. It keeps entries intact and reassembles sections before remeasuring for print. The narrow layout adapts the result. Test repeated pagination with and without a calendar.
+
+[Design system](../design-system/README.md) · [Validation](../testing/README.md)

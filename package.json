@@ -20,7 +20,8 @@
     "test": "node --test \"src/**/*.test.js\"",
     "pdf": "npm run build && node src/pdf/build-presentations.js",
     "pdf:site": "npm run build:site && node src/pdf/build-presentations.js --owner",
-    "starter": "node src/export/starter.js"
+    "starter": "node src/export/starter.js",
+    "styles": "tailwindcss -i src/design-system/preview.css -o src/design-system/preview.min.css --minify"
   },
   "description": "Static CV builder with portable profiles, designs and palettes",
   "keywords": [
@@ -34,5 +35,9 @@
     "type": "git",
     "url": "git+https://github.com/FernandoSilvaVera/Resume.git"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
 }

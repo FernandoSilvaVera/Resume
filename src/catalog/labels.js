@@ -1,7 +1,7 @@
 const technologies = require("./technologies.json");
 const sectors = require("./sectors.json");
 
-function renderTechnologies(html) {
+function renderTechnologies(html, locale = "es") {
   const icons = new Map();
   const sprite = /(<svg id="cv-icons"[^>]*>)[\s\S]*?<\/svg>/;
   if (!sprite.test(html)) throw new Error("Missing CV icon container");
@@ -18,7 +18,8 @@ function renderTechnologies(html) {
     }
     const symbol = prefix + "-" + icon;
     icons.set(symbol, graphic);
-    const text = label.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    const localized = locale === "en" ? catalog[id].labelEn ?? label : label;
+    const text = localized.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
     return `<svg aria-hidden="true"><use href="#${symbol}"/></svg>${text}`;
   }
 

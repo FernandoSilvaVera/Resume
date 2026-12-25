@@ -14,6 +14,8 @@ MONTHS = ("enero", "febrero", "marzo", "abril", "mayo", "junio",
 class Calendar(HTMLParser):
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == "html":
+            self.language = data.get("lang", "es")
         if data.get("class") == "calendar-grid":
             self.start = date.fromisoformat(data["data-start"])
             self.counts = [int(value) for value in data["data-counts"].split()]
@@ -57,6 +59,9 @@ def add_tooltips(source, output, html):
             widget.field_flags = pdf.PDF_FIELD_IS_READ_ONLY
             widget.field_name = f"dia-{day}"
             widget.field_label = f"{day.day} de {MONTHS[day.month-1]} de {day.year} · {n} {unit}"
+            if calendar.language == "en":
+                unit = "contribution" if n == 1 else "contributions"
+                widget.field_label = f"{day.isoformat()} · {n} {unit}"
             widget.border_width = 0
             widget.rect = box
             annotation = page.add_widget(widget)

@@ -34,9 +34,9 @@ function icon(key) {
   return icons[key];
 }
 
-function tools(keys = []) {
+function tools(keys = [], labels) {
   if (!keys.length) return "";
-  return `\n<ul class="tools" aria-label="Tecnologías" data-tech="${text(keys.join(" "))}"></ul>\n`;
+  return `\n<ul class="tools" aria-label="${labels.stack}" data-tech="${text(keys.join(" "))}"></ul>\n`;
 }
 
 function group(label, body, cls = "", id = "") {
@@ -47,7 +47,7 @@ function group(label, body, cls = "", id = "") {
 </div>`;
 }
 
-function sidebar(profile) {
+function sidebar(profile, labels) {
   const { contacts = [], highlights = [], skills = [], education, school, languages } = profile;
   const contactLinks = contacts
     .map((item) => link(item.url, icon(item.icon) + text(item.text)))
@@ -58,26 +58,26 @@ function sidebar(profile) {
     return group(item.label, link(item.url, icon(item.icon) + detail, "cert", "div"), "distinction");
   });
   const stack = skills
-    .map((item) => `<div><b>${text(item.label)}</b>${tools(item.tech)}</div>`)
+    .map((item) => `<div><b>${text(item.label)}</b>${tools(item.tech, labels)}</div>`)
     .join("");
   const degree = education ? `<p>${text(education)}</p>` : "";
   const institution = school ? `<p class="muted">${text(school)}</p>` : "";
   return {
     contacts: group(
-      "Contacto",
+      labels.contact,
       contactLinks && `<div class="contact">${contactLinks}</div>`,
       "contacts",
     ),
     highlights: badges.join("\n"),
     details: [
-      group("Tecnologías", stack && `<div class="skills">${stack}</div>`, "", "stack"),
-      group("Formación", degree + institution, "", "education"),
-      group("Idioma", text(languages)),
+      group(labels.stack, stack && `<div class="skills">${stack}</div>`, "", "stack"),
+      group(labels.education, degree + institution, "", "education"),
+      group(labels.languages, text(languages)),
     ].join(""),
   };
 }
 
-function sections(data, image) {
+function sections(data, image, labels) {
   const ids = new Set(["perfil", "stack", "education", "about", "cv-icons"]);
   function id(value) {
     if (!value) return "";
@@ -106,7 +106,7 @@ function sections(data, image) {
   <div class="work">
     ${item.company ? title : ""}
     ${item.description ? `<p>${text(item.description)}</p>` : ""}
-    ${tools(item.tech)}
+    ${tools(item.tech, labels)}
   </div>
 </article>`;
   }
@@ -141,10 +141,14 @@ function render(profile, { image, contributions, pdf = "" } = {}) {
     .map((word) => word[0])
     .join("")
     .toUpperCase();
-  const options = { design, color, pdf };
+  // Profiles created before locale support use Spanish labels.
+  const locale = profile.locale ?? "es";
+  if (!["en", "es"].includes(locale)) throw new Error("Unsupported locale");
+  const labels = require("./labels.json")[locale];
+  const options = { ...labels, locale, design, color, pdf };
   const page = template("profile.html", {
     ...options,
-    ...sidebar(profile),
+    ...sidebar(profile, labels),
     title: text(name + " | " + role + (specialty ? " · " + specialty : "")),
     name: text(name),
     role: text(role),
@@ -154,12 +158,12 @@ function render(profile, { image, contributions, pdf = "" } = {}) {
     portrait: photo
       ? `<img src="${image(photo)}" alt="" />`
       : `<span class="initials">${text(initials)}</span>`,
-    calendar: contributions ? calendar(contributions, link) : "",
-    sections: sections(profile.sections || [], image),
+    calendar: contributions ? calendar(contributions, link, locale) : "",
+    sections: sections(profile.sections || [], image, labels),
   });
   const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#123d36"/><text x="32" y="43" font-size="32" font-family="sans-serif" font-weight="bold" text-anchor="middle" fill="white">${text(initials)}</text></svg>`;
   return {
-    html: renderTechnologies(page).replace(/[ \t]+$/gm, ""),
+    html: renderTechnologies(page, locale).replace(/[ \t]+$/gm, ""),
     comparator: template("comparar.html", options),
     favicon,
   };

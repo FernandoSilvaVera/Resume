@@ -4,6 +4,7 @@
   "type": "object",
   "required": ["name", "role"],
   "properties": {
+    "locale": { "enum": ["en", "es"] },
     "name": { "type": "string", "minLength": 1 },
     "role": { "type": "string", "minLength": 1 },
     "specialty": { "type": "string" },

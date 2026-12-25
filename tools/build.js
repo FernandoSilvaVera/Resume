@@ -27,6 +27,10 @@ function readData(folder, file) {
 }
 
 const resources = {
+  "src/web/preview/preview.js": "assets/js/preview.js",
+  "src/design-system/preview.min.css": "assets/css/preview.css",
+  "src/design-system/tokens.css": "assets/css/tokens.css",
+  "src/design-system/print.css": "assets/css/print.css",
   "src/design-system/profile.css": "assets/css/profile.css",
   "src/design-system/colors.css": "assets/css/colors.css",
   "src/design-system/designs": "assets/css/designs",

@@ -4,19 +4,6 @@
   font-weight: 100 900;
   font-display: optional;
 }
-:root {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  --page-width: 210mm;
-  --page-height: 297mm;
-  --sidebar-width: 236px;
-  --photo-size: 126px;
-  --photo-top: 36px;
-  --photo-gap: 20px;
-  --secondary: 12px;
-  --text: 13px;
-  --title: 15px;
-}
 * {
   box-sizing: border-box;
   margin: 0;
@@ -476,7 +463,7 @@ h3 {
 .scale i:nth-child(3) { background: var(--scale2); }
 .scale i:nth-child(4) { background: var(--scale3); }
 .scale i:nth-child(5) { background: var(--scale4); }
-/* La vista estrecha adapta la lectura tras calcular los cortes en A4. */
+/* Apply the narrow layout after measuring A4 breaks. */
 @media screen {
   main:not(.measuring) {
     container: cv / inline-size;
@@ -706,39 +693,6 @@ h3 {
     grid-row: 1;
   }
 }
-@page {
-  size: A4 portrait;
-  margin: 0;
-}
-@media print {
-  * {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
-  body {
-    background: linear-gradient(to right, var(--surface) var(--sidebar-width), white var(--sidebar-width));
-  }
-  .sheet + .sheet {
-    break-before: page;
-  }
-  .columns {
-    /* Evita que el redondeo de mm a píxeles cree una hoja en blanco. */
-    min-height: 0;
-    background: none;
-  }
-  .day-tip,
-  .day-marker,
-  .day-controls,
-  .download {
-    display: none;
-  }
-  .sheet {
-    background: transparent;
-    margin: 0;
-    box-shadow: none;
-  }
-}
-
 .pic .initials {
   display: grid;
   place-items: center;
