@@ -16,4 +16,8 @@ Use a clean checkout for each profile. An explicit local profile is required. Fo
 3. Publish only verified files from `site/`. Preserve unrelated server files. A personal CV uses `public/`. Keep the previous release available for rollback.
 4. Check the live preview, mobile layout and download links. If a check fails, restore the previous release and record the failing URL and commit.
 
+## Optional editions page
+
+A trusted profile can supply `versions.html`. Use `<a {{primaryLink}}>View CV</a>` and put the label in the profile language. Replace the old `{{primaryDownload}}` marker with this complete anchor. The engine supplies `href="../"` until all downloads exist, then links to the current PDF with the `download` attribute. Use plain relative filenames for archived PDFs so their cache keys follow the files.
+
 Generated design PDFs stay out of version control. The historical role-specific downloads have separate sources and stay bundled. [CI architecture](../ci/README.md) describes the release artifact and activation status.
