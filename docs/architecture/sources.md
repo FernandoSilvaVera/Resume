@@ -1,6 +1,6 @@
 # Profile sources
 
-Start empty with `npm run cv:new -- ../MyResume`. This creates a new folder, a single `CV.md`, ignore rules and a short agent guide. It refuses to overwrite an existing folder. Replace the name and role before publishing.
+For a new profile, copy [the template](../../profiles/template/) including `.gitignore` into a new directory. Never replace an existing folder. Edit an existing profile in place. Replace placeholders, localize labels and remove unused sections before sharing.
 
 Use Node 22. Run commands from Resume. See the [CV.md contract](markdown.md).
 

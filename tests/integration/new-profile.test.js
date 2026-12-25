@@ -4,17 +4,16 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { workspace, run } = require("../fixtures/workspace.cjs");
 
-test("a new CV starts without example facts and an existing folder is never overwritten", t => {
+test("the template works in a separate folder without inheriting example facts", t => {
   const root = workspace(t);
-  const pathToCV = path.join(root, "first");
-  const create = () => run(root, "tools/new-profile.js", pathToCV);
-  create();
-  const file = path.join(pathToCV, "CV.md");
+  const target = path.join(root, "..", "first");
+  fs.cpSync(path.join(root, "profiles/template"), target, { recursive: true });
+  const file = path.join(target, "CV.md");
   assert.doesNotMatch(fs.readFileSync(file, "utf8"), /@|Alex Rivera|Atlas Example/);
-  run(root, "tools/build.js", "--profile", pathToCV);
-  fs.writeFileSync(file, "preserve");
-  assert.throws(create);
-  assert.equal(fs.readFileSync(file, "utf8"), "preserve");
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("Your name", "Vega Example"));
+  fs.writeFileSync(path.join(root, ".env"), "RESUME_LOCAL_PATH=../first");
+  run(root, "tools/build.js");
+  assert.match(fs.readFileSync(path.join(root, "public/index.html"), "utf8"), /Vega Example/);
 });
 
 test("the default site uses a fictional CV and needs no external source", t => {

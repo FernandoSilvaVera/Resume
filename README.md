@@ -2,7 +2,7 @@
 
 Build a static CV from [Markdown](docs/architecture/sources.md) or JSON. [Live CV](https://cv.fernandosilvavera.com/) · [Compare designs](https://cv.fernandosilvavera.com/comparar.html) · [Template gallery](https://cv.fernandosilvavera.com/comparar.html?view=gallery)
 
-[MyResume](https://github.com/FernandoSilvaVera/MyResume) is a separate public example. Create a blank profile with `npm run cv:new -- ../MyResume`. Edit it with `npm run editor -- --profile ../MyResume`.
+[MyResume](https://github.com/FernandoSilvaVera/MyResume) is a separate public example. Ask your agent to copy the [blank profile](profiles/template/) to a new folder and [connect it](docs/architecture/sources.md).
 
 With Node 22, run `npm run editor` and open [the local editor](http://127.0.0.1:8080/). [See the editor](docs/architecture/editor.md).
 
