@@ -1,9 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { render } = require("./render");
-const data = require("../sources/profile").load({
-    folder: require("node:path").resolve(__dirname, "../../tests/fixtures"), file: "CV.md",
-  }).profile;
+const data = require("../../tests/fixtures/presentation/profile.json");
 const { calendar } = require("./calendar");
 
 test("Render both documents and preserve sections", () => {
@@ -61,4 +59,10 @@ test("activity captions pluralize the total in both languages", () => {
       assert.ok(html.includes("</span> " + label + "</strong>"));
     }
   }
+});
+
+test("custom achievements are rendered as escaped text", () => {
+  const item = { title: "Talk", achievements: "A & B\n<C>" };
+  const sections = [{ id: "events", title: "Events", items: [item] }];
+  assert.match(render({ name: "Alex", role: "Designer", sections }).html, /<li>A &amp; B<\/li><li>&lt;C&gt;/);
 });

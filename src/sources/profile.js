@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseEnv } = require("node:util");
-const { parseMarkdown } = require("../markdown/profile");
+const { readComposition } = require("./composition");
 
 const root = path.resolve(__dirname, "../..");
 
@@ -22,7 +22,7 @@ function select() {
   const target = path.resolve(root, location);
   const folder = path.basename(target) === "CV.md" ? path.dirname(target) : target;
   if (!fs.existsSync(path.join(folder, "CV.md")))
-    throw new Error("Missing CV.md in " + folder + ". See the cv-create skill.");
+    throw new Error("Missing CV.md in " + folder + ". See the cv-connect skill.");
   return { folder, file: "CV.md" };
 }
 
@@ -45,7 +45,7 @@ function readImage(folder, file) {
 }
 
 function load({ folder, file }) {
-  return parseMarkdown(readData(folder, file).toString());
+  return readComposition(path.join(root, ".generated"), readData(folder, file));
 }
 
 module.exports = { select, readImage, load };

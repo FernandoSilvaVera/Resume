@@ -13,7 +13,7 @@ entry.tech.items.enum = fields.skills.items.properties.tech.items.enum =
   Object.keys(require("../catalog/technologies.json"));
 
 // Keep local builds dependency-free. Check the keywords used in the profile schema.
-function validate(value, rule = schema, path = "CV.md") {
+function validate(value, rule = schema, path = "profile.json") {
   const fail = message => { throw new Error(path + ": " + message); };
   const kind = value === null ? "null" : Array.isArray(value) ? "array" : typeof value;
   if (rule.type && kind !== rule.type) fail("expected " + rule.type);

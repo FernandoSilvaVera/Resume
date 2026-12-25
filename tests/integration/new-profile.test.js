@@ -4,17 +4,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { workspace, run } = require("../fixtures/workspace.cjs");
 
-test("the template works in a separate folder without inheriting example facts", t => {
+test("a missing composition never falls back to Markdown or another person", t => {
   const root = workspace(t);
-  const target = path.join(root, "..", "first");
-  fs.cpSync(path.join(root, ".agents/skills/cv-create/assets/template"), target, { recursive: true });
-  assert.deepEqual(fs.readdirSync(target).sort(), [".gitignore", "AGENTS.md", "CV.md"]);
-  const file = path.join(target, "CV.md");
-  assert.doesNotMatch(fs.readFileSync(file, "utf8"), /@|Alex Rivera|Atlas Example/);
-  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("Your name", "Vega Example"));
-  fs.writeFileSync(path.join(root, ".env"), "RESUME_LOCAL_PATH=../first");
-  run(root, "tools/build.js");
-  assert.match(fs.readFileSync(path.join(root, "public/index.html"), "utf8"), /Vega Example/);
+  fs.rmSync(path.join(root, ".generated"), { recursive: true });
+  assert.throws(() => run(root, "tools/build.js", "--profile", "tests/fixtures"), /cv-compose/);
+  assert(!fs.existsSync(path.join(root, "public")));
 });
 
 test("unconfigured builds never fall back to a sample or publish another profile", t => {

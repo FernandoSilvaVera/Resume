@@ -1,4 +1,0 @@
-interface:
-  display_name: "Edit a profile"
-  short_description: "Update CV entries, skills and activity"
-  default_prompt: "Use $cv-profile to update CV entries, skills and activity."

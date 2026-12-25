@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-  S[Agent skills] --> P[CV.md]
+  B[Biography] --> S[Agent skills] --> P[Presentation]
   P --> R[Renderer]
   C[Catalogs] --> R
   R --> H[Static HTML]
@@ -39,8 +39,7 @@ Apply the [product model](../../.agents/rules/product.md) first. A parallel mana
 
 | Source | Owns |
 | --- | --- |
-| [Sources](../../src/sources/) | Select and read a local CV.md and assets |
-| [Markdown](../../src/markdown/) | Parse CV.md |
+| [Sources](../../src/sources/) | Select a biography and verify presentation inputs and images |
 | [Core](../../src/core/) | Validation, appearance and download resolution |
 | [Catalog](../../src/catalog/) | Labels, aliases and SVG colors |
 | [Renderer](../../src/renderer/) | Escaped HTML, sections and calendar |
@@ -48,6 +47,6 @@ Apply the [product model](../../.agents/rules/product.md) first. A parallel mana
 | [Design system](../../src/design-system/) | Palettes, layouts, fonts and print rules |
 | [PDF](../../src/pdf/) | Chrome printing and calendar annotations |
 
-[Profile sources](sources.md) · [Markdown contract](markdown.md) · [Rendering](frontend.md#rendering) · [Catalogs](catalog.md) · [PDF](pdf.md)
+[Profile sources](sources.md) · [Presentation contract](content.md) · [Rendering](frontend.md#rendering) · [Catalogs](catalog.md) · [PDF](pdf.md)
 
 [Testing architecture](../testing/README.md) · [Continuous integration](../ci/README.md) · [Release process](../deployment/README.md)
