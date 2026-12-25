@@ -49,3 +49,34 @@ test("the selected biography cannot be inside the generated destination, even vi
   }
   assert.deepEqual(fs.readdirSync(local), ["CV.md"]);
 });
+
+test("owner builds keep custom Apache settings and remove managed rules on opt-out", t => {
+  const root = workspace(t);
+  const local = path.join(root, "tests/fixtures");
+  const config = path.join(root, "site/.htaccess");
+  const options = {
+    publicSiteUrl: "https://cv.example.org/", publicMarkdownUrl: "https://example.org/CV.md",
+    publishMarkdown: true, apacheDiscovery: true,
+  };
+  function build(metadata) {
+    compose(root, local, undefined, undefined, metadata);
+    run(root, "tools/build.js", "--owner", "--profile", local);
+  }
+  build(options);
+  const rules = fs.readFileSync(config, "utf8");
+  assert.match(rules, /Vary Accept/);
+  assert.match(rules, /CV\.md.*alternate.*llms\.txt.*describedby/);
+  assert.match(rules, /cv\/designs\/compacto-verde/);
+  build({ apacheDiscovery: true });
+  assert(!fs.existsSync(config));
+  build(options);
+  fs.appendFileSync(config, "DirectoryIndex index.html\n");
+  const edited = fs.readFileSync(config, "utf8");
+  for (const settings of [options, {}]) {
+    assert.throws(() => build(settings), /edited Apache/);
+    assert.equal(fs.readFileSync(config, "utf8"), edited);
+  }
+  fs.writeFileSync(config, "# Custom");
+  assert.throws(() => build(options), /existing Apache rules/);
+  assert.equal(fs.readFileSync(config, "utf8"), "# Custom");
+});

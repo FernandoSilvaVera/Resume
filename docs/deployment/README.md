@@ -19,3 +19,9 @@ Use a clean checkout for each profile. An explicit local profile is required. Fo
 The engine generates all pages and downloads. Keep them out of the profile repository. When migrating a deployment, remove retired files explicitly after checking their consumers and keeping a rollback copy.
 
 [CI architecture](../ci/README.md) describes the release artifact and activation status.
+
+## Apache discovery
+
+For a dedicated Apache 2.4 site at the domain root, enable [public downloads](../architecture/content.md#public-biography-downloads) and set `apacheDiscovery: true` in the local source record. Owner builds include managed `.htaccess` rules. Check mod_headers, mod_rewrite and AllowOverride FileInfo first. Preserve any existing server configuration. Test on loopback before deployment.
+
+A single `Accept: text/markdown` on the homepage selects Markdown. Other values keep HTML. Check `Vary: Accept` and the discovery Link header on HTML and generated PDF responses. Remove managed rules and public files from the host on opt-out.

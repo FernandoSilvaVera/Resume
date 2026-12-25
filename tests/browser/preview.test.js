@@ -27,6 +27,8 @@ test("all CV variants, preview navigation and print ordering", async t => {
     for (const route of ["profile", "save", "preview", "tests/fixtures/CV.md", ".generated/profile.json", ".generated/source.json", ".env"]) {
       assert.equal((await fetch(url + route)).status, 404);
     }
+    assert.equal((await fetch(url + "CV.md")).status, 404);
+    assert.equal((await fetch(url)).headers.get("link"), null);
     browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
     const page = await browser.newPage();
     const errors = [];
@@ -80,7 +82,17 @@ test("all CV variants, preview navigation and print ordering", async t => {
     assert.equal(await page.locator("#design").inputValue(), "editorial");
     assert.equal(await page.locator("#color").inputValue(), "azul");
 
-    const expected = buildLongProfile(root, undefined, { publicMarkdownUrl: "https://example.org/CV.md", publicSiteUrl: "https://cv.example.org/" });
+    const expected = buildLongProfile(root, undefined, { publicMarkdownUrl: "https://example.org/CV.md", publicSiteUrl: "https://cv.example.org/", publishMarkdown: true });
+    const home = await fetch(url);
+    assert.match(home.headers.get("link"), /CV.md.*alternate.*llms.txt/);
+    assert.equal(home.headers.get("vary"), "Accept");
+    const plain = await fetch(url, { headers: { Accept: "text/markdown" } });
+    assert.match(plain.headers.get("content-type"), /^text\/markdown/);
+    const bytes = await plain.text();
+    for (const route of ["CV.md", "index.md", "cv.md"])
+      assert.equal(await (await fetch(url + route)).text(), bytes);
+    const optOut = await fetch(url, { headers: { Accept: "text/markdown;q=0, text/html" } });
+    assert.match(optOut.headers.get("content-type"), /^text\/html/);
     for (const design of Object.keys(designs)) {
       await page.goto(url + "?design=" + design);
       await page.evaluate(() => document.fonts.ready);

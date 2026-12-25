@@ -9,6 +9,7 @@ const { select, readImage, load } = require("../src/sources/profile");
 
 const { directory, publishMarkdown } = require("../src/discovery/markdown");
 const { publicLinks } = require("../src/discovery/urls");
+const { publishApache } = require("../src/discovery/http");
 
 const resources = {
   "src/web/preview/preview.js": "assets/js/preview.js",
@@ -100,6 +101,7 @@ function build(owner = false, checkOnly = false) {
     for (const file of downloads) fs.rmSync(file, { force: true });
   }
   fs.writeFileSync(path.join(output, "favicon.svg"), page.favicon);
+  if (owner) publishApache(output, !!index && composition.source.apacheDiscovery === true, names);
   publishMarkdown(output, composition.markdown, index);
   publishAssets(output);
   publishPages(output, page, available ? names : []);
