@@ -4,17 +4,24 @@ const { designs, colors, resolve } = require("../src/core/appearance");
 const { render } = require("../src/renderer/render");
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "site");
-// Keep existing local edits readable during the directory migration.
-const current = path.join(root, "profiles/local");
-const previous = path.join(root, "profile");
-const local = !fs.existsSync(path.join(current, "cv.json")) && fs.existsSync(path.join(previous, "cv.json"))
-  ? previous : current;
-const example = path.join(root, "examples/profile.json");
+const local = path.join(root, "profiles/local");
+const example = path.join(root, "profiles/example/cv.json");
+
+function writeSchema() {
+  const { schema } = require("../src/core/profile");
+  fs.writeFileSync(path.join(local, "schema.json"), JSON.stringify(schema, null, 2) + "\n");
+}
 
 function init() {
   fs.mkdirSync(local, { recursive: true });
   const file = path.join(local, "cv.json");
-  if (!fs.existsSync(file)) fs.copyFileSync(example, file, fs.constants.COPYFILE_EXCL);
+  if (!fs.existsSync(file)) {
+    if (fs.existsSync(path.join(root, "profile/cv.json"))) {
+      throw new Error("Move your cv.json and assets from profile/ to profiles/local/ before initializing.");
+    }
+    fs.copyFileSync(example, file, fs.constants.COPYFILE_EXCL);
+  }
+  writeSchema();
   console.log("Edit " + path.relative(root, file) + " then run npm run build");
 }
 
@@ -40,15 +47,24 @@ const resources = {
   "src/web/resume/pagination.js": "assets/js/pagination.js",
 };
 
-function build(owner = false) {
+function parse(folder, file) {
+  try {
+    return JSON.parse(readData(folder, file));
+  } catch (error) {
+    throw new Error(file + ": " + error.message);
+  }
+}
+
+function build(owner = false, checkOnly = false) {
   const profilePath = owner ? path.join(root, "profiles", require("../package.json").siteProfile)
     : path.join(local, "cv.json");
   const folder = path.dirname(profilePath);
   const output = owner ? site : path.join(root, "public");
   const file = path.basename(profilePath);
   if (!owner && !fs.existsSync(path.join(folder, file))) init();
-  const profile = JSON.parse(readData(folder, file));
-  const contributions = profile.calendar ? JSON.parse(readData(folder, profile.calendar)) : null;
+  const profile = parse(folder, file);
+  require("../src/core/profile").validate(profile);
+  const contributions = profile.calendar ? parse(folder, profile.calendar) : null;
   const image = (file) => {
     const ext = path.extname(file).toLowerCase();
     const type = { ".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg", ".webp": "webp", ".svg": "svg+xml" }[
@@ -75,6 +91,8 @@ function build(owner = false) {
   }
   const available = owner && [...downloads].every(file => fs.existsSync(file));
   const page = render(profile, { image, contributions, pdf: available ? profile.pdf : "" });
+  if (!owner) writeSchema();
+  if (checkOnly) return console.log("Profile validated.");
   fs.mkdirSync(output, { recursive: true });
   if (owner) {
     // Preserve downloads when rebuilding static resources after a PDF run.
@@ -103,7 +121,12 @@ function build(owner = false) {
 }
 
 if (require.main === module) {
-  if (process.argv.includes("--init")) init();
-  else build(process.argv.includes("--owner"));
+  try {
+    if (process.argv.includes("--init")) init();
+    else build(process.argv.includes("--owner"), process.argv.includes("--validate"));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }
 module.exports = { resources, build };

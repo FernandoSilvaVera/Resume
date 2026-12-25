@@ -129,6 +129,7 @@ function linkTitle(item) {
 }
 
 function render(profile, { image, contributions, pdf = "" } = {}) {
+  require("../core/profile").validate(profile);
   const { name, role, specialty, photo, summary, design = "actual", color = "" } = profile;
   if (!name || !role) throw new Error("Missing name or role");
   if (!Object.hasOwn(designs, design) || (color && !colors.includes(color)))

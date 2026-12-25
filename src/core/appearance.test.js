@@ -30,7 +30,7 @@ test("Give each combination a unique download", () => {
 });
 
 test("the editor accepts every registered design and palette", () => {
-  const { properties } = require("./profile.schema.json");
+  const { properties } = require("./profile").schema;
   assert.deepEqual(properties.design.enum, Object.keys(designs));
   assert.deepEqual(properties.color.enum, colors);
 });

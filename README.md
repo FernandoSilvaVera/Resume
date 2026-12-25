@@ -7,10 +7,10 @@ With Node 22, run `npm run cv:init`, edit `profiles/local/cv.json` and run `npm 
 | Directory | Purpose |
 | --- | --- |
 | `.agents/` | Coding skills |
+| `.vscode/` | Profile suggestions and validation |
 | `.github/` | Pull request workflow |
 | `docs/` | Architecture and contributor guides |
-| `examples/` | Fictional starter profiles |
-| `profiles/` | Reference data and ignored local profiles |
+| `profiles/` | Example, local and reference profiles |
 | `src/` | CV modules and unit tests |
 | `tools/` | Local server and build commands |
 | `tests/` | Integration, browser and PDF checks |

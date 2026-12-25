@@ -1,7 +1,8 @@
 node_modules
 .DS_Store
-/profile/
 /public/
 /starter/
 /site/
 /profiles/local/
+# Keep old private files out of commits even after migration.
+/profile/

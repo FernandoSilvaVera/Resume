@@ -2,37 +2,214 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Resume profile",
   "type": "object",
-  "required": ["name", "role"],
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "role"
+  ],
   "properties": {
-    "locale": { "enum": ["en", "es"] },
-    "name": { "type": "string", "minLength": 1 },
-    "role": { "type": "string", "minLength": 1 },
-    "specialty": { "type": "string" },
-    "summary": { "type": "string" },
-    "photo": { "type": "string" },
-    "calendar": { "type": "string" },
-    "design": { "enum": ["actual", "compacto", "editorial", "tecnico", "panoramico"] },
-    "color": { "enum": ["verde", "burdeos", "azul", "violeta"] },
-    "contacts": { "type": "array", "items": { "type": "object", "required": ["text"] } },
-    "highlights": { "type": "array", "items": { "type": "object", "required": ["label", "title"] } },
-    "skills": { "type": "array", "items": { "type": "object", "required": ["label", "tech"] } },
+    "locale": {
+      "enum": [
+        "en",
+        "es"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "role": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "specialty": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "photo": {
+      "type": "string",
+      "description": "Image path relative to the profile folder."
+    },
+    "pdf": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+\\.pdf$",
+      "description": "Filename for the reference site only."
+    },
+    "calendar": {
+      "type": "string",
+      "description": "Relative path to daily contribution data."
+    },
+    "design": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "icon": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^(https?://[^\\s]+|mailto:[^\\s]+|tel:[+0-9 ().-]+|#[a-z][a-z0-9-]*)$"
+          }
+        }
+      }
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "title"
+        ],
+        "properties": {
+          "icon": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^(https?://[^\\s]+|mailto:[^\\s]+|tel:[+0-9 ().-]+|#[a-z][a-z0-9-]*)$"
+          }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "tech"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "tech": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "string"
+    },
+    "school": {
+      "type": "string"
+    },
+    "languages": {
+      "type": "string"
+    },
     "sections": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "title", "items"],
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "items"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-          "title": { "type": "string", "minLength": 1 },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "headingId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "icon": {
+            "type": "string"
+          },
           "items": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["title"],
+              "additionalProperties": false,
+              "required": [
+                "title"
+              ],
               "properties": {
-                "title": { "type": "string", "minLength": 1 },
-                "dates": { "type": "string" },
-                "tech": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "logo": {
+                  "type": "string",
+                  "description": "Image path relative to the profile folder."
+                },
+                "initials": {
+                  "type": "string"
+                },
+                "sector": {
+                  "type": "string"
+                },
+                "dates": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "tech": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^(https?://[^\\s]+|mailto:[^\\s]+|tel:[+0-9 ().-]+|#[a-z][a-z0-9-]*)$"
+                }
               }
             }
           }

@@ -24,7 +24,7 @@ test("all CV variants, preview navigation and print ordering", async t => {
     page.on("pageerror", e => errors.push(e.message));
     page.on("response", r => { if (r.status() >= 400) errors.push(r.url()); });
     await page.addInitScript(() => { window.print = () => { window.printed = true; }; });
-    const fixture = require("../../examples/profile.json");
+    const fixture = require("../../profiles/example/cv.json");
     const count = fixture.sections.reduce((sum, section) => sum + section.items.length, 0);
     for (const design of Object.keys(designs)) {
       for (const color of colors) {

@@ -3,7 +3,7 @@
 Use Node 22. Web generation requires no install.
 
 1. Run `npm run cv:init`. It preserves an existing `profiles/local/cv.json`.
-2. Edit the local JSON. Only `name` and `role` are required. Store images next to the file. Set `photo` to a relative filename or leave it empty for initials.
+2. Edit the local JSON. VS Code suggests fields and catalog keys after initialization. Run `npm run cv:validate` to check entries, links and local assets. Only `name` and `role` are required. Store images next to the file. Set `photo` to a relative filename or leave it empty for initials.
 3. Run `npm start`. Open [the CV](http://127.0.0.1:8080/) or [the preview](http://127.0.0.1:8080/comparar.html). Rebuild after edits with `npm run build`.
 4. Publish only `public/`. Keep a separate backup of your ignored local profile.
 
@@ -11,7 +11,7 @@ Use Node 22. Web generation requires no install.
 
 The example uses `"locale": "en"`. Set `"locale": "es"` for Spanish. Existing profiles without a locale keep Spanish labels. Profile text stays in the language you write.
 
-Follow `examples/profile.json`. Keep section IDs unique and update links when renaming anchors. Use `tech` keys from `src/catalog/technologies.json` and `sector` keys from `src/catalog/sectors.json`. Set `calendar` to an optional local file with a Sunday start and 1–371 daily counts, for example `{"start":"2025-01-05","counts":[0,1,2]}`.
+Follow `profiles/example/cv.json`. Keep section IDs unique and update links when renaming anchors. Use `tech` keys from `src/catalog/technologies.json` and `sector` keys from `src/catalog/sectors.json`. Set `calendar` to an optional local file with a Sunday start and 1–371 daily counts, for example `{"start":"2025-01-05","counts":[0,1,2]}`.
 
 Set `design` and `color` in JSON. Override either in a link such as `?design=tecnico&color=azul`. The preview lists every combination.
 

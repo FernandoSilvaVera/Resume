@@ -1,0 +1,5 @@
+{
+  "json.schemas": [
+    { "fileMatch": ["/profiles/local/cv.json", "/profiles/example/cv.json"], "url": "./profiles/local/schema.json" }
+  ]
+}
