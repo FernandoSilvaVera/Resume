@@ -11,10 +11,13 @@ def check(filename, entry_count):
         if len(doc) < 2:
             raise ValueError(f"{filename}: fixture did not span multiple pages")
         entries, labels, links = [], [], set()
+        studies = 0
         for page in doc:
             if abs(page.rect.width - 595.28) > 2 or abs(page.rect.height - 841.89) > 2:
                 raise ValueError(f"{filename}: page {page.number + 1} is not A4")
             text = page.get_text()
+            normalized = re.sub(r"\s+", "", text).casefold()
+            studies += normalized.count("examplecollegesep2018–jun2020")
             if page.number == 0 and not all(s in text for s in ("Orchestration", "MCP", "AGENTS.md", "Claude", "Codex CLI", "OpenCode")):
                 raise ValueError(f"{filename}: featured skills missing on the first page")
             if not text.strip():
@@ -22,6 +25,8 @@ def check(filename, entry_count):
             entries.extend(int(n) for n in re.findall(r"Test\s+entry\s+(\d+)", text, re.I))
             labels.extend(widget.field_label for widget in page.widgets())
             links.update(link.get("uri") for link in page.get_links())
+        if studies != 1:
+            raise ValueError(f"{filename}: expected one school with its study period")
         if entries != list(range(entry_count)):
             raise ValueError(f"{filename}: unexpected entry order {entries}")
         if labels != ["2025-01-05 · 1 contribution"]:

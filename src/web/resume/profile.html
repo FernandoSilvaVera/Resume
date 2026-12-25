@@ -66,8 +66,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
     <main>
       <section class="sheet" id="perfil" aria-label="{{journey}}">
         <div class="columns">
-          <aside>
-            <div class="pic">{{portrait}}</div>
+          <aside data-sidebar>
+            <div class="pic" data-portrait>{{portrait}}</div>
             {{contacts}}
             {{highlights}}
             {{featured}}
@@ -75,7 +75,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               {{details}}
             </div>
           </aside>
-          <div class="right">
+          <div class="right" data-content>
             <header>
               <h1 class="name">{{name}}<span aria-hidden="true">.</span></h1>
               <div class="role">{{role}}{{specialty}}</div>

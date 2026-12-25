@@ -40,7 +40,11 @@ test("all CV variants, preview navigation and print ordering", async t => {
         const query = new URLSearchParams({ design, color });
         await page.goto(url + "?" + query);
         await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
         assert.equal(await page.locator("article").count(), count);
+        const study = page.locator("[data-content] > section:last-of-type#education");
+        assert.deepEqual(await study.locator(".institution").allTextContents(), ["Example College"]);
+        assert.deepEqual(await study.locator(".dates").allTextContents(), ["Sep 2018 – Jun 2020"]);
         assert.equal(await page.locator("html").getAttribute("data-design"), design);
         assert.equal(await page.locator("html").getAttribute("data-color"), color);
         for (const width of [320, 390, 1240]) {
@@ -102,7 +106,11 @@ test("all CV variants, preview navigation and print ordering", async t => {
         }
       }
       await page.pdf({ preferCSSPageSize: true, printBackground: true });
+      await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
       assert.deepEqual(await ids(), sequence);
+      assert.equal(await page.locator("#education").count(), 1);
+      assert.equal(await page.locator("[data-sidebar] .study-period").textContent(), "Sep 2018 – Jun 2020");
+      assert.equal(await page.locator("[data-portrait]").count(), await page.locator(".sheet").count());
       assert.deepEqual(sequence.filter(id => id.startsWith("job-")), expected);
       assert.equal(await page.locator("#perfil #stack .skills > div").count(), 2);
       assert.equal(await page.locator(".sidebar-details .skills > div").count(), 2);
