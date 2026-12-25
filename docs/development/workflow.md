@@ -26,6 +26,8 @@ Use `type(scope): imperative summary` for commits and PR titles. Scopes identify
 
 Apply the [shared rules](../../AGENTS.md#required-rules) and [PR checklist](../../.github/pull_request_template.md) before implementation and during review. A violation blocks merge. The reviewer cites the rule and affected path. The validator checks the final diff against the same rules even if the checklist is complete.
 
+For removals, list the consumers checked and any migration. Compare generated output when publication is affected. Explain any compatibility code and when it can be deleted.
+
 ## Delivery
 
 1. Commit and push coherent checkpoints as work progresses. Exclude local profiles and unrelated files. Open the PR when ready.
