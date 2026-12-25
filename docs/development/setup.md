@@ -1,27 +1,11 @@
 # Agent setup
 
-These steps are for the agent. Start with the [creation workflow](../../.agents/skills/cv-create/SKILL.md) or [update an existing profile](../../.agents/skills/cv-profile/SKILL.md).
-
 Use Node 22. Web generation requires no install.
 
-## Choose one CV
-
-- New profile. Copy [the blank template](../../.agents/skills/cv-create/assets/template/) including `.gitignore` into a **new** sibling folder. Set `RESUME_LOCAL_PATH=../MyCV` in the engine's ignored `.env` using the actual folder name.
-- Existing profile. Connect the folder that contains `CV.md`. Preserve its assets. Keep a backup before editing.
-- Repository. Follow [checkout and update](../../.agents/skills/cv-connect/references/checkout.md) before selecting the local folder.
-- Public example. Use [MyResume](https://github.com/FernandoSilvaVera/MyResume) when the owner requests a demo. Keep it separate from personal profiles.
-
-## Moving existing profiles
-
-For existing files, follow the [import guide](../../.agents/skills/cv-create/references/import.md). Verify the preview before switching profiles.
-
-## Edit and preview
-
-Follow the [Markdown format](../architecture/markdown.md). Replace the name and role, use `locale: es` for Spanish and localize section titles. Use catalog keys from `src/catalog/`. Keep photos and logos relative to the document. Daily counts go in the optional Contributions block.
-
-Edit the selected CV.md directly. Review the diff, run `npm run cv:validate` and `npm start`. Check the printed loopback address. Stop the server before switching tools.
-
-Use the [gallery](http://127.0.0.1:8080/comparar.html?view=gallery) to compare saved designs. Set `design` and `color` in Markdown or try `?design=tecnico&color=azul` in the preview.
+1. [Connect](../../.agents/skills/cv-connect/SKILL.md) an existing CV.md. Use the actual folder for `RESUME_LOCAL_PATH` in Resume's ignored `.env`. Check the identity, especially when using the public example.
+2. [Compose](../../.agents/skills/cv-compose/SKILL.md) the [presentation](../architecture/content.md) in `.generated/`. Prepare new inputs whenever the source changes. Keep the source read-only.
+3. Run `npm run cv:validate` and `npm start`. Check the printed loopback address. Compare the preview against the biography.
+4. Use the [gallery](http://127.0.0.1:8080/comparar.html?view=gallery) to compare designs. Try `?design=tecnico&color=azul`. Save requested choices by recomposing.
 
 ## PDF
 

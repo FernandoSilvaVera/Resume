@@ -24,7 +24,7 @@ test("all CV variants, preview navigation and print ordering", async t => {
       assert.equal(response.status, 405);
       assert.equal(response.headers.get("allow"), "GET, HEAD");
     }
-    for (const route of ["profile", "save", "preview", "tests/fixtures/CV.md", ".env"]) {
+    for (const route of ["profile", "save", "preview", "tests/fixtures/CV.md", ".generated/profile.json", ".generated/source.json", ".env"]) {
       assert.equal((await fetch(url + route)).status, 404);
     }
     browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });

@@ -1,6 +1,6 @@
 # Agent and CI commands
 
-Agents run these commands from Resume against the [selected profile](../architecture/sources.md).
+Agents run these commands from Resume after [source selection](../architecture/sources.md) and [composition](../architecture/content.md).
 
 | Command | Result |
 | --- | --- |

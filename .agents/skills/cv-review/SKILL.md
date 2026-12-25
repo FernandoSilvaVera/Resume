@@ -10,4 +10,4 @@ Read the [profile](../../../docs/architecture/sources.md) and any authorized evi
 - Check for unintended public contact details, private notes and example content. Keep sensitive values out of the report.
 - Validate the selected source. Inspect the output for missing entries, clipped text, orphan headings and PDF page breaks when available.
 
-Return the most important issues first, each with a section, reason and concrete fix. Separate factual questions from optional improvements. Route requested edits to [cv-profile](../cv-profile/SKILL.md).
+Return the most important issues first, each with a section, reason and concrete fix. Separate factual questions from optional improvements. Follow the biography’s own instructions for factual edits. Use [cv-compose](../cv-compose/SKILL.md) to refresh the presentation.

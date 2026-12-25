@@ -29,9 +29,7 @@ test("Reject unknown and duplicate keys", () => {
 
 test("Keep the sample synchronized with the catalog", () => {
   const { render } = require("../renderer/render");
-  const { html } = render(require("../sources/profile").load({
-    folder: require("node:path").resolve(__dirname, "../../tests/fixtures"), file: "CV.md",
-  }).profile);
+  const { html } = render(require("../../tests/fixtures/presentation/profile.json"));
   assert.equal(renderTechnologies(html, "en"), html);
 });
 

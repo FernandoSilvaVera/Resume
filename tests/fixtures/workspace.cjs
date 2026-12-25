@@ -11,7 +11,7 @@ function workspace(t) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "resume-test-"));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   const root = path.join(temp, "source");
-  for (const name of [".env.example", "LICENSE", "package.json", "tools", "src", "tests/fixtures/CV.md", ".agents/skills/cv-create/assets/template"]) {
+  for (const name of [".env.example", "LICENSE", "package.json", "tools", "src", "tests/fixtures/CV.md"]) {
     fs.cpSync(path.join(repo, name), path.join(root, name), {
       recursive: true,
       filter(file) {
@@ -20,6 +20,7 @@ function workspace(t) {
       },
     });
   }
+  fs.cpSync(path.join(repo, "tests/fixtures/presentation"), path.join(root, ".generated"), { recursive: true });
   return root;
 }
 
@@ -36,29 +37,40 @@ function run(cwd, ...args) {
 }
 
 function example() {
-  return require("../../src/sources/profile").load({ folder: path.join(repo, "tests/fixtures"), file: "CV.md" }).profile;
+  return structuredClone(require("./presentation/profile.json"));
+}
+
+// Test inputs are fictional and supplied explicitly. Never infer fields from Markdown.
+function compose(root, folder = path.join(root, "tests/fixtures"), profile = example(), activity, metadata = {}) {
+  const dir = path.join(root, ".generated");
+  fs.mkdirSync(dir, { recursive: true });
+  const digest = data => require("node:crypto").createHash("sha256").update(data).digest("hex");
+  function save(name, value) {
+    const data = JSON.stringify(value);
+    fs.writeFileSync(path.join(dir, name), data);
+    return digest(data);
+  }
+  save("source.json", {
+    ...metadata,
+    markdownSha256: digest(fs.readFileSync(path.join(folder, "CV.md"))),
+    profileSha256: save("profile.json", profile),
+    activitySha256: activity && save("activity.json", activity),
+  });
 }
 
 function buildLongProfile(root, counts) {
   const dir = path.resolve(root, "../long-profile");
-  fs.mkdirSync(dir, { recursive: true });
+  fs.mkdirSync(dir);
   const ids = Array.from({ length: 25 }, (_, i) => "job-" + i);
-  const lines = [
-    "# Alex Rivera", "- role: Developer", "- locale: en",
-    "## Experience", "- title: Work experience",
-    ...ids.flatMap((id, i) => [
-      "", "### Test entry " + i, "- id: " + id, "- company: Atlas Example",
-      "- dates: 2020 – 2023", "- tech: javascript, react, sql",
-      "Combined bookings and customer registration in a mobile-friendly web application.",
-    ]),
-    "", "## Projects", "- title: Personal projects", "### Accessible routes",
-    "- url: https://example.org/", "A community map of step-free routes.",
-  ];
-  if (counts) lines.push("", "## Contributions", "```json",
-    JSON.stringify({ start: "2025-01-05", counts }), "```");
-  fs.writeFileSync(path.join(dir, "CV.md"), lines.join("\n"));
+  const profile = example();
+  const work = profile.sections[0];
+  work.items = ids.map((id, i) => ({ ...work.items[0], id, title: "Test entry " + i }));
+  profile.sections = [work, profile.sections[2]];
+  const prose = work.items.map(item => item.title + "\n" + item.description).join("\n\n");
+  fs.writeFileSync(path.join(dir, "CV.md"), "# Alex Rivera\n\n" + prose);
+  compose(root, dir, profile, counts && { start: "2025-01-05", counts });
   run(root, "tools/build.js", "--profile", dir);
   return ids;
 }
 
-module.exports = { testEnv, workspace, run, example, buildLongProfile };
+module.exports = { compose, testEnv, workspace, run, example, buildLongProfile };

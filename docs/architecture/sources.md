@@ -1,15 +1,8 @@
 # Profile sources
 
-The agent connects a [blank template](../../.agents/skills/cv-create/assets/template/), an existing folder or a [repository checkout](../../.agents/skills/cv-connect/references/checkout.md). The engine reads one local [CV.md](markdown.md) and its assets. A local build never needs Git or a network connection.
+The agent reads a local CV.md with any headings. For Git sources, follow [checkout and update](../../.agents/skills/cv-connect/references/checkout.md). The engine uses the document bytes to check the [composition](content.md) and resolves approved images. Rendering needs neither Git nor a network connection.
 
-```mermaid
-flowchart LR
-  A[Agent] --> B[Local CV.md and assets]
-  B --> C[Validate and render]
-  C --> D[Website and PDFs]
-```
-
-[Validation](../../src/core/profile.js) checks fields against the schema and current catalog keys. Run `npm run cv:validate` to check a profile without writing output.
+Run `npm run cv:validate` after composing. This checks inputs without writing output.
 
 ## Configuration
 
@@ -27,8 +20,6 @@ flowchart LR
 2. A process-level `RESUME_LOCAL_PATH` overrides the same key in `.env`.
 3. Without a local path, or if CV.md is missing, the command stops. No other profile is selected.
 
-For a connected sibling profile, use `RESUME_LOCAL_PATH=../MyResume` across validation, preview, PDF generation and [release checks](../deployment/README.md). A single-command override does not persist. Check [profile images](markdown.md#images) before release.
+For a connected sibling profile, use `RESUME_LOCAL_PATH=../MyResume` across validation, preview, PDF generation and [release checks](../deployment/README.md). A single-command override does not persist. Check [profile images](content.md#images) before release.
 
-## Migrating URL-only configurations
-
-The agent checks out the selected revision, verifies the identity and sets the local path. Keep the URL and ref only as matching hints. A different profile starts with its own local folder. The agent preserves relative images, links and embedded contributions.
+Recompose for every changed source. A path override also needs matching inputs in Resume/.generated/.
