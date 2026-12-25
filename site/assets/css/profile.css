@@ -235,9 +235,6 @@ h2 .icon {
 .freelance {
   scroll-margin-top: 20px;
 }
-.freelance .company {
-  align-items: flex-start;
-}
 .freelance img {
   border-radius: 3px;
 }
@@ -290,6 +287,12 @@ h3 {
   display: flex;
   align-items: center;
   gap: 6px;
+  padding-inline-end: 4px;
+}
+.company-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .company img {
   flex: none;

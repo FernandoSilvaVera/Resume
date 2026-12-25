@@ -27,9 +27,26 @@
     return column.getBoundingClientRect().height > column.parentElement.getBoundingClientRect().height;
   }
 
+  // Usar el ancho de la columna A4 también para la versión móvil.
+  function fitCompanyNames() {
+    const names = main.querySelectorAll(".company-name");
+    for (const name of names) {
+      if (name.title) {
+        name.textContent = name.title;
+        name.removeAttribute("title");
+      }
+    }
+    const longNames = [...names].filter(name => name.scrollWidth > name.clientWidth);
+    for (const name of longNames) {
+      name.title = name.textContent;
+      name.textContent = name.title.split(/\s+/, 1)[0];
+    }
+  }
+
   function paginate() {
     changes.disconnect();
     main.classList.add("measuring");
+    fitCompanyNames();
 
     // Reunir los fragmentos antes de medir de nuevo, conservando enlaces y eventos.
     for (const part of main.querySelectorAll("[data-continues]")) {
