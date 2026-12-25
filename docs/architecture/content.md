@@ -1,6 +1,6 @@
 # Presentation contract
 
-The agent reads a biography in any Markdown style and prepares a local `.generated/` directory in Resume. Keep these files outside both repositories and all public outputs.
+The agent reads a biography in any Markdown style and prepares a local `.generated/` directory in Resume. Keep these files out of commits and public outputs.
 
 ```mermaid
 flowchart TD
