@@ -100,6 +100,19 @@ test("all CV variants, preview navigation and print ordering", async t => {
         await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
         assert.equal(await page.locator(".sheet").count(), 1, design + " " + media);
         assert.equal(await page.locator("#perfil .study-period").count(), 1);
+        const bounds = selector => page.locator("#perfil " + selector).evaluate(el => {
+          const { top, bottom } = el.getBoundingClientRect();
+          return { top, bottom };
+        });
+        const contacts = await bounds(".contacts");
+        const skills = await bounds(".featured-skills");
+        const highlights = await page.locator("#perfil .distinction").evaluateAll(items =>
+          items.map(item => item.getBoundingClientRect().toJSON())
+        );
+        assert.equal(highlights.length, fixture.highlights.length);
+        for (const card of highlights) {
+          assert(card.top >= contacts.bottom && card.bottom <= skills.top, design + " " + media);
+        }
       }
       await page.emulateMedia({ media: "screen" });
     }

@@ -12,10 +12,10 @@
     padding-block: 9px;
 }
 .featured-skills.group {
-    grid-area: 3/1/4/-1;
+    grid-column: 1 / -1;
     margin: 0;
     border: 0;
-    padding: 0 0 8px;
+    padding: 8px 0;
 }
 .featured-skills .cap {
     display: none;
