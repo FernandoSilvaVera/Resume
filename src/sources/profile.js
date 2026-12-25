@@ -66,10 +66,7 @@ function select({ owner = false, editor = false } = {}) {
     const folder = configured.folder || remote(configured);
     return { folder, file: "CV.md" };
   }
-  if (owner) {
-    const file = path.join(root, "profiles", require("../../package.json").siteProfile);
-    return { folder: path.dirname(file), file: path.basename(file) };
-  }
+  if (owner) return { folder: path.join(root, "profiles/example"), file: "CV.md" };
   return { folder: local, file: fs.existsSync(path.join(local, "CV.md")) ? "CV.md" : "cv.json" };
 }
 

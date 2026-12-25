@@ -17,7 +17,9 @@ for (const design of Object.keys(designs)) {
   for (const color of colors) downloads.push(resolve({ design, color }, profile).pdf);
 }
 assert.equal(new Set(downloads).size, downloads.length, "Duplicate PDF path");
-for (const page of ["index.html", "comparar.html", "cv/index.html"]) {
+const pages = ["index.html", "comparar.html"];
+if (fs.existsSync(path.join(input.folder, "versions.html"))) pages.push("cv/index.html");
+for (const page of pages) {
   const html = fs.readFileSync(path.join(site, page), "utf8");
   if (page !== "cv/index.html") {
     assert(html.includes('data-pdf="' + profile.pdf + '"'), "Downloads disabled in " + page);

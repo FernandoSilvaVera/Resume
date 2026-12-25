@@ -52,7 +52,7 @@ function renderProfile(profile, folder = local, owner = false, pdf = "", activit
       ext
     ];
     if (!type) throw new Error("Invalid image format");
-    if (owner) {
+    if (owner && fs.existsSync(path.join(folder, "static", file))) {
       if (
         !/^assets\/img\/[a-zA-Z0-9._/-]+$/.test(file) ||
         file.includes("..") ||
@@ -99,12 +99,17 @@ function build(owner = false, checkOnly = false) {
   fs.mkdirSync(output, { recursive: true });
   if (owner) {
     // Preserve downloads when rebuilding static resources after a PDF run.
-    fs.cpSync(path.join(folder, "static"), site, {
+    const assets = path.join(folder, "static");
+    if (fs.existsSync(assets)) fs.cpSync(assets, site, {
       recursive: true,
       filter: (_, dest) => !downloads.has(dest) || !fs.existsSync(dest),
     });
+    if (!fs.existsSync(path.join(assets, "favicon.svg"))) {
+      fs.writeFileSync(path.join(site, "favicon.svg"), page.favicon);
+    }
     const versions = path.join(folder, "versions.html");
     if (fs.existsSync(versions)) {
+      fs.mkdirSync(path.join(site, "cv"), { recursive: true });
       const link = available
         ? `href="${profile.pdf}?v=20261225-25" download>Descargar CV en PDF`
         : 'href="../">Ver CV';

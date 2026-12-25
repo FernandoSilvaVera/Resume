@@ -9,6 +9,8 @@ flowchart LR
   E --> F[Verify downloads]
 ```
 
+Use a clean checkout for each profile. The default release uses fictional data. For [MyResume](https://github.com/FernandoSilvaVera/MyResume), clone both repositories side by side and run `RESUME_LOCAL_PATH=../MyResume npm run ci:release`. Review the entire `static/` folder and `versions.html` before publishing. Do not mix output from different profiles.
+
 1. Start from a clean checkout and install the [CI prerequisites](../ci/README.md). Use `npm run ci` to verify the commit.
 2. Run `npm run ci:release`. It regenerates design PDFs and checks the output. Use `npm run check:site` to inspect it again without rebuilding. A fresh `npm run build:site` alone offers native print until every download is present.
 3. Publish only verified files from `site/`. Preserve unrelated server files. A personal CV uses `public/`. Keep the previous release available for rollback.

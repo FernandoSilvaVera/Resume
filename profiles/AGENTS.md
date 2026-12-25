@@ -1,3 +1,5 @@
-# Reference profile
+# Profiles
 
-Read `siteProfile` in package.json. Preserve confirmed dates, links and section IDs. Never copy contact details to fixtures or review evidence. Rebuild the reference with `npm run build:site`. Use `npm run pdf:site` for release downloads.
+Keep only fictional data in this directory. The two example formats must match. See the [source guide](../docs/architecture/sources.md).
+
+The public personal profile lives in [MyResume](https://github.com/FernandoSilvaVera/MyResume). When updating content, work in the selected data repository. Check dates, links, IDs, image paths and activity. Use local trusted data for site releases. Keep private details out of reviews and fixtures.
