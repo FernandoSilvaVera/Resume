@@ -1,13 +1,19 @@
-// Las claves estables son las que se pueden compartir por URL.
+// Keep shared URLs stable when translating visible labels.
 (() => {
     const designs = {
-        actual: { color: "verde" },
-        compacto: { color: "verde", css: "compacto.css" },
-        editorial: { color: "burdeos", css: "editorial.css" },
-        tecnico: { color: "azul", css: "tecnico.css" },
-        panoramico: { color: "violeta", css: "panoramico.css", header: true },
+        actual: { title: { en: "Classic", es: "Actual" }, color: "verde" },
+        compacto: { title: { en: "A · Compact", es: "A · Compacto" }, color: "verde", css: "compacto.css" },
+        editorial: { title: { en: "B · Editorial", es: "B · Editorial" }, color: "burdeos", css: "editorial.css" },
+        tecnico: { title: { en: "C · Technical", es: "C · Técnico" }, color: "azul", css: "tecnico.css" },
+        panoramico: { title: { en: "D · Panoramic", es: "D · Panorámico" }, color: "violeta", css: "panoramico.css", header: true },
     };
-    const colors = ["verde", "burdeos", "azul", "violeta"];
+    const colorTitles = {
+        verde: { en: "Green", es: "Verde" },
+        burdeos: { en: "Burgundy", es: "Burdeos" },
+        azul: { en: "Blue", es: "Azul" },
+        violeta: { en: "Violet", es: "Violeta" },
+    };
+    const colors = Object.keys(colorTitles);
 
     const defaults = typeof document === "undefined" ? {} : document.documentElement.dataset;
     function resolve(search, config = defaults) {
@@ -26,11 +32,11 @@
     }
 
     if (typeof document === "undefined") {
-        module.exports = { designs, colors, resolve };
+        module.exports = { designs, colors, colorTitles, resolve };
         return;
     }
     if (document.currentScript?.hasAttribute("data-catalog")) {
-        window.CVAppearance = { designs, colors, resolve };
+        window.CVAppearance = { designs, colors, colorTitles, resolve };
         return;
     }
     const current = resolve(location.search);

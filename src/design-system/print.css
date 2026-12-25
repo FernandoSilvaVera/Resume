@@ -1,0 +1,32 @@
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body {
+    background: linear-gradient(to right, var(--surface) var(--sidebar-width), white var(--sidebar-width));
+  }
+  .sheet + .sheet {
+    break-before: page;
+  }
+  .columns {
+    /* Avoid a blank sheet from millimeter rounding. */
+    min-height: 0;
+    background: none;
+  }
+  .day-tip,
+  .day-marker,
+  .day-controls,
+  .download {
+    display: none;
+  }
+  .sheet {
+    background: transparent;
+    margin: 0;
+    box-shadow: none;
+  }
+}

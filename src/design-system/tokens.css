@@ -1,0 +1,13 @@
+:root {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  --page-width: 210mm;
+  --page-height: 297mm;
+  --sidebar-width: 236px;
+  --photo-size: 126px;
+  --photo-top: 36px;
+  --photo-gap: 20px;
+  --secondary: 12px;
+  --text: 13px;
+  --title: 15px;
+}
