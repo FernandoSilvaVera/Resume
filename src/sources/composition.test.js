@@ -32,3 +32,23 @@ test("incomplete inputs and invalid profile fields fail before rendering", t => 
   fs.unlinkSync(path.join(dir, "source.json"));
   assert.throws(() => readComposition(dir, markdown), /cv-compose/);
 });
+
+test("only verified activity enters the composition", t => {
+  const { dir, source, save } = fixture(t);
+  const daily = { start: "2025-01-05", counts: [1, 0], levels: "40" };
+  function bind(value) {
+    save("activity.json", value);
+    save("source.json", { ...source, activitySha256: digest(JSON.stringify(value)) });
+  }
+  save("activity.json", daily);
+  assert.equal(readComposition(dir, markdown).activity, undefined);
+  bind(daily);
+  assert.deepEqual(readComposition(dir, markdown).activity, daily);
+  save("activity.json", {});
+  assert.throws(() => readComposition(dir, markdown), /activity.json/);
+  for (const change of [{ start: "2025-01-06" }, { start: "2025-02-30" },
+    { counts: [-1] }, { levels: "3" }, { url: "javascript:alert(1)" }]) {
+    bind({ ...daily, ...change });
+    assert.throws(() => readComposition(dir, markdown), /calendar|levels/i);
+  }
+});

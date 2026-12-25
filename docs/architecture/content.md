@@ -13,3 +13,9 @@ flowchart TD
 - `source.json` records `markdownSha256` and `profileSha256` as lowercase SHA-256 digests of the exact CV.md and profile.json bytes. Include `repository` and the full `revision` for Git sources. Never include credentials.
 
 Write the source record last. A changed input requires a fresh composition. Digests catch stale files. The agent verifies factual accuracy, source identity and publication consent separately.
+
+## Optional daily activity
+
+Only include `activitySha256` in source.json for a verified `activity.json`. Without that digest the calendar is omitted, even if an old file remains. Record the evidence in `activitySource` for repeatable builds.
+
+Use a Sunday `start` in YYYY-MM-DD format, `counts` with one nonnegative integer per day (1 to 371 days), optional `levels` as one digit from 0 to 4 per day and an optional public activity `url`. Verify dates, length, total and owner against the source. Never infer daily activity from an annual total.
