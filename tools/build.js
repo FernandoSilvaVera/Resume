@@ -15,7 +15,12 @@ function writeSchema() {
 function init() {
   fs.mkdirSync(local, { recursive: true });
   const file = path.join(local, "cv.json");
-  if (!fs.existsSync(file)) fs.copyFileSync(example, file, fs.constants.COPYFILE_EXCL);
+  if (!fs.existsSync(file)) {
+    if (fs.existsSync(path.join(root, "profile/cv.json"))) {
+      throw new Error("Move your cv.json and assets from profile/ to profiles/local/ before initializing.");
+    }
+    fs.copyFileSync(example, file, fs.constants.COPYFILE_EXCL);
+  }
   writeSchema();
   console.log("Edit " + path.relative(root, file) + " then run npm run build");
 }

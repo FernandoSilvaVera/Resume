@@ -18,3 +18,11 @@ test("initialization refreshes editor suggestions and preserves the local CV", t
   run(root, "tools/build.js", "--validate");
   assert(!fs.existsSync(path.join(root, "public")));
 });
+
+test("initialization never masks an unmigrated private CV with the example", t => {
+  const root = workspace(t);
+  fs.mkdirSync(path.join(root, "profile"));
+  fs.writeFileSync(path.join(root, "profile/cv.json"), "{}");
+  assert.throws(() => run(root, "tools/build.js", "--init"), /Move your cv.json and assets/);
+  assert(!fs.existsSync(path.join(root, "profiles/local/cv.json")));
+});
