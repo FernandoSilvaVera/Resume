@@ -11,10 +11,10 @@ function calendar({ start, counts, levels, url }, link) {
     counts.length > 371 ||
     !counts.every((n) => Number.isSafeInteger(n) && n >= 0)
   ) {
-    throw new Error("Calendario no válido. Empieza en domingo y admite hasta 371 recuentos diarios.");
+    throw new Error("Calendar must start on Sunday and include 1 to 371 daily counts.");
   }
   if (levels && (!/^[0-4]+$/.test(levels) || levels.length !== counts.length))
-    throw new Error("Niveles incorrectos");
+    throw new Error("Invalid levels");
   const peak = Math.max(1, ...counts);
   const last = new Date(first + day * (counts.length - 1));
   const date =

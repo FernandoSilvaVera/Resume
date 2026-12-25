@@ -3,9 +3,9 @@
 | Change | Check |
 | --- | --- |
 | Guidance | Resolve links and check referenced commands |
-| Profile | `node --test scripts/profile.test.js` |
-| Catalogs | `node --test scripts/build-technologies.test.js` |
-| Layout or palette | `node --test scripts/appearance.test.js` and Chrome |
+| Profile | `node --test src/renderer/profile.test.js` |
+| Catalogs | `node --test src/catalog/labels.test.js` |
+| Layout or palette | `node --test src/core/appearance.test.js` and Chrome |
 | Export | `node .agents/skills/cv-starter/scripts/check.cjs` |
 | Cross-module | `npm test` and affected integration checks |
 

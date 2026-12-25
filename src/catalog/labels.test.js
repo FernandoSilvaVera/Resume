@@ -1,12 +1,12 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { renderTechnologies, buildTechnologies } = require("./build-technologies");
+const { renderTechnologies } = require("../catalog/labels");
 const catalog = require("./technologies.json");
 
 const example = (ids) =>
   `<svg id="cv-icons"></svg>\n<ul class="tools" data-tech="${ids}"></ul>`;
 
-test("cada tecnología conserva su nombre y reutiliza su símbolo", () => {
+test("Reuse the same technology symbol", () => {
   const page = renderTechnologies(example("laravel blade react"));
   assert.match(page, /<\/svg>Laravel Blade<\/li>/);
   assert.equal(page.match(/<symbol /g).length, 2);
@@ -14,27 +14,29 @@ test("cada tecnología conserva su nombre y reutiliza su símbolo", () => {
   assert.equal(renderTechnologies(page), page);
 });
 
-test("el catálogo completo genera etiquetas con texto e iconos decorativos", () => {
+test("Render every technology as text with a decorative icon", () => {
   const ids = Object.keys(catalog);
   const page = renderTechnologies(example(ids.join(" ")));
   assert.equal(page.match(/<li><svg aria-hidden="true">/g).length, ids.length);
   assert.doesNotMatch(page, /href="(?:http|\/)/);
 });
 
-test("detecta claves incorrectas y listas sin catálogo", () => {
-  assert.throws(() => renderTechnologies(example("laravell")), /desconocida/);
-  assert.throws(() => renderTechnologies(example("vue vue")), /repetida/);
+test("Reject unknown and duplicate keys", () => {
+  assert.throws(() => renderTechnologies(example("laravell")), /Unknown technology/);
+  assert.throws(() => renderTechnologies(example("vue vue")), /Duplicate technology/);
   assert.throws(() => renderTechnologies(example("php") + '\n<ul class="tools"></ul>'), /data-tech/);
 });
 
-test("el HTML publicado está sincronizado con el catálogo", () => {
-  buildTechnologies(undefined, true);
+test("Keep the sample synchronized with the catalog", () => {
+  const { render } = require("../renderer/render");
+  const { html } = render(require("../../examples/profile.json"));
+  assert.equal(renderTechnologies(html), html);
 });
 
 const sectors = require("./sectors.json");
 const sector = (key) => `<span class="sector" data-sector="${key}"></span>`;
 
-test("varias experiencias comparten el mismo símbolo de sector", () => {
+test("Share sector symbols across entries", () => {
   const page = renderTechnologies(example("laravel") + sector("saas-b2b").repeat(2));
   assert.equal(page.match(/<symbol id="sector-saas-b2b"/g).length, 1);
   assert.equal(page.match(/href="#sector-saas-b2b"/g).length, 2);
@@ -42,7 +44,7 @@ test("varias experiencias comparten el mismo símbolo de sector", () => {
   assert.equal(renderTechnologies(page), page);
 });
 
-test("cada sector tiene un nombre visible y un SVG decorativo", () => {
+test("Render all sector labels", () => {
   const keys = Object.keys(sectors);
   const page = renderTechnologies(example("php") + keys.map(sector).join("\n"));
   for (const key of keys) {
@@ -52,12 +54,12 @@ test("cada sector tiene un nombre visible y un SVG decorativo", () => {
   }
 });
 
-test("detecta sectores desconocidos o sin clave", () => {
-  assert.throws(() => renderTechnologies(example("go") + sector("errata")), /Sector desconocido/);
+test("Reject missing and unknown sectors", () => {
+  assert.throws(() => renderTechnologies(example("go") + sector("errata")), /Unknown sector/);
   assert.throws(() => renderTechnologies(example("go") + '<span class="sector">Moda</span>'), /data-sector/);
 });
 
-test("los símbolos de tecnología conservan sus colores y los sectores heredan el del texto", () => {
+test("Preserve brand colors and inherit sector colors", () => {
   const page = renderTechnologies(example(Object.keys(catalog).join(" ")) + sector("saas-b2b"));
   for (const [, paths] of page.matchAll(/<symbol id="tech-[^"]+"[^>]*>(.*?)<\/symbol>/g)) {
     assert.doesNotMatch(paths, /currentColor/);
@@ -71,15 +73,15 @@ test("los símbolos de tecnología conservan sus colores y los sectores heredan 
   assert.equal(renderTechnologies(page), page);
 });
 
-test("se rechazan colores externos y trazados inválidos en cualquier capa", () => {
+test("Reject external colors and invalid paths", () => {
   const layer = catalog.gitlab.layers[1];
   const original = { ...layer };
   try {
     layer.color = "url(https://example.org)";
-    assert.throws(() => renderTechnologies(example("gitlab")), /Color SVG/);
+    assert.throws(() => renderTechnologies(example("gitlab")), /SVG color/);
     layer.color = original.color;
     layer.path = 'M0 0"/>';
-    assert.throws(() => renderTechnologies(example("gitlab")), /Trazado SVG/);
+    assert.throws(() => renderTechnologies(example("gitlab")), /SVG path/);
   } finally {
     Object.assign(layer, original);
   }

@@ -11,12 +11,18 @@ Build a static CV from one profile. Keep the public example, local data and refe
 | [.agents/skills](.agents/skills/) | Repeatable CV tasks |
 | [.github](.github/) | Pull request template and automation |
 | [profiles](profiles/AGENTS.md) | Reference data and assets |
-| [template](template/AGENTS.md) | Shared markup and preview |
-| [scripts](scripts/AGENTS.md) | Rendering, catalogs, PDF and export |
-| [site](site/) | Reference site and shared browser assets |
+| [examples](examples/) | Fictional profiles |
+| [src](docs/architecture/README.md) | Independent CV modules |
+| [tools](tools/AGENTS.md) | Local server and build commands |
+| [tests](tests/) | Integration and visual checks |
+| public | Local build output |
 | [legacy](legacy/bootstrap/) | Historical Bootstrap theme |
 
 Read the local guide for each affected area, including when working from the root. Follow [the contribution workflow](docs/development/workflow.md).
+
+## Module guides
+
+[Web](src/web/AGENTS.md) · [Design system](src/design-system/AGENTS.md) · [PDF](src/pdf/AGENTS.md) · [Export](src/export/AGENTS.md)
 
 ## Contracts
 

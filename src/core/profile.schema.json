@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resume profile",
+  "type": "object",
+  "required": ["name", "role"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "role": { "type": "string", "minLength": 1 },
+    "specialty": { "type": "string" },
+    "summary": { "type": "string" },
+    "photo": { "type": "string" },
+    "calendar": { "type": "string" },
+    "design": { "enum": ["actual", "compacto", "editorial", "tecnico", "panoramico"] },
+    "color": { "enum": ["verde", "burdeos", "azul", "violeta"] },
+    "contacts": { "type": "array", "items": { "type": "object", "required": ["text"] } },
+    "highlights": { "type": "array", "items": { "type": "object", "required": ["label", "title"] } },
+    "skills": { "type": "array", "items": { "type": "object", "required": ["label", "tech"] } },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "items"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "title": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title"],
+              "properties": {
+                "title": { "type": "string", "minLength": 1 },
+                "dates": { "type": "string" },
+                "tech": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
