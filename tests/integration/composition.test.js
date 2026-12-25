@@ -66,7 +66,7 @@ test("Role guides stay discoverable and reference existing technology groups", (
   for (const name of guides) {
     assert.ok(index.includes("/references/roles/" + name + ")"), name);
     const source = fs.readFileSync(path.join(dir, name), "utf8");
-    const keys = [...source.matchAll(/`([a-z][a-z0-9-]*)`/g)];
+    const keys = [...source.matchAll(/`([^`]*)`/g)];
     assert.ok(keys.length, name);
     for (const [, key] of keys) assert.ok(Object.hasOwn(groups, key), name + ": " + key);
   }
