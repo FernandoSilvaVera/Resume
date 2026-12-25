@@ -28,7 +28,11 @@ const colorTitles = register(palettes, palette => palette.title);
 const templates = files("templates").filter(f => f.isDirectory()).map(dir => {
   const folder = "templates/" + dir.name;
   // Preserve the template cascade in a single cacheable stylesheet.
-  const layout = [read(folder + "/layout.css")];
+  const layout = [];
+  if (fs.existsSync(path.join(__dirname, folder, "settings.css"))) {
+    layout.push(read(folder + "/settings.css"));
+  }
+  layout.push(read(folder + "/layout.css"));
   for (const part of ["content", "responsive", "continuation", "featured"]) {
     const file = folder + "/" + part + ".css";
     if (fs.existsSync(path.join(__dirname, file))) layout.push(read(file));

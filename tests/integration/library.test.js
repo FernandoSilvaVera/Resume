@@ -11,6 +11,7 @@ test("adding a template and palette updates browser assets, PDF paths and profil
   fs.mkdirSync(dir);
   const title = { en: "Sample", es: "Ejemplo" };
   fs.writeFileSync(path.join(dir, "template.json"), JSON.stringify({ id: "sample", color: "mint", title }));
+  fs.writeFileSync(path.join(dir, "settings.css"), ":root { --name-size: 41px; }");
   fs.writeFileSync(path.join(dir, "layout.css"), "aside { color: red; }");
   fs.writeFileSync(path.join(dir, "responsive.css"), "aside { color: blue; }");
   fs.writeFileSync(path.join(dir, "content.css"), "aside { color: green; }");
@@ -23,7 +24,7 @@ test("adding a template and palette updates browser assets, PDF paths and profil
   assert(schema.properties.color.enum.includes("mint"));
   assert.match(read("public/assets/js/appearance.js"), /"sample"/);
   assert.match(read("public/assets/css/colors.css"), /data-color="mint"/);
-  assert.match(read("public/assets/css/designs/sample.css"), /red.*green.*blue/s);
+  assert.match(read("public/assets/css/designs/sample.css"), /--name-size: 41px.*red.*green.*blue/s);
   const { resolve } = require(path.join(root, "src/core/appearance.js"));
   assert.equal(resolve("?design=sample").pdf, "cv/designs/sample-mint.pdf");
 });
