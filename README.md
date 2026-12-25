@@ -13,6 +13,7 @@ With Node 22, run `npm run cv:init`, edit `profiles/local/cv.json` and run `npm 
 | `profiles/` | Published reference data |
 | `src/` | CV modules and unit tests |
 | `tools/` | Local server and build commands |
+| `tests/` | Cross-module and visual evidence |
 | `public/` | Generated local site |
 | `legacy/bootstrap/` | Historical Bootstrap theme |
 

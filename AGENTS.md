@@ -14,6 +14,7 @@ Build a static CV from one profile. Keep the public example, local data and refe
 | [examples](examples/) | Fictional profiles |
 | [src](docs/architecture/README.md) | Independent CV modules |
 | [tools](tools/AGENTS.md) | Local server and build commands |
+| [tests](tests/) | Integration and visual checks |
 | public | Local build output |
 | [legacy](legacy/bootstrap/) | Historical Bootstrap theme |
 
