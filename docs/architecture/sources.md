@@ -1,24 +1,32 @@
 # Profile sources
 
-The agent manages the selected source. For a new profile, copy [the template](../../.agents/skills/cv-create/assets/template/) including `.gitignore` into a new directory. Never replace an existing folder. Edit an existing profile in place. Replace placeholders, localize labels and remove unused sections before sharing.
-
-Use Node 22. Run commands from Resume. See the [CV.md contract](markdown.md).
+The agent connects a [blank template](../../.agents/skills/cv-create/assets/template/), an existing folder or a [repository checkout](../../.agents/skills/cv-create/references/checkout.md). The engine reads one local [CV.md](markdown.md) and its assets. A local build never needs Git or a network connection.
 
 ```mermaid
 flowchart LR
-  A[Local CV.md] --> C[Parse and validate]
-  B[GitHub snapshot] --> C
-  C --> D[Preview and PDF]
-  E[Agent] --> A
+  A[Agent] --> B[Local CV.md and assets]
+  B --> C[Validate and render]
+  C --> D[Website and PDFs]
 ```
 
-1. `npm run build -- --profile ../MyResume` overrides configuration for this command. A directory or its `CV.md` works.
-2. `RESUME_LOCAL_PATH=../MyResume` selects a local Markdown directory across commands.
-3. `RESUME_REPOSITORY=https://github.com/OWNER/REPO` selects a public, read-only snapshot. Set `RESUME_REF` to a branch, tag or commit. Default is `main`. Git reads only the document and referenced images from the fetched objects. No remote code runs.
-4. With no source selected the command stops. Tests explicitly select synthetic input. Use a trusted local folder for releases.
+## Configuration
 
-Copy [the environment example](../../.env.example) to `.env`. Shell variables override matching file values. Keep backups and `.env` out of Git. A configured source that fails stops the build.
+| Setting | Consumer | Purpose |
+| --- | --- | --- |
+| `RESUME_LOCAL_PATH` | Engine | Folder or CV.md, absolute or relative to Resume |
+| `RESUME_REPOSITORY` | Agent | Optional repository URL |
+| `RESUME_REF` | Agent | Optional branch, tag or commit |
 
-The agent edits the local CV.md directly. Preserve embedded contributions. For a profile with no activity, omit the section. Images use paths relative to the document or its `static/` directory.
+[.env.example](../../.env.example) describes the public [MyResume](https://github.com/FernandoSilvaVera/MyResume) reference. The agent sets the selected folder in Resume's ignored `.env`. Copying the example alone selects nothing. Keep secrets and personal files out of the engine repository.
 
-Use `npm run cv:validate` and `npm run pdf` with the same environment. Only trusted local sources may supply a reference release with static files. Serve the generated site, never the source directory.
+## Selection order
+
+1. `--profile` overrides one build or validation. Relative arguments use the command's working directory.
+2. A process-level `RESUME_LOCAL_PATH` overrides the same key in `.env`.
+3. Without a local path, or if CV.md is missing, the command stops. No other profile is selected.
+
+For a connected sibling profile, use `RESUME_LOCAL_PATH=../MyResume` across validation, preview, PDF generation and [release checks](../deployment/README.md). A single-command override does not persist. Only trusted local profiles may supply release assets.
+
+## Migrating URL-only configurations
+
+The agent checks out the selected revision, verifies the identity and sets the local path. Keep the URL and ref only as matching hints. A different profile starts with its own local folder. The agent preserves relative images, links and embedded contributions.

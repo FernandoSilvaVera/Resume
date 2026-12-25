@@ -28,6 +28,7 @@ Pick a prompt and replace bracketed details with your own.
 | Task | Prompt |
 | --- | --- |
 | [Connect](docs/architecture/sources.md) | Connect my local profile at [folder] and verify that the preview shows my CV. Keep the existing document intact. |
+| [Connect a repository](.agents/skills/cv-create/references/checkout.md) | Connect [repository URL] at [revision] to a local folder. Verify the owner and show a preview without publishing. |
 | [Import](.agents/skills/cv-create/references/import.md) | Import my attached CV into a new local profile. Flag conflicting dates and show me any details you could not map. |
 | [Update a section](.agents/skills/cv-profile/SKILL.md) | Update only [section] using [facts]. Preserve my other entries and show me the changes. |
 | [Review](.agents/skills/cv-review/SKILL.md) | Review my CV for [role]. Suggest up to three improvements and flag unsupported claims. Leave the file unchanged. |
@@ -64,7 +65,7 @@ flowchart LR
   D --> F[A4 PDFs]
 ```
 
-[MyResume](https://github.com/FernandoSilvaVera/MyResume) shows how a separate public profile works. Your own profile can stay local. The agent edits CV.md directly. Readers can compare layouts, follow links and download a PDF without changing the saved profile. The ignored `.env` in Resume selects the [source](docs/architecture/sources.md).
+[MyResume](https://github.com/FernandoSilvaVera/MyResume) shows how a separate public profile works. Your own profile can stay local. The agent edits CV.md directly. Readers can compare layouts, follow links and download a PDF without changing the saved profile. The agent manages Git and sets `RESUME_LOCAL_PATH` in the ignored `.env`. The engine reads [local files](docs/architecture/sources.md) only. The URL in [.env.example](.env.example) is a reference for the agent.
 
 | Root directory | Responsibility |
 | --- | --- |
