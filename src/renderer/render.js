@@ -69,9 +69,13 @@ function sidebar(profile, labels, agentLink) {
     const detail = item.detail ? `<div>${title}<p>${text(item.detail)}</p></div>` : title;
     return group(item.label, link(item.url, icon(item.icon) + detail, "cert", "div"), "distinction");
   });
-  const stack = skills
-    .map((item) => `<div><b>${text(item.label)}</b>${tools(item.tech, labels)}</div>`)
-    .join("");
+  function skillGroup(items, className, id) {
+    const rows = items
+      .map(item => `<div><b>${text(item.label)}</b>${tools(item.tech, labels)}</div>`)
+      .join("");
+    return group(labels.stack, rows && `<div class="skills">${rows}</div>`, className, id);
+  }
+  const featured = skillGroup(skills.filter(item => item.featured), "featured-skills", "stack");
   const degree = education ? `<p>${text(education)}</p>` : "";
   const institution = school ? `<p class="muted">${text(school)}</p>` : "";
   return {
@@ -81,8 +85,9 @@ function sidebar(profile, labels, agentLink) {
       "contacts",
     ),
     highlights: badges.join("\n"),
+    featured,
     details: [
-      group(labels.stack, stack && `<div class="skills">${stack}</div>`, "", "stack"),
+      skillGroup(skills.filter(item => !item.featured), "skill-details", featured ? "" : "stack"),
       group(labels.education, degree + institution, "", "education"),
       group(labels.languages, text(languages)),
     ].join(""),

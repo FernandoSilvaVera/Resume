@@ -14,6 +14,10 @@ flowchart TD
 
 Write the source record last. A changed input requires a fresh composition. Digests catch stale files. The agent verifies factual accuracy, source identity and publication consent separately.
 
+## Featured skills
+
+Set `featured: true` on a short skill group to show it alongside the profile highlights. Other groups stay with education and languages. The agent chooses the groups and their order. The first rendered group keeps the `#stack` anchor. Omitting the flag keeps the original layout.
+
 ## Optional daily activity
 
 Only include `activitySha256` in source.json for a verified `activity.json`. Without that digest the calendar is omitted, even if an old file remains. Record the evidence in `activitySource` for repeatable builds.

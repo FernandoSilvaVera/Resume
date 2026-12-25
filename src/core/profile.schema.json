@@ -114,6 +114,9 @@
             "type": "string",
             "pattern": "\\S"
           },
+          "featured": {
+            "type": "boolean"
+          },
           "tech": {
             "type": "array",
             "uniqueItems": true,
