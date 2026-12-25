@@ -12,6 +12,6 @@ Character ranges are starting points for the default Spanish layout. Never pad s
 
 ## Check the result
 
-1. After fonts load, count visible text lines in the selected A4 layout. Check the actual PDF as well as print preview. Verify each delivered design and the page target.
+1. After fonts load, count visible text lines in the selected A4 layout. Check print preview and, for PDF delivery, the generated file. Verify each delivered design and the page target.
 2. Record the entry, observed lines and target privately. Rewrite only failing passages. Render again and recheck facts, order, required evidence and page breaks.
 3. Allow natural wrapping on mobile. Check overflow separately. Never clip text, insert forced breaks, shrink type or drop required work to fit. If a target conflicts with evidence, report the exception before replacing an approved version.
