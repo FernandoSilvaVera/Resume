@@ -4,7 +4,7 @@ const { renderTechnologies, buildTechnologies } = require("./build-technologies"
 const catalog = require("./technologies.json");
 
 const example = (ids) =>
-  `<svg id="technology-icons"></svg>\n<ul class="tools" data-tech="${ids}"></ul>`;
+  `<svg id="cv-icons"></svg>\n<ul class="tools" data-tech="${ids}"></ul>`;
 
 test("cada tecnología conserva su nombre y reutiliza su símbolo", () => {
   const page = renderTechnologies(example("laravel blade react"));
@@ -29,4 +29,30 @@ test("detecta claves incorrectas y listas sin catálogo", () => {
 
 test("el HTML publicado está sincronizado con el catálogo", () => {
   buildTechnologies(undefined, true);
+});
+
+const sectors = require("./sectors.json");
+const sector = (key) => `<span class="sector" data-sector="${key}"></span>`;
+
+test("varias experiencias comparten el mismo símbolo de sector", () => {
+  const page = renderTechnologies(example("laravel") + sector("saas-b2b").repeat(2));
+  assert.equal(page.match(/<symbol id="sector-saas-b2b"/g).length, 1);
+  assert.equal(page.match(/href="#sector-saas-b2b"/g).length, 2);
+  assert.equal(page.match(/SaaS B2B/g).length, 2);
+  assert.equal(renderTechnologies(page), page);
+});
+
+test("cada sector tiene un nombre visible y un SVG decorativo", () => {
+  const keys = Object.keys(sectors);
+  const page = renderTechnologies(example("php") + keys.map(sector).join("\n"));
+  for (const key of keys) {
+    const { label, icon = key } = sectors[key];
+    assert.ok(page.includes(`<symbol id="sector-${icon}"`));
+    assert.ok(page.includes(`<svg aria-hidden="true"><use href="#sector-${icon}"/></svg>${label}</span>`));
+  }
+});
+
+test("detecta sectores desconocidos o sin clave", () => {
+  assert.throws(() => renderTechnologies(example("go") + sector("errata")), /Sector desconocido/);
+  assert.throws(() => renderTechnologies(example("go") + '<span class="sector">Moda</span>'), /data-sector/);
 });
