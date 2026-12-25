@@ -24,5 +24,7 @@ test("a second site build preserves generated PDFs but refreshes static download
       file === "guide.pdf" ? "seed" : "rendered");
   }
   assert.throws(() => run(root, "tools/build.js", "--owner"), /before switching release profiles/);
+  assert.throws(() => run(root, "tools/ci/check-site.js"), /before switching release profiles/);
+  assert.equal(fs.readFileSync(path.join(root, ".site-source"), "utf8"), fs.realpathSync(fixture));
   assert.equal(fs.readFileSync(path.join(root, "site/cv/Example.pdf"), "utf8"), "rendered");
 });

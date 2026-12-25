@@ -7,7 +7,9 @@ const { colors, designs, resolve } = require("../../src/core/appearance");
 
 const root = path.resolve(__dirname, "../..");
 const { select, load } = require("../../src/sources/profile");
+const { checkDestination } = require("../build");
 const input = select({ owner: true });
+checkDestination(input.folder);
 const { profile, activity: embedded } = load(input);
 profile.pdf ||= "CV.pdf";
 const activity = embedded ?? (profile.calendar ? require(path.join(input.folder, profile.calendar)) : null);
