@@ -71,9 +71,20 @@ function checkDestination(folder, { record = false } = {}) {
   if (record) fs.writeFileSync(marker, source);
 }
 
+function checkSeparation(folder, file, output) {
+  const source = fs.realpathSync(folder);
+  const target = fs.existsSync(output) ? fs.realpathSync(output) : output;
+  const inside = (parent, child) => child === parent || child.startsWith(parent + path.sep);
+  if (inside(target, source) || inside(source, target) ||
+      inside(target, fs.realpathSync(path.join(folder, file)))) {
+    throw new Error("Profile and generated output must not overlap.");
+  }
+}
+
 function build(owner = false, checkOnly = false) {
   const { folder, file } = select();
   const output = owner ? site : path.join(root, "public");
+  checkSeparation(folder, file, output);
   const composition = load({ folder, file });
   const { profile } = composition;
   if (owner && !profile.pdf) profile.pdf = "CV.pdf";

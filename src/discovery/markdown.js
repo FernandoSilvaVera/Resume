@@ -9,7 +9,7 @@ function directory(profile, links, sections = []) {
   if (!links.index) return;
   const es = profile.locale !== "en";
   const lines = [
-    "# " + label(profile.name), "", "> " + label(profile.role), "",
+    "# " + label(profile.name), "", "> " + label([profile.role, profile.specialty].filter(Boolean).join(" · ")), "",
     "## CV", "",
     `- [${es ? "Biografía completa" : "Full biography"}](<${links.markdown.href}>)`,
     `- [${es ? "Fuente original" : "Original source"}](<${links.original.href}>)`,

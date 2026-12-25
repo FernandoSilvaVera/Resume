@@ -33,3 +33,19 @@ test("only explicit publication exposes the verified biography and its public di
   build({});
   for (const name of ["CV.md", "index.md", "llms.txt"]) assert(!fs.existsSync(file(name)));
 });
+
+test("the selected biography cannot be inside the generated destination, even via symlinks", t => {
+  const root = workspace(t);
+  const local = path.join(root, "public");
+  fs.mkdirSync(local);
+  const file = path.join(local, "CV.md");
+  fs.writeFileSync(file, "# Source");
+  compose(root, local);
+  const alias = path.join(root, "..", "alias");
+  fs.symlinkSync(local, alias, "dir");
+  for (const folder of [local, alias]) {
+    assert.throws(() => run(root, "tools/build.js", "--profile", folder), /overlap/);
+    assert.equal(fs.readFileSync(file, "utf8"), "# Source");
+  }
+  assert.deepEqual(fs.readdirSync(local), ["CV.md"]);
+});
