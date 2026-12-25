@@ -3,11 +3,23 @@
   const first = main.querySelector(".sheet");
   const portrait = first.querySelector(".pic");
 
+  const wide = document.documentElement.dataset.header === "wide";
+  const details = first.querySelector(".sidebar-details");
+  if (wide) {
+    const highlights = first.querySelectorAll(".distinction").length;
+    first.style.setProperty("--highlights", Math.max(1, Math.min(4, highlights)));
+    const intro = document.createElement("div");
+    intro.className = "intro";
+    intro.append(first.querySelector("header"), first.querySelector(".bio"));
+    portrait.after(intro);
+  }
+
   function addSheet() {
     const sheet = document.createElement("section");
     sheet.className = "sheet";
     sheet.innerHTML = '<div class="columns"><aside></aside><div class="right"></div></div>';
     sheet.querySelector("aside").append(portrait.cloneNode(true));
+    if (wide && !details.isConnected) sheet.querySelector("aside").append(details);
     main.append(sheet);
     return sheet;
   }
@@ -24,7 +36,7 @@
   }
 
   function overflows(column) {
-    return column.getBoundingClientRect().height > column.parentElement.getBoundingClientRect().height;
+    return column.getBoundingClientRect().bottom > column.parentElement.getBoundingClientRect().bottom;
   }
 
   // Usar el ancho de la columna A4 también para la versión móvil.
@@ -55,7 +67,9 @@
       part.remove();
     }
     const sections = [...main.querySelectorAll(".right > section")];
-    const groups = [...main.querySelectorAll("aside > :not(.pic)")];
+    // El diseño de cabecera horizontal reserva el bloque técnico para la segunda hoja.
+    const groups = wide ? [] : [...main.querySelectorAll("aside > :not(.pic)")];
+    if (wide) details.remove();
     for (const block of [...sections, ...groups]) block.remove();
     for (const sheet of main.querySelectorAll(".sheet + .sheet")) sheet.remove();
 
@@ -93,6 +107,14 @@
         aside.append(group);
       }
     }
+    if (wide && !details.isConnected && details.childElementCount) {
+      // Un perfil corto puede mostrar las competencias al pie de la misma hoja.
+      first.querySelector(".right").append(details);
+      if (overflows(first.querySelector(".right"))) {
+        details.remove();
+        addSheet();
+      }
+    }
     main.classList.remove("measuring");
     changes.observe(main, { childList: true, characterData: true, subtree: true });
   }
@@ -103,8 +125,12 @@
     }
   });
   window.addEventListener("beforeprint", paginate);
-  document.fonts.ready.then(() => {
-    paginate();
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-  });
+  function ready() {
+    document.fonts.ready.then(() => {
+      paginate();
+      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    });
+  }
+  if (document.readyState === "complete") ready();
+  else window.addEventListener("load", ready, { once: true });
 })();

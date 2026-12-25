@@ -1,4 +1,5 @@
 """Añade ayudas de lectura al PDF impreso desde la portada. Requiere PyMuPDF."""
+from collections import Counter
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -22,15 +23,19 @@ def cells(page, count):
     # Chrome conserva los cuadrados redondeados del SVG como trazados vectoriales.
     # Se excluyen los cinco de la leyenda, que tienen otro tamaño.
     boxes = [path["rect"] for path in page.get_drawings()
-             if path["type"] == "f" and 4.9 < path["rect"].width < 5.4
-             and 4.9 < path["rect"].height < 5.4]
+             if path["type"] == "f" and 4 < path["rect"].width < 7
+             and abs(path["rect"].height - path["rect"].width) < 0.1]
+    # El ancho de cada día depende del espacio reservado al calendario.
+    sizes = Counter(round(r.width, 2) for r in boxes)
+    boxes = [r for r in boxes if sizes[round(r.width, 2)] == count]
     boxes.sort(key=lambda rect: (round(rect.x0), rect.y0))
     if len(boxes) != count:
         raise ValueError(f"Se esperaban {count} días y se encontraron {len(boxes)}")
     pitch = boxes[0].width * 10 / 8
+    pitch_y = boxes[0].height * 10 / 8
     for i, box in enumerate(boxes):
         dx = box.x0 - boxes[0].x0 - (i // 7) * pitch
-        dy = box.y0 - boxes[0].y0 - (i % 7) * pitch
+        dy = box.y0 - boxes[0].y0 - (i % 7) * pitch_y
         if abs(dx) > 0.5 or abs(dy) > 0.5:
             raise ValueError(f"Posición incorrecta del día {i}")
     return boxes

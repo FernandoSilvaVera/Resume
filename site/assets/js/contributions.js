@@ -1,5 +1,6 @@
 (() => {
   const grid = document.querySelector(".calendar-grid");
+  if (!grid) return;
   const counts = grid.dataset.counts.split(" ").map(Number);
   const start = Date.parse(grid.dataset.start);
   const last = counts.length - 1;

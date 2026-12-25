@@ -1,0 +1,82 @@
+{
+  "name": "Alex Rivera",
+  "role": "Desarrollador de software",
+  "specialty": "Aplicaciones web",
+  "summary": "Creo herramientas que ayudan a los equipos a organizar su trabajo. Me especializo en desarrollo web y accesibilidad.",
+  "design": "compacto",
+  "color": "verde",
+  "photo": "",
+  "contacts": [
+    { "icon": "location", "text": "Valencia · Remoto" },
+    { "icon": "email", "text": "alex@example.org", "url": "mailto:alex@example.org" },
+    { "icon": "github", "text": "GitHub", "url": "https://github.com/" }
+  ],
+  "highlights": [
+    { "icon": "award", "label": "Especialidad", "title": "Accesibilidad web" },
+    { "icon": "agent", "label": "Proyectos", "title": "Código abierto", "url": "#projects" }
+  ],
+  "skills": [
+    { "label": "Desarrollo", "tech": ["javascript", "react", "html", "css"] },
+    { "label": "Datos", "tech": ["python", "sql"] }
+  ],
+  "education": "Desarrollo de Aplicaciones Web",
+  "school": "Centro de ejemplo · 2020",
+  "languages": "Español",
+  "sections": [
+    {
+      "id": "experience",
+      "icon": "experience",
+      "title": "Experiencia profesional",
+      "items": [
+        {
+          "company": "Atlas Ejemplo",
+          "initials": "AE",
+          "title": "Desarrollador web",
+          "sector": "aplicacion-web",
+          "dates": "2023 – hoy",
+          "description": "Unifiqué la gestión de reservas y el registro de clientes en una aplicación web accesible desde el móvil.",
+          "tech": ["javascript", "react", "sql"]
+        },
+        {
+          "company": "Taller Demo",
+          "initials": "TD",
+          "title": "Desarrollador de software",
+          "sector": "desarrollo-web",
+          "dates": "2020 – 2023",
+          "description": "Desarrollé formularios de alta accesibles y automaticé la importación de datos.",
+          "tech": ["python", "html", "css"]
+        }
+      ]
+    },
+    {
+      "id": "freelance",
+      "icon": "freelance",
+      "title": "Experiencia freelance",
+      "items": [
+        {
+          "company": "Librería Demo",
+          "initials": "LD",
+          "title": "Tienda online",
+          "sector": "ecommerce",
+          "dates": "2024",
+          "description": "Conecté el inventario de la librería con el catálogo de su tienda online.",
+          "tech": ["woocommerce", "php"]
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "icon": "projects",
+      "title": "Proyectos personales",
+      "items": [
+        {
+          "title": "Rutas accesibles",
+          "url": "https://example.org/",
+          "dates": "2025",
+          "description": "Mapa colaborativo de rutas sin escalones para recorrer la ciudad.",
+          "tech": ["react", "rest"]
+        }
+      ]
+    }
+  ]
+}

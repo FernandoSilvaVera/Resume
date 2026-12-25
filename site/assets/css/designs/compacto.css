@@ -1,0 +1,360 @@
+:root {
+    --sidebar-width: 222px;
+
+    --photo-size: 146px;
+    --photo-gap: 39px;
+    --photo-top: 42px;
+}
+body {
+    background: var(--canvas);
+}
+aside {
+    padding-inline: 19px;
+}
+.pic {
+    outline: 2px solid var(--light);
+    outline-offset: 6px;
+}
+.cap {
+    letter-spacing: 0.14em;
+    font-size: 10.5px;
+    font-weight: 650;
+    margin-bottom: 16px;
+}
+.contact {
+    font-size: 12px;
+}
+.contact > * + * {
+    margin-top: 15px;
+}
+.contact .icon {
+    width: 15px;
+    height: 15px;
+}
+.group + .group,
+.distinction + .distinction {
+    border-top: 1px solid #ffffff27;
+    margin-top: 27px;
+    padding-top: 23px;
+}
+.distinction .cap {
+    margin-bottom: 10px;
+}
+.cert {
+    gap: 12px;
+}
+.cert b {
+    font-size: 16px;
+    font-weight: 620;
+}
+.cert .icon {
+    width: 25px;
+    height: 25px;
+}
+.cert p {
+    margin-top: 2px;
+}
+.skills > div + div {
+    margin-top: 26px;
+}
+.skills .tools {
+    gap: 11px 8px;
+    margin-top: 14px;
+}
+.skills .tools li {
+    font-size: 11.5px;
+    gap: 7px;
+}
+.right {
+    padding: 30px 28px 20px;
+}
+.name {
+    font-size: 37px;
+    letter-spacing: -0.052em;
+    font-weight: 735;
+}
+.name span {
+    color: var(--accent);
+}
+.role {
+    font-size: 16px;
+    font-weight: 620;
+    margin-top: 4px;
+    color: var(--ink);
+}
+.role em {
+    color: var(--accent);
+}
+.bio {
+    margin-top: 11px;
+    line-height: 1.45;
+}
+.contributions {
+    margin-top: 13px;
+    font-size: 12px;
+}
+.calendar {
+    padding: 6px 12px 5px;
+    margin-top: 5px;
+}
+.calendar-footer {
+    font-size: 10px;
+    margin-top: 1px;
+}
+.right section:where(:not(:first-child)) {
+    margin-top: 15px;
+}
+h2 {
+    font-size: 18px;
+    font-weight: 690;
+    gap: 13px;
+    margin-bottom: 10px;
+}
+h2 .icon {
+    width: 19px;
+    height: 19px;
+}
+h2::after {
+    height: 2px;
+    background: var(--edge);
+}
+.timeline article {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 9px;
+    line-height: 1.34;
+}
+.employer,
+.work {
+    display: contents;
+}
+.company,
+.employer h3 {
+    max-width: 145px;
+    font-size: 13px;
+    letter-spacing: -0.025em;
+    font-weight: 670;
+    padding: 0;
+}
+.company {
+    gap: 6px;
+}
+.work h3 {
+    order: 1;
+    font-size: 13.6px;
+    flex: 1;
+    margin: 0;
+    padding-left: 9px;
+    border-left: 1px solid var(--edge);
+    line-height: 1.24;
+}
+.dates {
+    order: 2;
+    margin: 0 0 0 auto;
+    color: var(--soft);
+    font-size: 11.3px;
+    font-weight: 490;
+}
+.work p {
+    order: 3;
+    flex: 1 0 100%;
+    font-size: 12.8px;
+}
+.sector {
+    order: 4;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    margin: 0;
+}
+.sector svg {
+    height: 14px;
+    width: 14px;
+    padding: 0;
+}
+.work .tools {
+    order: 5;
+    gap: 4px 10px;
+    margin: 0;
+}
+.sector:has(~ .dates)::after {
+    content: "";
+    height: 11px;
+    border-right: 1px solid var(--edge);
+    margin-left: 5px;
+}
+article:not(:has(.tools)) .sector::after {
+    display: none;
+}
+.work .tools li {
+    font-size: 10.8px;
+    font-weight: 470;
+    color: var(--body);
+    padding: 0;
+    gap: 4px;
+    background: none;
+}
+.timeline article ~ article {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-color: var(--line);
+}
+.employer h3 {
+    max-width: none;
+    font-size: 14px;
+}
+.employer a {
+    text-decoration: none;
+}
+.employer a:hover {
+    text-decoration: underline;
+}
+@media print {
+    body {
+        background: linear-gradient(
+            to right,
+            var(--surface) var(--sidebar-width),
+            white var(--sidebar-width)
+        );
+    }
+}
+@container cv (max-width:830px) {
+    .columns {
+        grid-template-columns: 92px 1fr;
+    }
+    .pic {
+        outline: 0;
+    }
+    .pic img {
+        width: 68px;
+        height: 68px;
+    }
+    .name {
+        font-size: clamp(19px, 6.1vw, 30px);
+    }
+    .role,
+    .role em {
+        color: var(--light);
+        font-size: 13px;
+    }
+    header {
+        padding: 20px 10px;
+    }
+    .contact {
+        font-size: 12px;
+    }
+    .contact > * + * {
+        margin: 0;
+    }
+    .contact > * {
+        gap: 4px;
+    }
+    .contacts {
+        padding: 0 18px 14px;
+    }
+    .group + .distinction {
+        border: 0;
+        margin: 0;
+        display: block;
+        padding: 10px 0 8px 18px;
+        grid-column: auto;
+    }
+    .columns {
+        grid-template-columns: 88px 1fr 1fr 88px;
+    }
+    header {
+        grid-area: 1/2/2/-1;
+    }
+    .group.distinction:nth-child(odd) {
+        grid-column: 1/3;
+    }
+    .group.distinction:nth-child(even) {
+        grid-column: 3/5;
+    }
+    .distinction .cap {
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        margin: 0 0 4px;
+    }
+    .distinction .cert {
+        width: 100%;
+        gap: 7px;
+        min-height: 32px;
+    }
+    .cert .icon {
+        width: 18px;
+        height: 18px;
+    }
+    .cert b {
+        font-size: 13px;
+    }
+    .cert p {
+        font-size: 11px;
+        margin: 0;
+    }
+    .group.distinction:nth-child(n + 5) {
+        padding-bottom: 16px;
+    }
+    .right section,
+    .bio,
+    .contributions {
+        margin: 18px 18px 0;
+    }
+    .bio {
+        font-size: 14px;
+    }
+    .timeline article {
+        gap: 5px 10px;
+    }
+    .timeline article ~ article {
+        margin-top: 14px;
+        padding-top: 14px;
+    }
+    .work h3 {
+        order: 2;
+        flex: 1 0 100%;
+        border: 0;
+        padding: 0;
+        font-size: 15px;
+    }
+    .work p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .dates {
+        order: 1;
+        font-size: 11.5px;
+        flex-basis: auto;
+    }
+    .work .tools {
+        gap: 6px 10px;
+    }
+    .sector {
+        flex: 1 0 100%;
+    }
+    .sector:has(~ .dates)::after {
+        display: none;
+    }
+    .work .tools li {
+        font-size: 11.5px;
+    }
+    .sheet + .sheet .pic {
+        padding: 10px;
+    }
+    .group:not(.distinction) + .group:not(.distinction) {
+        margin: 0;
+    }
+}
+.sheet + .sheet .timeline article ~ article {
+    padding-top: 9px;
+    margin-top: 9px;
+}
+@container cv (max-width:830px) {
+    .sheet + .sheet .timeline article ~ article {
+        padding-top: 14px;
+        margin-top: 14px;
+    }
+}
