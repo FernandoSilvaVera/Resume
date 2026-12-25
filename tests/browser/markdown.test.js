@@ -5,7 +5,7 @@ const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const test = require("node:test");
 const { chromium } = require("playwright");
-const { workspace } = require("../fixtures/workspace.cjs");
+const { testEnv, workspace } = require("../fixtures/workspace.cjs");
 const { parseMarkdown, toMarkdown } = require("../../src/markdown/profile");
 
 test("save one Markdown profile without changing activity, entries or the source on conflict", async t => {
@@ -19,7 +19,7 @@ test("save one Markdown profile without changing activity, entries or the source
   const initial = toMarkdown(profile, activity);
   fs.writeFileSync(file, initial);
   const server = spawn(process.execPath, ["tools/editor.js", "--profile", directory], {
-    cwd, env: { ...process.env, PORT: "0" }, stdio: ["ignore", "pipe", "inherit"],
+    cwd, env: testEnv({ PORT: "0" }), stdio: ["ignore", "pipe", "inherit"],
   });
   t.after(() => server.kill());
   const [message] = await once(server.stdout, "data", { signal: AbortSignal.timeout(10000) });

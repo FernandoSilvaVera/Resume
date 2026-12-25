@@ -11,7 +11,7 @@ function workspace(t) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "resume-test-"));
   t.after(() => fs.rmSync(temp, { recursive: true, force: true }));
   const root = path.join(temp, "source");
-  for (const name of ["LICENSE", ".vscode/settings.json", "package.json", "tools", "src", "profiles/example", "docs/development/setup.md"]) {
+  for (const name of [".env.example", "LICENSE", ".vscode/settings.json", "package.json", "tools", "src", "profiles/example", "docs/development/setup.md"]) {
     fs.cpSync(path.join(repo, name), path.join(root, name), {
       recursive: true,
       filter(file) {
@@ -23,9 +23,15 @@ function workspace(t) {
   return root;
 }
 
+function testEnv(overrides) {
+  const env = { ...process.env, ...overrides };
+  for (const key of ["RESUME_LOCAL_PATH", "RESUME_REPOSITORY", "RESUME_REF"]) delete env[key];
+  return env;
+}
+
 function run(cwd, ...args) {
   return execFileSync(process.execPath, args, {
-    cwd, env: { ...process.env, NODE_PATH: "" }, encoding: "utf8",
+    cwd, env: testEnv({ NODE_PATH: "" }), encoding: "utf8",
   });
 }
 
@@ -50,4 +56,4 @@ function render(root, profile, counts) {
   run(root, "tools/build.js");
 }
 
-module.exports = { workspace, run, longProfile, render };
+module.exports = { testEnv, workspace, run, longProfile, render };

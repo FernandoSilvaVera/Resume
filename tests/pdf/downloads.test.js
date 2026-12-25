@@ -4,7 +4,7 @@ const path = require("node:path");
 const fs = require("node:fs");
 const { execFileSync } = require("node:child_process");
 const { colors, designs, resolve } = require("../../src/core/appearance");
-const { workspace, longProfile, render } = require("../fixtures/workspace.cjs");
+const { testEnv, workspace, longProfile, render } = require("../fixtures/workspace.cjs");
 
 test("generated downloads preserve A4 pages, links, entries and one-day annotations", t => {
   const root = workspace(t);
@@ -13,7 +13,7 @@ test("generated downloads preserve A4 pages, links, entries and one-day annotati
   // Use the installed test browser without copying node_modules into the fixture.
   execFileSync(process.execPath, ["src/pdf/build-presentations.js"], {
     cwd: root,
-    env: { ...process.env, NODE_PATH: path.resolve(__dirname, "../../node_modules") },
+    env: testEnv({ NODE_PATH: path.resolve(__dirname, "../../node_modules") }),
     stdio: "inherit",
   });
   const files = [];

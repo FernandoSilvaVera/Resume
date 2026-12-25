@@ -1,7 +1,7 @@
 // Exercise a fictional profile in a disposable copy. Never touch a user's local build.
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { workspace, run, longProfile, render } = require("../fixtures/workspace.cjs");
+const { testEnv, workspace, run, longProfile, render } = require("../fixtures/workspace.cjs");
 const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const { chromium } = require("playwright");
@@ -13,7 +13,7 @@ test("all CV variants, preview navigation and print ordering", async t => {
   try {
     run(root, "tools/build.js");
     server = spawn(process.execPath, ["tools/serve.js"], {
-      cwd: root, env: { ...process.env, PORT: "0" }, stdio: ["ignore", "pipe", "inherit"]
+      cwd: root, env: testEnv({ PORT: "0" }), stdio: ["ignore", "pipe", "inherit"]
     });
     const [address] = await once(server.stdout, "data", { signal: AbortSignal.timeout(10000) });
     const url = address.toString().trim();

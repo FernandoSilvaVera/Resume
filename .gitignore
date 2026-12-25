@@ -3,6 +3,7 @@ node_modules
 /public/
 /starter/
 /site/
+/.site-source
 /profiles/local/
 # Keep old private files out of commits even after migration.
 /profile/

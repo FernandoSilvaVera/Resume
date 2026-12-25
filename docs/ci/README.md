@@ -27,7 +27,7 @@ flowchart TD
 | `ready` | Every run | Require successful fast checks and both suites, except the expected Markdown skip |
 | `package` | Push or manual run on `master` after success | `npm run ci:release` and upload `site/` for seven days |
 
-Both suites report independently. A newer PR commit cancels its predecessor. If Git cannot confirm the Markdown-only scope, the full checks run. Jobs have read-only repository access. Pull requests cannot publish artifacts or deploy. The package job builds the committed public profile on a clean runner. It never uploads local profiles or raw test workspaces.
+Both suites report independently. A newer PR commit cancels its predecessor. If Git cannot confirm the Markdown-only scope, the full checks run. Jobs have read-only repository access. Pull requests cannot publish artifacts or deploy. The package job builds the fictional example on a clean runner. It never uploads local profiles or raw test workspaces.
 
 ## Reproduce locally
 

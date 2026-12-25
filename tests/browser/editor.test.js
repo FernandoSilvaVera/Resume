@@ -5,7 +5,7 @@ const path = require("node:path");
 const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const { chromium } = require("playwright");
-const { workspace, run } = require("../fixtures/workspace.cjs");
+const { testEnv, workspace, run } = require("../fixtures/workspace.cjs");
 
 test("portable editor previews drafts and saves validated changes only", async t => {
   const root = workspace(t);
@@ -14,7 +14,7 @@ test("portable editor previews drafts and saves validated changes only", async t
   const file = path.join(cwd, "profiles/local/cv.json");
   const initial = fs.readFileSync(file, "utf8");
   const server = spawn(process.execPath, ["tools/editor.js"], {
-    cwd, env: { ...process.env, PORT: "0" }, stdio: ["ignore", "pipe", "inherit"],
+    cwd, env: testEnv({ PORT: "0" }), stdio: ["ignore", "pipe", "inherit"],
   });
   t.after(() => server.kill());
   const [message] = await once(server.stdout, "data", { signal: AbortSignal.timeout(10000) });

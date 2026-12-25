@@ -2,6 +2,8 @@
 
 Build a static CV from [Markdown](docs/architecture/sources.md) or JSON. [Live CV](https://cv.fernandosilvavera.com/) · [Compare designs](https://cv.fernandosilvavera.com/comparar.html) · [Template gallery](https://cv.fernandosilvavera.com/comparar.html?view=gallery)
 
+[MyResume](https://github.com/FernandoSilvaVera/MyResume) is a separate public example. Create a blank profile with `npm run cv:new -- ../MyResume`. Edit it with `npm run editor -- --profile ../MyResume`.
+
 With Node 22, run `npm run editor` and open [the local editor](http://127.0.0.1:8080/). [See the editor](docs/architecture/editor.md).
 
 For JSON editing, run `npm run cv:init`, edit `profiles/local/cv.json` and run `npm start`. Open [localhost](http://127.0.0.1:8080/). Publish only `public/`. Use `npm run starter` for a standalone folder with fictional data.
@@ -12,7 +14,7 @@ For JSON editing, run `npm run cv:init`, edit `profiles/local/cv.json` and run `
 | `.vscode/` | Profile suggestions and validation |
 | `.github/` | Pull request workflow |
 | `docs/` | Architecture and contributor guides |
-| `profiles/` | Example, local and reference profiles |
+| `profiles/` | Fictional example and ignored local profiles |
 | `src/` | CV modules and unit tests |
 | `tools/` | Local server and build commands |
 | `tests/` | Integration, browser and PDF checks |

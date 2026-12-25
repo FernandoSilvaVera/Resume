@@ -10,4 +10,4 @@ See [Markdown profiles and GitHub sources](sources.md).
 
 The same rules power the CLI and VS Code. [Profile validation](../../src/core/profile.js) adds live catalog keys and appearance choices to the schema. Initialization and local builds refresh `profiles/local/schema.json`. Run `npm run cv:validate` to check the profile without rebuilding the site.
 
-The reference uses `package.json` → `siteProfile` and its sibling `static/` folder. Include only public assets there. Store private files outside it. Use [the setup guide](../development/setup.md) for field examples.
+The default release uses the fictional Markdown example. For a trusted local profile, the release command copies its optional `static/` folder and renders an optional `versions.html`. Include only public assets there. Store private files outside it. Use [the setup guide](../development/setup.md) for field examples.
