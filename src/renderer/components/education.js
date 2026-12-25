@@ -12,7 +12,7 @@ function education(section, { id, labels }) {
     return `<div class="qualification"${id(item.id)}>
     <b>${item.url ? link(item.url, text(item.title)) : text(item.title)}</b>
     ${item.institution ? `<p class="muted">${text(item.institution)}</p>` : ""}
-    ${dates ? `<span class="dates">${text(dates)}</span>` : ""}
+    ${dates ? `<span class="study-period">${text(dates)}</span>` : ""}
     ${item.description ? `<p>${text(item.description)}</p>` : ""}
   </div>`;
   }

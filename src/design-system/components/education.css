@@ -20,7 +20,8 @@
   line-height: 1.4;
   text-wrap: balance;
 }
-.qualification .dates {
+.study-period {
+  display: block;
   font-variant-numeric: tabular-nums;
   margin-top: 3px;
   font-size: var(--secondary);
