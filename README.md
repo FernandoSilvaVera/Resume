@@ -1,6 +1,6 @@
 # Resume
 
-Build a static CV from JSON. [Live CV](https://cv.fernandosilvavera.com/) · [Compare designs](https://cv.fernandosilvavera.com/comparar.html)
+Build a static CV from JSON. [Live CV](https://cv.fernandosilvavera.com/) · [Compare designs](https://cv.fernandosilvavera.com/comparar.html) · [Template gallery](https://cv.fernandosilvavera.com/comparar.html?view=gallery)
 
 With Node 22, run `npm run cv:init`, edit `profiles/local/cv.json` and run `npm start`. Open [localhost](http://127.0.0.1:8080/). Publish only `public/`. Use `npm run starter` for a standalone folder with fictional data.
 

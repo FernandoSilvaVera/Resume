@@ -18,6 +18,7 @@
           design: design.value,
           color: color.value,
       });
+      document.querySelector("#browse").href = "?view=gallery&" + params;
       const selected = resolve(params);
       const url = "index.html?" + params;
       document.querySelector("#open").href = url;
@@ -34,5 +35,59 @@
           "aria-pressed",
           document.querySelector("main").classList.toggle("mobile"),
       );
-  update();
+  if (new URLSearchParams(location.search).get("view") === "gallery") {
+    showGallery();
+  } else {
+    update();
+  }
+
+  function showGallery() {
+    document.querySelector("header").remove();
+    document.querySelector("main").remove();
+    const gallery = document.querySelector("#gallery");
+    const swatches = gallery.querySelector(".swatches");
+    const cards = gallery.querySelector(".cards");
+    const root = document.documentElement;
+    gallery.hidden = false;
+    document.title = gallery.querySelector("h1").textContent;
+    const observer = new ResizeObserver(entries => {
+      for (const { target, contentRect } of entries) {
+        target.style.setProperty("--zoom", contentRect.width / 794);
+      }
+    });
+    for (const [key, config] of Object.entries(designs)) {
+      const card = document.createElement("a");
+      card.dataset.key = key;
+      card.className = "template";
+      card.innerHTML = '<div class="paper"><iframe tabindex="-1" aria-hidden="true" inert></iframe></div><span></span>';
+      const label = config.title[language];
+      card.querySelector("span").textContent = label;
+      card.querySelector("iframe").title = label;
+      cards.append(card);
+      observer.observe(card.querySelector(".paper"));
+    }
+    function paint(key) {
+      root.dataset.color = key;
+      const params = new URLSearchParams({ design: current.design, color: key });
+      gallery.querySelector("#back").href = "?" + params;
+      if (location.protocol !== "file:") history.replaceState(null, "", "?view=gallery&" + params);
+      for (const button of swatches.children)
+        button.setAttribute("aria-pressed", button.value === key);
+      for (const card of cards.children) {
+        params.set("design", card.dataset.key);
+        card.href = "?" + params;
+        card.querySelector("iframe").src = "index.html?" + params;
+      }
+    }
+    for (const key of colors) {
+      const button = document.createElement("button");
+      button.value = key;
+      root.dataset.color = key;
+      button.style.setProperty("--swatch", getComputedStyle(root).getPropertyValue("--accent"));
+      button.textContent = window.CVAppearance.colorTitles[key][language];
+      button.onclick = () => paint(key);
+      swatches.append(button);
+    }
+    paint(current.color);
+  }
 })();

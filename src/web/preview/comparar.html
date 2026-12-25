@@ -6,7 +6,7 @@
         <title>{{previewTitle}}</title>
         <link rel="stylesheet" href="assets/css/colors.css" />
         <script src="assets/js/appearance.js" data-catalog></script>
-        <link rel="stylesheet" href="assets/css/preview.css" />
+        <link rel="stylesheet" href="assets/css/preview.css?v=31" />
     </head>
     <body>
         <header>
@@ -14,12 +14,26 @@
             <label>{{designLabel}}<select id="design"></select></label>
             <label>Color<select id="color"></select></label>
             <nav>
+                <a id="browse" href="?view=gallery">
+                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+                        <rect x="1" y="1" width="5.5" height="5.5" rx="1"/><rect x="9.5" y="1" width="5.5" height="5.5" rx="1"/>
+                        <rect x="1" y="9.5" width="5.5" height="5.5" rx="1"/><rect x="9.5" y="9.5" width="5.5" height="5.5" rx="1"/>
+                    </svg>
+                    {{gallery}}
+                </a>
                 <button id="phone" aria-pressed="false">{{mobile}}</button>
                 <a id="open" class="bg-cv-surface text-cv-on-surface border-transparent" target="_blank" rel="noopener">{{open}} ↗</a>
                 <a id="save" download>{{save}}</a>
             </nav>
         </header>
         <main><iframe title="{{document}}"></iframe></main>
-        <script src="assets/js/preview.js"></script>
+        <section id="gallery" hidden>
+            <a id="back" href="comparar.html">← {{back}}</a>
+            <h1>{{templates}}</h1>
+            <p>{{hint}}</p>
+            <div class="swatches" role="group" aria-label="Color"></div>
+            <div class="cards"></div>
+        </section>
+        <script src="assets/js/preview.js?v=31"></script>
     </body>
 </html>

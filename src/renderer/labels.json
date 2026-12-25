@@ -12,7 +12,11 @@
     "mobile": "Mobile",
     "open": "Open CV",
     "save": "Download PDF",
-    "document": "Resume"
+    "document": "Resume",
+    "gallery": "Gallery",
+    "templates": "Choose a template",
+    "hint": "Preview your CV in each layout. Select a design to see the full page.",
+    "back": "Back to preview"
   },
   "es": {
     "download": "Descargar CV en PDF",
@@ -27,6 +31,10 @@
     "mobile": "Móvil",
     "open": "Abrir CV",
     "save": "Descargar PDF",
-    "document": "Currículum"
+    "document": "Currículum",
+    "gallery": "Galería",
+    "templates": "Elige una plantilla",
+    "hint": "Compara tu CV en cada diseño. Elige uno para verlo a página completa.",
+    "back": "Volver a la vista previa"
   }
 }
