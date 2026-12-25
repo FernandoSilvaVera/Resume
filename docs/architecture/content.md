@@ -63,3 +63,7 @@ Keep all qualifications in one section. Use `placement: "sidebar"` for a compact
 A title is required. Institution, dates, description, link (`url`) and entry ID are optional. Preserve date precision and omit unknown endpoints. Use `dates` only for an indivisible source label. Keep employment fields on work entries.
 
 Migration. Recompose local inputs from the biography. Replace the former top-level `education` and `school` strings with the section above and refresh the source record. Keep the original Markdown unchanged.
+
+## Public biography downloads
+
+After explicit approval to republish the **entire** verified biography, set `publishMarkdown: true` alongside both public URLs in `source.json`. This writes the verified bytes to `CV.md` and `index.md` and builds `llms.txt`. Optional `publicRepositoryUrl` and `publicSections` expose approved links only. Each section needs a `title` and a public HTTPS `url` with a fragment on a rendered page. Keep private repository hints separate. Omitting the flag clears those generated files on rebuild.

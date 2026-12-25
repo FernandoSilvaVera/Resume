@@ -30,7 +30,7 @@ function readComposition(dir, markdown) {
     activity = JSON.parse(daily);
     validateActivity(activity);
   }
-  return { profile, source, activity };
+  return { profile, source, activity, markdown };
 }
 
 module.exports = { readComposition };

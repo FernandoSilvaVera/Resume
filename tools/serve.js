@@ -21,7 +21,9 @@ function serve(req, res) {
     const file = fs.realpathSync(
       path.join(root, decodeURIComponent(url.pathname === "/" ? "index.html" : url.pathname)),
     );
-    const mime = types[path.extname(file)];
+    const name = path.relative(root, file);
+    const mime = name === "CV.md" || name === "index.md" ? "text/markdown; charset=utf-8"
+      : name === "llms.txt" ? "text/plain; charset=utf-8" : types[path.extname(file)];
     if (!file.startsWith(root + path.sep) || !mime || !fs.statSync(file).isFile()) throw new Error();
     if (path.extname(file) === ".woff2") res.setHeader("Access-Control-Allow-Origin", "*");
     res.writeHead(200, { "Content-Type": mime, "Cache-Control": "no-store" });
