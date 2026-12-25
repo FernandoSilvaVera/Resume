@@ -122,3 +122,24 @@ test("Skill group defaults preserve explicit labels, order and canonical keys", 
   assert.throws(() => page({ ...skill, group: "constructor" }), /group/);
   assert.throws(() => page({ ...skill, tech: ["Golang"] }), /tech/);
 });
+
+test("Every section kind and skill group has working defaults in both locales", () => {
+  const kinds = require("../catalog/sections.json");
+  const groups = require("../catalog/technology-groups.json");
+  for (const locale of ["es", "en"]) {
+    const label = locale === "es" ? "label" : "labelEn";
+    const sections = Object.keys(kinds).map(kind => ({
+      id: "sample-" + kind, kind, items: [{ title: "Sample" }],
+    }));
+    const skills = Object.keys(groups).map(group => ({ group, tech: ["go"] }));
+    const { html } = render({ name: "Sam Example", role: "Developer", locale, sections, skills });
+    for (const item of Object.values(kinds)) {
+      assert.ok(item[label]?.trim());
+      assert.ok(html.includes(item[label] + "</h2>"), item[label]);
+    }
+    for (const item of Object.values(groups)) {
+      assert.ok(item[label]?.trim());
+      assert.ok(html.includes("<b>" + item[label] + "</b>"), item[label]);
+    }
+  }
+});
