@@ -1,6 +1,6 @@
 // Keep shared URLs stable when translating visible labels.
 (() => {
-    const { designs, colorTitles } = typeof document === "undefined"
+    const { designs, colorTitles, downloads = {} } = typeof document === "undefined"
         ? require("../design-system/library").catalog
         : window.CVLibrary;
     const colors = Object.keys(colorTitles);
@@ -18,7 +18,10 @@
         const pdf = design === "actual" && color === "verde"
             ? "cv/" + (config.pdf || "CV.pdf")
             : "cv/designs/" + design + "-" + color + ".pdf";
-        return { design, color, pdf, css: designs[design].css, header: !!designs[design].header };
+        return {
+            design, color, pdf: downloads[pdf] ?? pdf,
+            css: designs[design].css, header: !!designs[design].header,
+        };
     }
 
     if (typeof document === "undefined") {

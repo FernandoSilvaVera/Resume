@@ -3,20 +3,16 @@ const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
-const { colors, designs, resolve } = require("../../src/core/appearance");
 
 const root = path.resolve(__dirname, "../..");
 const { select, load } = require("../../src/sources/profile");
-const { checkDestination } = require("../build");
+const { checkDestination, downloadFiles } = require("../build");
 const input = select();
 checkDestination(input.folder);
 const { profile, activity } = load(input);
 profile.pdf ||= "CV.pdf";
 const site = path.join(root, "site");
-const downloads = [];
-for (const design of Object.keys(designs)) {
-  for (const color of colors) downloads.push(resolve({ design, color }, profile).pdf);
-}
+const downloads = downloadFiles(profile.pdf);
 assert.equal(new Set(downloads).size, downloads.length, "Duplicate PDF path");
 const pages = ["index.html", "comparar.html"];
 if (fs.existsSync(path.join(input.folder, "versions.html"))) pages.push("cv/index.html");

@@ -49,16 +49,16 @@ async function build() {
         console.log(design, color, count);
       }
     }
+    const output = require("../../tools/build");
     if (owner) {
-      require("../../tools/build").build(true);
+      output.build(true);
     } else {
-      for (const name of ["index.html", "comparar.html"]) {
-        const entry = path.join(site, name);
-        fs.writeFileSync(
-          entry,
-          fs.readFileSync(entry, "utf8").replace('data-pdf=""', 'data-pdf="CV.pdf"'),
-        );
-      }
+      const enable = name => fs.readFileSync(path.join(site, name), "utf8")
+        .replace('data-pdf=""', 'data-pdf="CV.pdf"');
+      output.publishPages(site, {
+        html: enable("index.html").replace('href="cv/"', 'href="cv/CV.pdf"'),
+        comparator: enable("comparar.html"),
+      }, output.downloadFiles(pdf));
     }
   } finally {
     await browser.close();
