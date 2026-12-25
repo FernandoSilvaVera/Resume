@@ -85,6 +85,17 @@ function downloadFiles(output, filename = "CV.pdf") {
   return downloads;
 }
 
+// Keep the source marker outside the published tree. Never delete unrelated output.
+function checkDestination(folder) {
+  const marker = path.join(root, ".site-source");
+  const source = fs.realpathSync(folder);
+  if (fs.existsSync(site) && fs.readdirSync(site).length &&
+      (!fs.existsSync(marker) || fs.readFileSync(marker, "utf8") !== source)) {
+    throw new Error("Move the existing site/ to a backup before switching release profiles.");
+  }
+  fs.writeFileSync(marker, source);
+}
+
 function build(owner = false, checkOnly = false) {
   const { folder, file } = select({ owner });
   const output = owner ? site : path.join(root, "public");
@@ -96,6 +107,7 @@ function build(owner = false, checkOnly = false) {
   const page = renderProfile(profile, folder, owner, available ? profile.pdf : "", activity);
   if (!owner && folder === local) writeSchema();
   if (checkOnly) return console.log("Profile validated.");
+  if (owner) checkDestination(folder);
   fs.mkdirSync(output, { recursive: true });
   if (owner) {
     // Preserve downloads when rebuilding static resources after a PDF run.

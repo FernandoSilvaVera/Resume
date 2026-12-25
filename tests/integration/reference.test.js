@@ -23,4 +23,6 @@ test("a second site build preserves generated PDFs but refreshes static download
     assert.equal(fs.readFileSync(path.join(root, "site/cv", file), "utf8"),
       file === "guide.pdf" ? "seed" : "rendered");
   }
+  assert.throws(() => run(root, "tools/build.js", "--owner"), /before switching release profiles/);
+  assert.equal(fs.readFileSync(path.join(root, "site/cv/Example.pdf"), "utf8"), "rendered");
 });
