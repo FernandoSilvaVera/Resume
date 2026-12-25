@@ -50,3 +50,13 @@ test("the English starter and existing Spanish profiles keep their own labels", 
   assert.match(es.comparator, /Abrir CV/);
   assert.throws(() => render({ ...data, locale: "unknown" }), /locale/);
 });
+
+test("activity captions pluralize the total in both languages", () => {
+  for (const [locale, one, many] of [["en", "contribution", "contributions"], ["es", "contribución", "contribuciones"]]) {
+    for (const [counts, label] of [[[0], many], [[0, 1], one], [[1, 1], many]]) {
+      const contributions = { start: "2025-01-05", counts };
+      const { html } = render({ ...data, locale }, { contributions });
+      assert.ok(html.includes("</span> " + label + "</strong>"));
+    }
+  }
+});

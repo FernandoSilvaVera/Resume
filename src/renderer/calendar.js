@@ -21,7 +21,11 @@ function calendar({ start, counts, levels, url }, link, locale = "es") {
   const last = new Date(first + day * (counts.length - 1));
   const date =
     last.getUTCDate() + " " + (en ? months[last.getUTCMonth()] : months[last.getUTCMonth()].toLowerCase()) + " " + last.getUTCFullYear();
-  const total = new Intl.NumberFormat(en ? "en-US" : "es-ES").format(counts.reduce((a, b) => a + b, 0));
+  const sum = counts.reduce((a, b) => a + b, 0);
+  const total = new Intl.NumberFormat(en ? "en-US" : "es-ES").format(sum);
+  const unit = en
+    ? (sum === 1 ? "contribution" : "contributions")
+    : (sum === 1 ? "contribución" : "contribuciones");
   const labels = [];
   const cells = counts.map((n, i) => {
     const x = 32 + Math.floor(i / 7) * 10;
@@ -31,7 +35,7 @@ function calendar({ start, counts, levels, url }, link, locale = "es") {
     const level = levels ? levels[i] : Math.ceil((n * 4) / peak);
     return `<rect x="${x}" y="${18 + (i % 7) * 10}" width="8" height="8" rx="1.8" fill="var(--scale${level})"/>`;
   });
-  const caption = `<strong><span class="count">${total}</span> ${en ? "contributions" : "contribuciones"}${counts.length >= 365 ? (en ? " in the last year" : " en el último año") : ""}</strong>`;
+  const caption = `<strong><span class="count">${total}</span> ${unit}${counts.length >= 365 ? (en ? " in the last year" : " en el último año") : ""}</strong>`;
   return `<div class="contributions">
     ${link(url, caption)}
     <div class="calendar">
