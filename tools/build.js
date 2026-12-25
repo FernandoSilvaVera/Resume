@@ -66,29 +66,32 @@ function build(owner = false) {
     }
     return "data:image/" + type + ";base64," + readData(folder, file).toString("base64");
   };
-  const page = render(profile, { image, contributions, pdf: owner ? profile.pdf : "" });
+  const downloads = new Set();
+  for (const design of Object.keys(designs)) {
+    for (const color of colors) {
+      const { pdf } = resolve({ design, color }, { pdf: owner ? profile.pdf : "CV.pdf" });
+      downloads.add(path.join(output, pdf));
+    }
+  }
+  const available = owner && [...downloads].every(file => fs.existsSync(file));
+  const page = render(profile, { image, contributions, pdf: available ? profile.pdf : "" });
   fs.mkdirSync(output, { recursive: true });
   if (owner) {
-    // Only seed generated downloads on first build. Keep subsequent PDF renders.
-    const downloads = new Set();
-    for (const design of Object.keys(designs)) {
-      for (const color of colors) {
-        const { pdf } = resolve({ design, color }, { pdf: profile.pdf });
-        downloads.add(path.join(site, pdf));
-      }
-    }
+    // Preserve downloads when rebuilding static resources after a PDF run.
     fs.cpSync(path.join(folder, "static"), site, {
       recursive: true,
       filter: (_, dest) => !downloads.has(dest) || !fs.existsSync(dest),
     });
-  } else {
-    // Remove stale local downloads before publishing another profile.
-    for (const design of Object.keys(designs)) {
-      for (const color of colors) {
-        const { pdf } = resolve({ design, color });
-        fs.rmSync(path.join(output, pdf), { force: true });
-      }
+    const versions = path.join(folder, "versions.html");
+    if (fs.existsSync(versions)) {
+      const link = available
+        ? `href="${profile.pdf}?v=20261225-25" download>Descargar CV en PDF`
+        : 'href="../">Ver CV';
+      fs.writeFileSync(path.join(site, "cv/index.html"),
+        fs.readFileSync(versions, "utf8").replace("{{primaryDownload}}", link));
     }
+  } else {
+    for (const file of downloads) fs.rmSync(file, { force: true });
     fs.writeFileSync(path.join(output, "favicon.svg"), page.favicon);
   }
   for (const [source, target] of Object.entries(resources)) {

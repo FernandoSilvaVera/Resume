@@ -48,7 +48,9 @@ async function build() {
         console.log(design, color, count);
       }
     }
-    if (!owner)
+    if (owner) {
+      require("../../tools/build").build(true);
+    } else {
       for (const name of ["index.html", "comparar.html"]) {
         const entry = path.join(site, name);
         fs.writeFileSync(
@@ -56,6 +58,7 @@ async function build() {
           fs.readFileSync(entry, "utf8").replace('data-pdf=""', 'data-pdf="CV.pdf"'),
         );
       }
+    }
   } finally {
     await browser.close();
     fs.rmSync(temp, { recursive: true, force: true });
