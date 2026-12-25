@@ -8,7 +8,7 @@ Use Node 22. Web generation requires no install.
 
 - New profile. Copy [the blank template](../../.agents/skills/cv-create/assets/template/) including `.gitignore` into a **new** sibling folder. Set `RESUME_LOCAL_PATH=../MyCV` in the engine's ignored `.env` using the actual folder name.
 - Existing profile. Connect the folder that contains `CV.md`. Preserve its assets. Keep a backup before editing.
-- Repository. Follow [checkout and update](../../.agents/skills/cv-create/references/checkout.md) before selecting the local folder.
+- Repository. Follow [checkout and update](../../.agents/skills/cv-connect/references/checkout.md) before selecting the local folder.
 - Public example. Use [MyResume](https://github.com/FernandoSilvaVera/MyResume) when the owner requests a demo. Keep it separate from personal profiles.
 
 ## Moving existing profiles

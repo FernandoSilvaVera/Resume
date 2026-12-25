@@ -1,6 +1,6 @@
 # Profile sources
 
-The agent connects a [blank template](../../.agents/skills/cv-create/assets/template/), an existing folder or a [repository checkout](../../.agents/skills/cv-create/references/checkout.md). The engine reads one local [CV.md](markdown.md) and its assets. A local build never needs Git or a network connection.
+The agent connects a [blank template](../../.agents/skills/cv-create/assets/template/), an existing folder or a [repository checkout](../../.agents/skills/cv-connect/references/checkout.md). The engine reads one local [CV.md](markdown.md) and its assets. A local build never needs Git or a network connection.
 
 ```mermaid
 flowchart LR

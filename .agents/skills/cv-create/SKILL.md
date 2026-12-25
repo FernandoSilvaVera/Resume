@@ -9,7 +9,7 @@ Read [source selection](../../../docs/architecture/sources.md). Verify the inten
 
 - First CV. Copy [the blank template](assets/template/) including `.gitignore` into a **new** sibling folder. Preserve existing folders. Start with the owner's facts. Never clone the public example as a starting profile.
 - Existing folder. Use its CV.md in place. A local profile needs no Git repository.
-- Repository. Follow [checkout and update](references/checkout.md) for a requested URL, branch or revision. Use the example URL only for an explicit demo or when managing that owner's profile.
+- Repository. Follow [checkout and update](../cv-connect/references/checkout.md) for a requested URL, branch or revision. Use the example URL only for an explicit demo or when managing that owner's profile.
 
 Set `RESUME_LOCAL_PATH` in Resume's ignored `.env`. Keep unrelated settings. Replace or clear sample repository hints when connecting another person. If a different CV is already selected, use `--profile` for a temporary preview unless asked to switch. Confirm the effective source before editing.
 

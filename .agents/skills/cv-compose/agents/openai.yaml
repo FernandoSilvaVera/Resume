@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compose a CV"
+  short_description: "Prepare my CV presentation from verified facts"
+  default_prompt: "Use $cv-compose to prepare my CV presentation from verified facts."
