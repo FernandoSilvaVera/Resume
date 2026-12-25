@@ -37,6 +37,10 @@ aside {
     margin-top: 27px;
     padding-top: 23px;
 }
+:where([data-featured-skills] #perfil) .group + .distinction {
+    margin-top: 20px;
+    padding-top: 18px;
+}
 .distinction .cap {
     margin-bottom: 10px;
 }
