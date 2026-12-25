@@ -5,6 +5,7 @@ description: Audit a CV for accuracy, missing context, clarity, privacy and pres
 
 Read the [profile](../../../docs/architecture/sources.md) and any authorized evidence. For a review request, report findings before edits.
 
+- Independently [reconstruct the brief](../cv-compose/references/editorial.md#establish-the-brief) from the request and selected profile guide. Compare required entries by name and order, even when counts match. Check attribution, destination URLs and page placement. Flag unexplained losses and conflicts before suggesting cuts.
 - Check identity, role, dates and links against evidence. An overlap can represent client work. Flag uncertainty instead of guessing.
 - Distinguish responsibilities from results. Suggest concise rewrites in the CV language using only supported facts. Avoid arbitrary scores.
 - Check for unintended public contact details, private notes and example content. Keep sensitive values out of the report.

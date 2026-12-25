@@ -16,7 +16,17 @@ Write the source record last. A changed input requires a fresh composition. Dige
 
 ## Composition
 
-Use [role guidance](roles.md) to choose a focus and the [composition guide](../../.agents/skills/cv-compose/references/composition.md) to map evidence into [catalog entries](catalog.md). The source can use natural headings and tool names in any order.
+Use [role guidance](roles.md) to choose a focus and the [composition guide](../../.agents/skills/cv-compose/references/composition.md) to map evidence into [catalog entries](catalog.md). The source can use natural headings and tool names in any order. [Owner preferences](../../.agents/rules/data.md) inform the [editorial brief](../../.agents/skills/cv-compose/references/editorial.md#establish-the-brief). The renderer only receives the resulting presentation.
+
+```mermaid
+flowchart TD
+  A[Owner preferences and request] --> B[Editorial brief]
+  B --> C[Agent selects evidence]
+  D[Biography] --> C
+  C --> E[Web and PDF]
+  B --> F[Agent checks coverage]
+  E --> F
+```
 
 ## Featured skills
 
