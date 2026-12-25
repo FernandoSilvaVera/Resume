@@ -106,7 +106,7 @@ function sections(data, image, labels) {
   <div class="work">
     ${item.company ? title : ""}
     ${item.description ? `<p>${text(item.description)}</p>` : ""}
-    ${tools(item.tech, labels)}
+    ${item.achievements ? "<ul>" + item.achievements.split("\n").map(line => "<li>" + text(line) + "</li>").join("") + "</ul>" : ""}${tools(item.tech, labels)}
   </div>
 </article>`;
   }
