@@ -5,6 +5,7 @@
   "version": "7.0.7",
   "scripts": {
     "build": "node tools/build.js",
+    "editor": "node tools/editor.js",
     "start": "npm run build && npm run serve",
     "serve": "node tools/serve.js",
     "cv:validate": "node tools/build.js --validate",
