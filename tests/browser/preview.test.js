@@ -1,22 +1,17 @@
 // Exercise a fictional profile in a disposable copy. Never touch a user's local build.
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
-const os = require("node:os");
-const { execFileSync, spawn } = require("node:child_process");
+const test = require("node:test");
+const { workspace, run, longProfile, render } = require("../fixtures/workspace.cjs");
+const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const { chromium } = require("playwright");
-const { designs, colors } = require("../src/core/appearance");
+const { designs, colors } = require("../../src/core/appearance");
 
-async function check() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "resume-browser-"));
+test("all CV variants, preview navigation and print ordering", async t => {
+  const root = workspace(t);
   let browser, server;
   try {
-    for (const dir of ["src", "tools", "examples"]) {
-      fs.cpSync(path.join(__dirname, "..", dir), path.join(root, dir), { recursive: true });
-    }
-    const build = () => execFileSync(process.execPath, ["tools/build.js"], { cwd: root });
-    build();
+    run(root, "tools/build.js");
     server = spawn(process.execPath, ["tools/serve.js"], {
       cwd: root, env: { ...process.env, PORT: "0" }, stdio: ["ignore", "pipe", "inherit"]
     });
@@ -29,7 +24,7 @@ async function check() {
     page.on("pageerror", e => errors.push(e.message));
     page.on("response", r => { if (r.status() >= 400) errors.push(r.url()); });
     await page.addInitScript(() => { window.print = () => { window.printed = true; }; });
-    const fixture = require("../examples/profile.json");
+    const fixture = require("../../examples/profile.json");
     const count = fixture.sections.reduce((sum, section) => sum + section.items.length, 0);
     for (const design of Object.keys(designs)) {
       for (const color of colors) {
@@ -57,13 +52,8 @@ async function check() {
     assert.equal(await frame.locator("body").evaluate(el => el.clientWidth), 390);
     assert.match(await page.locator("#open").getAttribute("href"), /design=tecnico&color=verde/);
 
-    const profile = structuredClone(fixture);
-    const entries = profile.sections[0].items;
-    profile.sections[0].items = Array.from({ length: 25 }, (_, i) => ({
-      ...entries[0], id: "job-" + i, title: "Test entry " + i
-    }));
-    fs.writeFileSync(path.join(root, "profiles/local/cv.json"), JSON.stringify(profile));
-    build();
+    const profile = longProfile();
+    render(root, profile);
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
     assert(await page.locator(".sheet").count() > 1);
@@ -73,11 +63,8 @@ async function check() {
     assert.deepEqual(await ids(), sequence);
     assert.deepEqual(sequence.filter(id => id.startsWith("job-")), profile.sections[0].items.map(item => item.id));
     assert.deepEqual(errors, []);
-    console.log("Browser checks passed for all layouts, colors, preview and print order.");
   } finally {
     server?.kill();
     await browser?.close();
-    fs.rmSync(root, { recursive: true, force: true });
   }
-}
-check().catch(error => { console.error(error); process.exitCode = 1; });
+});

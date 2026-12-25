@@ -1,0 +1,31 @@
+"""Check actual PDF contents rather than inferring them from the DOM."""
+import re
+import sys
+import pymupdf as pdf
+
+
+def check(filename, entry_count):
+    with pdf.open(filename) as doc:
+        if len(doc) < 2:
+            raise ValueError(f"{filename}: fixture did not span multiple pages")
+        entries, labels, links = [], [], set()
+        for page in doc:
+            if abs(page.rect.width - 595.28) > 2 or abs(page.rect.height - 841.89) > 2:
+                raise ValueError(f"{filename}: page {page.number + 1} is not A4")
+            text = page.get_text()
+            if not text.strip():
+                raise ValueError(f"{filename}: blank page {page.number + 1}")
+            entries.extend(int(n) for n in re.findall(r"Test\s+entry\s+(\d+)", text, re.I))
+            labels.extend(widget.field_label for widget in page.widgets())
+            links.update(link.get("uri") for link in page.get_links())
+        if entries != list(range(entry_count)):
+            raise ValueError(f"{filename}: unexpected entry order {entries}")
+        if labels != ["2025-01-05 · 1 contribution"]:
+            raise ValueError(f"{filename}: unexpected calendar annotations {labels}")
+        if "https://example.org/" not in links:
+            raise ValueError(f"{filename}: missing project link")
+
+
+if __name__ == "__main__":
+    for item in sys.argv[2:]:
+        check(item, int(sys.argv[1]))

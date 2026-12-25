@@ -12,6 +12,10 @@
 | `npm run pdf:site` | Rebuild reference pages and all design PDFs |
 | `npm run styles` | Recompile the Tailwind preview |
 | `npm test` | Run unit tests |
+| `npm run test:integration` | Check links, builds and standalone export |
+| `npm run test:starter` | Check the isolated export only |
+| `npm run test:browser` | Test preview and print behavior in Chrome |
+| `npm run test:pdf` | Check geometry and generated PDFs |
 | `npm run verify` | Run unit, integration, export and browser checks |
 
 See [setup](setup.md) for user requirements and [releases](../deployment/README.md) for development dependencies.
