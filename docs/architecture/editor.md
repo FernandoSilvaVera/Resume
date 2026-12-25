@@ -16,7 +16,7 @@ flowchart LR
 
 - [Forms](../../src/web/editor/) use the same schema and catalogs as the CLI. Drafts stay in memory. The gallery reads the saved profile.
 - [Local routes](../../tools/editor.js) require the loopback host. Draft and save requests require the matching origin and a custom header. Profile assets stay inside the local directory.
-- **Save CV** compares the current file with the loaded version. A conflict stops the save. Copy your unsaved edits before reloading. The last changed version stays in `profiles/local/cv.backup.json`.
+- **Save CV** compares the current file with the loaded version. A conflict stops the save. Copy your unsaved edits before reloading. The previous version stays next to the source as `CV.backup.md` or `cv.backup.json`.
 - Only publish `public/`. The editor is part of the [starter](export.md). Its handlers and source data stay outside generated sites. Run `npm run pdf` after saving to refresh downloads.
 
 [Browser test](../../tests/browser/editor.test.js) · [Profile rules](profiles.md)
