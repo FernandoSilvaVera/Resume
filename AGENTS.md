@@ -28,6 +28,8 @@ For CV work, read the selected profile repository's guide and use only the relev
 
 Use the [repository map](README.md#where-things-live) and [architecture](docs/architecture/README.md) to locate the affected modules.
 
+Keep section placement decisions in the [composition guide](.agents/skills/cv-compose/references/composition.md#education). Use the [frontend map](docs/architecture/frontend.md#rendering) for reusable components and pagination.
+
 Read the local AGENTS.md for each affected module. Module guides apply the shared rules within their scope. Follow [the contribution workflow](docs/development/workflow.md).
 
 ## Module guides

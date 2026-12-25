@@ -17,3 +17,15 @@ Use the [presentation contract](../../../../docs/architecture/content.md) for fi
 4. After rendering, compare the visible summary, entries, badges and language with the source. Report omitted details, uncertain matches and catalog gaps separately from the CV.
 
 Example. A biography says “I built a reporting API in Go at Example Labs.” A backend focus could use `kind: experience` for an employment section if employment is confirmed, `group: languages` and `tech: ["go"]`. The API style remains unspecified.
+
+## Education
+
+Use one [education section](../../../../docs/architecture/content.md#education) for all qualifications. Keep awards separate. Preserve the school name, title and verified `start` and `end` dates at their original precision. Omit unknown dates.
+
+| Evidence | Preferred placement |
+| --- | --- |
+| Extensive relevant work | `sidebar`, after skills and before languages |
+| Limited experience | `main`, last in the section list |
+| No work history | `main`, first after the profile |
+
+Choose by relevance to the role. If qualifications need more room, use the main timeline. Check the order, school and dates in the web view and PDF. Each qualification should appear once.
