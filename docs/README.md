@@ -1,6 +1,7 @@
 # Project guide
 
 - [Single-file CV](architecture/markdown.md)
+- [Profile sources](architecture/sources.md)
 - [Architecture and data flow](architecture/README.md)
 - [Local editor](architecture/editor.md)
 - [Setup and publishing](development/setup.md)

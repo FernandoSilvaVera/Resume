@@ -6,6 +6,8 @@ Before upgrading, move an existing `profile/cv.json` and its sibling assets to `
 
 Run `npm run cv:init` to copy `profiles/example/cv.json` into `profiles/local/` once. Git ignores the local folder. Keep a separate backup.
 
+See [Markdown profiles and GitHub sources](sources.md).
+
 The same rules power the CLI and VS Code. [Profile validation](../../src/core/profile.js) adds live catalog keys and appearance choices to the schema. Initialization and local builds refresh `profiles/local/schema.json`. Run `npm run cv:validate` to check the profile without rebuilding the site.
 
 The reference uses `package.json` → `siteProfile` and its sibling `static/` folder. Include only public assets there. Store private files outside it. Use [the setup guide](../development/setup.md) for field examples.

@@ -6,9 +6,11 @@ const { execFileSync } = require("node:child_process");
 const { colors, designs, resolve } = require("../../src/core/appearance");
 
 const root = path.resolve(__dirname, "../..");
-const profileFile = path.join(root, "profiles", require("../../package.json").siteProfile);
-const profile = require(profileFile);
-const activity = profile.calendar ? require(path.join(path.dirname(profileFile), profile.calendar)) : null;
+const { select, load } = require("../../src/sources/profile");
+const input = select({ owner: true });
+const { profile, activity: embedded } = load(input);
+profile.pdf ||= "CV.pdf";
+const activity = embedded ?? (profile.calendar ? require(path.join(input.folder, profile.calendar)) : null);
 const site = path.join(root, "site");
 const downloads = [];
 for (const design of Object.keys(designs)) {

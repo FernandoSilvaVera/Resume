@@ -134,7 +134,7 @@ function field(record, rule, key) {
   if (spec.items) return collection(record, key, spec.items);
   const required = rule.required.includes(key);
   const label = tag("label", title(key) + (required ? " *" : ""));
-  const multiline = key === "summary" || key === "description";
+  const multiline = key === "summary" || key === "description" || key === "achievements";
   const input = tag(spec.enum ? "select" : multiline ? "textarea" : "input");
   if (spec.enum) {
     const defaults = { locale: "Spanish (default)", design: "Classic (default)", color: "Template default" };
@@ -234,8 +234,8 @@ function show(tab) {
   if (tab === "profile") {
     form.replaceChildren(tag("h2", "Personal details"), ...fields("name", "role", "specialty", "summary"),
       tag("h2", "Appearance"), pair("design", "color"), ...fields("locale"),
-      tag("h2", "Local files"), help("Use paths relative to profiles/local/. Leave the photo blank for initials."),
-      pair("photo", "calendar"), ...fields("description"));
+      tag("h2", "Local files"), help("Use paths relative to your profile. Leave the photo blank for initials."),
+      data.markdown ? fields("photo")[0] : pair("photo", "calendar"), ...fields("description"));
   } else if (tab === "sidebar") {
     form.replaceChildren(...fields("contacts", "highlights", "skills"), tag("h2", "Background"),
       ...fields("education", "school", "languages"));
@@ -263,7 +263,7 @@ function size() {
 
 async function start() {
   data = await request("/profile");
-  profile = JSON.parse(data.source);
+  profile = data.profile;
   for (const button of document.querySelectorAll("nav button")) button.onclick = () => show(button.dataset.tab);
   $("#mode").onclick = event => {
     const node = event.currentTarget;
@@ -276,5 +276,5 @@ async function start() {
 }
 start().catch(error => {
   notify(error);
-  statusLine.textContent = "Check profiles/local/cv.json";
+  statusLine.textContent = "Check your profile";
 });

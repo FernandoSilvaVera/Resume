@@ -1,6 +1,6 @@
 # Resume
 
-Build a static CV from JSON. [Live CV](https://cv.fernandosilvavera.com/) · [Compare designs](https://cv.fernandosilvavera.com/comparar.html) · [Template gallery](https://cv.fernandosilvavera.com/comparar.html?view=gallery)
+Build a static CV from [Markdown](docs/architecture/sources.md) or JSON. [Live CV](https://cv.fernandosilvavera.com/) · [Compare designs](https://cv.fernandosilvavera.com/comparar.html) · [Template gallery](https://cv.fernandosilvavera.com/comparar.html?view=gallery)
 
 With Node 22, run `npm run editor` and open [the local editor](http://127.0.0.1:8080/). [See the editor](docs/architecture/editor.md).
 
