@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
+const { validateActivity } = require("../core/activity");
 const { validate } = require("../core/profile");
 
 function verify(name, data, expected) {
@@ -22,7 +23,14 @@ function readComposition(dir, markdown) {
   verify("profile.json", bytes, source.profileSha256);
   const profile = JSON.parse(bytes);
   validate(profile);
-  return { profile, source };
+  let activity;
+  if (source.activitySha256 !== undefined) {
+    const daily = read("activity.json");
+    verify("activity.json", daily, source.activitySha256);
+    activity = JSON.parse(daily);
+    validateActivity(activity);
+  }
+  return { profile, source, activity };
 }
 
 module.exports = { readComposition };

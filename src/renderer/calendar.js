@@ -1,22 +1,11 @@
+const { validateActivity } = require("../core/activity");
 const spanishMonths = "Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic".split(" ");
 const day = 86400000;
 
 function calendar({ start, counts, levels, url }, link, locale = "es") {
   const en = locale === "en";
   const months = en ? "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ") : spanishMonths;
-  const first = Date.parse(start + "T00:00:00Z");
-  if (
-    !Number.isFinite(first) ||
-    new Date(first).getUTCDay() !== 0 ||
-    !Array.isArray(counts) ||
-    !counts.length ||
-    counts.length > 371 ||
-    !counts.every((n) => Number.isSafeInteger(n) && n >= 0)
-  ) {
-    throw new Error("Calendar must start on Sunday and include 1 to 371 daily counts.");
-  }
-  if (levels && (!/^[0-4]+$/.test(levels) || levels.length !== counts.length))
-    throw new Error("Invalid levels");
+  const first = validateActivity({ start, counts, levels, url });
   const peak = Math.max(1, ...counts);
   const last = new Date(first + day * (counts.length - 1));
   const date =
