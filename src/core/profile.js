@@ -39,6 +39,28 @@ function validate(value, rule = schema, path = "profile.json") {
       if (child !== undefined) validate(child, rule.properties[key], path + "." + key);
     }
   }
+  if (rule === schema) {
+    const sections = value.sections ?? [];
+    const studies = sections.filter(item => item.kind === "education");
+    if (studies.length > 1) fail("put all qualifications in one education section");
+    for (const [index, section] of sections.entries()) {
+      const field = "sections[" + index + "]";
+      if (section.kind !== "education" && section.placement === "sidebar")
+        fail(field + ".placement: only education supports the sidebar");
+      for (const [i, item] of section.items.entries()) {
+        const path = field + ".items[" + i + "]";
+        if (item.dates !== undefined && (item.start || item.end))
+          fail(path + ": use dates or separate start and end values");
+        if (item.institution && section.kind !== "education")
+          fail(path + ".institution: expected an education section");
+        if (section.kind === "education") {
+          for (const key of ["company", "logo", "initials", "sector", "achievements", "tech"]) {
+            if (item[key] !== undefined) fail(path + "." + key + ": unsupported education field");
+          }
+        }
+      }
+    }
+  }
   if (rule.items) {
     if (rule.uniqueItems && new Set(value).size !== value.length) fail("remove duplicate entries");
     value.forEach((v, i) => validate(v, rule.items, path + "[" + i + "]"));

@@ -28,18 +28,18 @@ function render(profile, { image, contributions, pdf = "", publicMarkdownUrl } =
     ...require("./labels.json")[locale],
     locale,
     stack: localizedLabel(sectionKinds.skills, locale),
-    education: localizedLabel(sectionKinds.education, locale),
     languages: localizedLabel(sectionKinds.languages, locale),
   };
   const markdown = markdownLink(publicMarkdownUrl, labels);
   const options = { ...labels, design, color, pdf };
+  const { sections, education } = content(profile.sections || [], image, labels);
   const page = template("profile.html", {
     ...options,
     alternate: markdown.alternate,
-    ...sidebar(profile, labels, markdown.contact),
+    ...sidebar(profile, labels, markdown.contact, education),
     ...header,
     calendar: contributions ? calendar(contributions, link, locale) : "",
-    sections: content(profile.sections || [], image, labels),
+    sections,
   });
   return {
     html: renderTechnologies(page, locale).replace(/[ \t]+$/gm, ""),

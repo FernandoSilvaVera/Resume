@@ -1,0 +1,31 @@
+.education .cap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.education .cap .icon {
+  color: inherit;
+  width: 20px;
+  height: 20px;
+}
+.institution,
+.qualification {
+  overflow-wrap: anywhere;
+}
+.qualification + .qualification {
+  margin-top: 14px;
+}
+.qualification b {
+  display: block;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.study-period {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+  font-size: var(--secondary);
+}
+.education .work h3 {
+  text-wrap: balance;
+}

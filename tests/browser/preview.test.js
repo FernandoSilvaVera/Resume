@@ -82,6 +82,12 @@ test("all CV variants, preview navigation and print ordering", async t => {
       await page.evaluate(() => document.fonts.ready);
       assert(await page.locator(".sheet").count() > 1);
       assert.equal(await page.locator("#perfil .featured-skills li").count(), 11, design);
+      if (["compacto", "tecnico"].includes(design)) {
+        const readable = await page.locator(".study-period").evaluate(date =>
+          getComputedStyle(date).color === getComputedStyle(date.parentElement).color
+        );
+        assert(readable, design + " study dates must inherit the sidebar foreground");
+      }
       const ids = () => page.locator("article").evaluateAll(items => items.map(el => el.id));
       const sequence = await ids();
       for (const width of [320, 390, 1240]) {

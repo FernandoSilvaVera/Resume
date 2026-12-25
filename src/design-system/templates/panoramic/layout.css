@@ -244,6 +244,14 @@ h2:after {
     color: var(--body);
     font-size: 11.6px;
 }
+.sidebar-details .qualification b {
+    font-size: 11.6px;
+    line-height: 1.35;
+}
+.sidebar-details .study-period {
+    font-size: 11px;
+    color: var(--soft);
+}
 .sidebar-details .muted {
     color: var(--soft);
 }
@@ -269,13 +277,13 @@ h2:after {
     width: 12px;
     height: 12px;
 }
-#education + .group {
+.sidebar-details .languages {
     display: flex;
     align-items: baseline;
     gap: 8px;
     font-size: 11.6px;
 }
-#education + .group .cap {
+.sidebar-details .languages .cap {
     margin: 0;
 }
 @media print {
@@ -428,10 +436,10 @@ h2:after {
     .skill-details {
         grid-area: 3/1/4/-1;
     }
-    #education {
+    .sidebar-details .education {
         grid-area: 1/2;
     }
-    #education + .group {
+    .sidebar-details .languages {
         grid-area: 2/1/3/-1;
     }
     .sidebar-details .skills > div {
@@ -547,7 +555,7 @@ h2:after {
 }
 [data-featured-skills] .sidebar-details:has(.skill-details) {
     grid-template-columns: 1fr 182px;
-    gap: 10px 12px;
+    gap: 6px 12px;
 }
 [data-featured-skills] .skill-details .skills > div {
     grid-template-columns: 110px 1fr;

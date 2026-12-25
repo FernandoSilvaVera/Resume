@@ -39,3 +39,27 @@ Both builds embed only referenced images. An optional `images/favicon.svg` overr
 Default to private. Only after explicit authorization, add `publicMarkdownUrl` to `source.json`. Use a public HTTPS link to the raw Markdown without credentials, query or fragment. Verify the unauthenticated response matches CV.md and review its entire contents, including material omitted from the visual CV. Omit the field for private sources.
 
 The first contact group and the HTML alternate link point to the same URL. Print uses a compact label. Repository hints alone never enable these links.
+
+## Education
+
+Keep all qualifications in one section. Use `placement: "sidebar"` for a compact group or `"main"` for the shared timeline at the chosen position in the section list. Main is the default. Keep the published anchor.
+
+```json
+{
+  "id": "education",
+  "kind": "education",
+  "placement": "sidebar",
+  "items": [
+    {
+      "title": "Web Application Development",
+      "institution": "Example College",
+      "start": "Sep 2018",
+      "end": "Jun 2020"
+    }
+  ]
+}
+```
+
+A title is required. Institution, dates, description, link (`url`) and entry ID are optional. Preserve date precision and omit unknown endpoints. Use `dates` only for an indivisible source label. Keep employment fields on work entries.
+
+Migration. Recompose local inputs from the biography. Replace the former top-level `education` and `school` strings with the section above and refresh the source record. Keep the original Markdown unchanged.

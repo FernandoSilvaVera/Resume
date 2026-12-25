@@ -46,7 +46,7 @@ function publishStyles(output) {
     id === "verde" ? css : css.replace(":root", ':root[data-color="' + id + '"]'));
   fs.writeFileSync(path.join(css, "colors.css"), styles.join("\n\n") + "\n");
   // Preserve the cascade and public font URLs when assembling the shared stylesheet.
-  const components = ["base", "sidebar", "identity", "experience", "calendar", "responsive"];
+  const components = ["base", "sidebar", "identity", "experience", "education", "calendar", "responsive"];
   fs.writeFileSync(path.join(css, "profile.css"),
     components.map(name => read("components/" + name + ".css")).join(""));
 }

@@ -128,12 +128,6 @@
         }
       }
     },
-    "education": {
-      "type": "string"
-    },
-    "school": {
-      "type": "string"
-    },
     "languages": {
       "type": "string"
     },
@@ -148,6 +142,7 @@
         ],
         "anyOf": [{ "required": ["kind"] }, { "required": ["title"] }],
         "properties": {
+          "placement": { "enum": ["sidebar", "main"] },
           "kind": { "type": "string" },
           "id": {
             "type": "string",
@@ -177,6 +172,9 @@
                   "type": "string",
                   "pattern": "^[a-z][a-z0-9-]*$"
                 },
+                "institution": { "type": "string", "pattern": "\\S" },
+                "start": { "type": "string", "pattern": "\\S" },
+                "end": { "type": "string", "pattern": "\\S" },
                 "company": {
                   "type": "string"
                 },

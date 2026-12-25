@@ -77,7 +77,9 @@ function buildLongProfile(root, counts, metadata) {
   const work = profile.sections[0];
   work.items[0].tech.push("git");
   work.items = ids.map((id, i) => ({ ...work.items[0], id, title: "Test entry " + i }));
-  profile.sections = [work, profile.sections[2]];
+  const education = profile.sections.find(section => section.kind === "education");
+  education.placement = "sidebar";
+  profile.sections = [work, profile.sections[2], education];
   const prose = work.items.map(item => item.title + "\n" + item.description).join("\n\n");
   fs.writeFileSync(path.join(dir, "CV.md"), "# Alex Rivera\n\n" + prose);
   compose(root, dir, profile, counts && { start: "2025-01-05", counts }, metadata);
