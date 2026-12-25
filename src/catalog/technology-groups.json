@@ -1,0 +1,17 @@
+{
+  "ai-agents": { "label": "Agentes de IA", "labelEn": "AI agents" },
+  "orchestration": { "label": "Orquestación", "labelEn": "Orchestration" },
+  "generative-ai": { "label": "IA generativa", "labelEn": "Generative AI" },
+  "languages": { "label": "Lenguajes", "labelEn": "Languages" },
+  "backend": { "label": "Backend y APIs", "labelEn": "Backend and APIs" },
+  "frontend": { "label": "Frontend", "labelEn": "Frontend" },
+  "mobile": { "label": "Mobile", "labelEn": "Mobile" },
+  "data": { "label": "Datos y caché", "labelEn": "Data and caching" },
+  "cloud": { "label": "Cloud", "labelEn": "Cloud" },
+  "devops": { "label": "DevOps", "labelEn": "DevOps" },
+  "testing": { "label": "Testing", "labelEn": "Testing" },
+  "security": { "label": "Seguridad", "labelEn": "Security" },
+  "architecture": { "label": "Arquitectura", "labelEn": "Architecture" },
+  "observability": { "label": "Observabilidad", "labelEn": "Observability" },
+  "tools": { "label": "Herramientas", "labelEn": "Tools" }
+}

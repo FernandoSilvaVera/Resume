@@ -106,10 +106,11 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "label",
           "tech"
         ],
+        "anyOf": [{ "required": ["group"] }, { "required": ["label"] }],
         "properties": {
+          "group": { "type": "string" },
           "label": {
             "type": "string",
             "pattern": "\\S"

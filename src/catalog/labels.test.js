@@ -86,3 +86,17 @@ test("Reject external colors and invalid paths", () => {
     Object.assign(layer, original);
   }
 });
+
+test("Technology hints reference known groups and unambiguous names", () => {
+  const groups = require("./technology-groups.json");
+  const names = new Map();
+  for (const [id, item] of Object.entries(catalog)) {
+    assert.ok(item.groups.length, id);
+    for (const group of item.groups) assert.ok(Object.hasOwn(groups, group), id + ": " + group);
+    for (const name of [id, item.label, item.labelEn, ...(item.aliases ?? [])].filter(Boolean)) {
+      const key = name.trim().toLowerCase();
+      assert.ok(key && (!names.has(key) || names.get(key) === id), name);
+      names.set(key, id);
+    }
+  }
+});

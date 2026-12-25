@@ -9,6 +9,7 @@ for (const group of [fields.contacts.items.properties, fields.highlights.items.p
   group.icon.enum = Object.keys(require("../catalog/icons.json"));
 }
 section.kind.enum = Object.keys(require("../catalog/sections.json"));
+fields.skills.items.properties.group.enum = Object.keys(require("../catalog/technology-groups.json"));
 entry.sector.enum = Object.keys(require("../catalog/sectors.json"));
 entry.tech.items.enum = fields.skills.items.properties.tech.items.enum =
   Object.keys(require("../catalog/technologies.json"));
