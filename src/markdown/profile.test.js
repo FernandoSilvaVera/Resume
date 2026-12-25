@@ -13,7 +13,7 @@ test("the Markdown example matches the JSON example", () => {
 });
 
 test("one document preserves activity, achievements, custom sections and literal prose", () => {
-  const profile = { name: "Alex", role: "Designer", summary: "# Hello\n\n- example", sections: [
+  const profile = { name: "Alex", role: "Designer", description: "Line 1\nLine 2", summary: "# Hello\n\n- example", sections: [
     { id: "events", title: "Events", items: [{ title: "Talk", achievements: "A & B\n<C>" }] },
   ] };
   const activity = { start: "2025-01-05", counts: [1, 0] };

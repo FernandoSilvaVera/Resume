@@ -43,6 +43,6 @@ I built a booking system.
 | `## Section` | Extra section with a unique id and title. Repeat for more sections. |
 | `## Contributions` | One fenced JSON block with a Sunday start, counts and optional levels and URL |
 
-Only name and role are required. Keep fields on single lines as `- key: value`. Use the shared [catalog](catalog.md) keys. Entry fields are `id`, `company`, `logo`, `initials`, `sector`, `dates`, `tech` and `url`. Free text is the description. End an entry with optional `#### Achievements` and one bullet per achievement.
+Only name and role are required. Keep fields on single lines as `- key: value`. For a multiline field, use a JSON-quoted string with `\n` escapes. Use the shared [catalog](catalog.md) keys. Entry fields are `id`, `company`, `logo`, `initials`, `sector`, `dates`, `tech` and `url`. Free text is the description. End an entry with optional `#### Achievements` and one bullet per achievement.
 
 This is a restricted Markdown dialect. Prefix literal headings or bullets in prose with a backslash. Unsupported sections and fields fail validation. Presentation uses the existing profile schema and escapes text. The writer normalizes spacing and field order.

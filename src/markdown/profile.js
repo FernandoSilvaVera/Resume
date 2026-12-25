@@ -89,7 +89,10 @@ function parseMarkdown(source) {
       if (!match || !fields.includes(match[1])) fail("invalid field");
       const [, key, value = ""] = match;
       if (Object.hasOwn(record, key)) fail("duplicate " + key);
-      record[key] = key === "tech" ? (value ? value.split(/,\s*/) : []) : value;
+      if (value.startsWith('"')) {
+        try { record[key] = JSON.parse(value); } catch { fail("invalid quoted field"); }
+        if (typeof record[key] !== "string") fail("expected text");
+      } else record[key] = key === "tech" ? (value ? value.split(/,\s*/) : []) : value;
     } else if (prose && !line.startsWith("#")) {
       const value = line.replace(/^\\(?=[#\\-])/, "");
       record[prose] = record[prose] ? record[prose] + "\n" + value : value;
@@ -107,7 +110,10 @@ function toMarkdown(profile, activity) {
   function write(row, keys) {
     for (const key of keys) {
       const value = row[key];
-      if (value !== undefined) lines.push(("- " + key + ": " + (key === "tech" ? value.join(", ") : value)).trimEnd());
+      if (value === undefined) continue;
+      const text = key === "tech" ? value.join(", ") : value;
+      const encoded = /^"|[\r\n]|\s$/.test(text) ? JSON.stringify(text) : text;
+      lines.push(("- " + key + ": " + encoded).trimEnd());
     }
   }
   function body(text) {
