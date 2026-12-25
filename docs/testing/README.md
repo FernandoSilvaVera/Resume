@@ -32,6 +32,8 @@ Node 22 runs unit and integration tests without an install. For browser and PDF 
 - **PDF** tests synthetic calendar geometry and opens every generated download from a long fictional profile. It checks A4 dimensions, blank pages, entry order, a single school and study period, the project link and one-day annotation.
 - **Visual review** covers typography, contrast, keyboard focus and clipping. Attach matching before and after captures to the PR. Historical screenshots are review evidence rather than executable assertions.
 
+[Discovery checks](../../tests/integration/discovery.test.js) cover publication consent, stale copies, overlapping paths and managed Apache settings. Release checks compare the biography bytes, directory and PDF source with the selected inputs. Follow the [live probes](../architecture/agent-discovery.md#release-probes) for network behavior.
+
 ## Adding coverage
 
 Keep fast tests beside the implementation. Name Node tests `*.test.js` and Python geometry tests `test_*.py`. Use an isolated workspace for filesystem effects. Start with a failing case and verify the fix against the same input.
