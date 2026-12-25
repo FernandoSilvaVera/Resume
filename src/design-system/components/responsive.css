@@ -1,0 +1,244 @@
+/* Apply the narrow layout after measuring A4 breaks. */
+@media screen {
+  main:not(.measuring) {
+    container: cv / inline-size;
+  }
+}
+@media screen and (max-width: 830px) {
+  main {
+    max-width: 620px;
+    margin: auto;
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+}
+@container cv (max-width: 830px) {
+  .day-controls:not([hidden]) {
+    position: static;
+  }
+  .sheet + .sheet .pic {
+    grid-column: 1/-1;
+    padding: 16px;
+  }
+  .timeline article {
+    line-height: 1.5;
+  }
+  .timeline article ~ article {
+    margin-top: 15px;
+    padding-top: 15px;
+  }
+  .work h3 {
+    font-size: var(--title);
+    margin-bottom: 5px;
+  }
+  .tools {
+    margin-top: 7px;
+  }
+  h2 {
+    margin-bottom: 14px;
+  }
+  .skills .tools {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+  .skills .tools li {
+    color: var(--body);
+    font-size: 13px;
+  }
+  .skills svg {
+    background: none;
+    box-shadow: none;
+  }
+  .sidebar-details {
+    display: contents;
+  }
+  .sheet {
+    margin-bottom: 16px;
+  }
+  .columns {
+    display: grid;
+    min-height: auto;
+    align-items: stretch;
+    background: none;
+    grid-template-columns: 106px minmax(0, 1fr);
+  }
+  aside,
+  .right {
+    display: contents;
+  }
+  .pic {
+    grid-area: 1/1;
+    margin: 0;
+    width: auto;
+    height: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 0;
+    background: var(--surface);
+    padding-left: 16px;
+  }
+  .pic img {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+  }
+  header {
+    grid-area: 1/2;
+    color: white;
+    background: var(--surface);
+    padding: 26px 14px;
+  }
+  .name {
+    font-size: clamp(19px, 6vw, 30px);
+  }
+  .name span,
+  .role {
+    color: var(--light);
+  }
+  .role {
+    font-size: 14px;
+  }
+  .role em {
+    display: inline-block;
+  }
+  .group,
+  .bio,
+  .right section {
+    grid-column: 1/-1;
+  }
+  .group {
+    background: var(--tint);
+    color: var(--ink);
+    padding: 18px 22px;
+    order: 5;
+  }
+  .group:not(.contacts, .distinction) .cap {
+    color: var(--accent);
+  }
+  .group:not(.distinction) p {
+    color: var(--body);
+  }
+  .group + .group {
+    margin: 0;
+    border-color: var(--line);
+  }
+  .distinction,
+  .contacts {
+    order: 0;
+    background: var(--surface);
+    color: white;
+  }
+  .group + .distinction {
+    border-color: #ffffff30;
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .distinction .cap {
+    margin: 0;
+  }
+  .distinction .cert {
+    width: 53%;
+    min-height: 36px;
+  }
+  .contacts {
+    padding: 0 22px 18px;
+  }
+  .contacts .cap {
+    display: none;
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+  .contact > * {
+    gap: 6px;
+    min-height: 26px;
+  }
+  .contact > * + * {
+    margin: 0;
+  }
+  .bio {
+    order: 1;
+    margin: 22px 22px 0;
+    font-size: var(--title);
+  }
+  .contributions {
+    grid-column: 1/-1;
+    order: 2;
+    margin: 18px 22px 0;
+  }
+  .calendar {
+    padding: 9px 7px;
+  }
+  .calendar-footer {
+    margin-left: 0;
+    font-size: 10px;
+  }
+  .right section {
+    order: 3;
+    margin: 26px 22px 0;
+  }
+  .right section:last-of-type {
+    margin-bottom: 26px;
+  }
+  article p {
+    font-size: 14px;
+  }
+}
+@container cv (max-width: 510px) {
+  .role em {
+    display: block;
+  }
+  .role em span {
+    display: none;
+  }
+}
+@container cv (max-width: 530px) {
+  .timeline article {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .employer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1px 8px;
+  }
+  .sector,
+  .dates {
+    margin: 0;
+  }
+  .dates {
+    flex-basis: 100%;
+  }
+}
+@container cv (max-width: 380px) {
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 8px;
+  }
+  .contact [href^="mailto:"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .contact [href^="tel:"] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+.pic .initials {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  background: var(--panel);
+  font-size: 32px;
+  font-weight: 650;
+}
+.sidebar-details:empty { display: none; }
+@container cv (max-width: 830px) {
+  .pic .initials { width: 60px; height: 60px; border-radius: 50%; font-size: 22px; }
+}

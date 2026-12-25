@@ -1,0 +1,23 @@
+/* {"id": "azul", "order": 2, "title": {"en": "Blue", "es": "Azul"}} */
+:root {
+  --ink: #101933;
+  --surface: #153ec8;
+  --accent: #1944dc;
+  --tint: #edf2ff;
+  --light: #dae6ff;
+  --line: #d7dfef;
+  --soft: #526282;
+  --body: #34425c;
+  --muted: #f0f3ff;
+  --muted2: #d9e4ff;
+  --canvas: #e8ecf4;
+  --paper: #ffffff;
+  --panel: #eff3fe;
+  --edge: #9fb6ff;
+  --highlight: #78a2ff;
+  --scale0: #edf1fc;
+  --scale1: #c4d9ff;
+  --scale2: #80affc;
+  --scale3: #396ae2;
+  --scale4: #133aa6;
+}

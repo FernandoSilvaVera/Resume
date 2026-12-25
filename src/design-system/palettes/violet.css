@@ -1,0 +1,23 @@
+/* {"id": "violeta", "order": 3, "title": {"en": "Violet", "es": "Violeta"}} */
+:root {
+  --ink: #221c31;
+  --surface: #251d34;
+  --accent: #654597;
+  --tint: #f2effa;
+  --light: #e7d6ff;
+  --line: #e7e2ee;
+  --soft: #665f73;
+  --body: #423d4e;
+  --muted: #faf8ff;
+  --muted2: #dac4ff;
+  --canvas: #eeeaf2;
+  --paper: #ffffff;
+  --panel: #f4f0fa;
+  --edge: #d7c6f0;
+  --highlight: #c3a2fe;
+  --scale0: #ede9f4;
+  --scale1: #d8c8ef;
+  --scale2: #b492df;
+  --scale3: #8760bd;
+  --scale4: #513576;
+}

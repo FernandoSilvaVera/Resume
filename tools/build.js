@@ -36,13 +36,9 @@ function readData(folder, file) {
 const resources = {
   "src/web/preview/preview.js": "assets/js/preview.js",
   "src/design-system/preview.min.css": "assets/css/preview.css",
-  "src/design-system/tokens.css": "assets/css/tokens.css",
-  "src/design-system/print.css": "assets/css/print.css",
-  "src/design-system/profile.css": "assets/css/profile.css",
-  "src/design-system/colors.css": "assets/css/colors.css",
-  "src/design-system/designs": "assets/css/designs",
+  "src/design-system/tokens/tokens.css": "assets/css/tokens.css",
+  "src/design-system/print/print.css": "assets/css/print.css",
   "src/design-system/fonts": "assets/fonts",
-  "src/core/appearance.js": "assets/js/appearance.js",
   "src/web/resume/contributions.js": "assets/js/contributions.js",
   "src/web/resume/pagination.js": "assets/js/pagination.js",
 };
@@ -115,6 +111,7 @@ function build(owner = false, checkOnly = false) {
   for (const [source, target] of Object.entries(resources)) {
     fs.cpSync(path.join(root, source), path.join(output, target), { recursive: true });
   }
+  require("../src/design-system/library").publishStyles(output);
   fs.writeFileSync(path.join(output, "index.html"), page.html);
   fs.writeFileSync(path.join(output, "comparar.html"), page.comparator);
   console.log("Generated " + path.relative(root, output) + "/index.html");

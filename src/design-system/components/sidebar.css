@@ -1,0 +1,81 @@
+aside {
+  background: var(--surface);
+  color: white;
+  padding: var(--photo-top) 21px 28px;
+}
+.pic {
+  overflow: hidden;
+  background: #e6efdf;
+  border-radius: 50%;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  margin: 0 auto var(--photo-gap);
+}
+.pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cap {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+aside .cap,
+aside .icon {
+  color: var(--light);
+}
+aside p {
+  color: var(--muted);
+}
+.group + .group,
+.group + .sidebar-details {
+  border-top: 1px solid #ffffff30;
+  margin-top: 22px;
+  padding-top: 22px;
+}
+.contact > *,
+.cert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.contact > * + * {
+  margin-top: 10px;
+}
+.contact .icon {
+  width: 16px;
+  height: 16px;
+}
+.distinction + .distinction {
+  margin-top: 20px;
+  padding-top: 0;
+  border-top: 0;
+}
+.distinction .cap {
+  margin-bottom: 4px;
+}
+.cert .icon {
+  width: 22px;
+  height: 22px;
+}
+.cert b {
+  font-size: var(--title);
+  letter-spacing: -0.02em;
+}
+.cert p,
+aside .muted {
+  color: var(--muted2);
+  font-size: var(--secondary);
+}
+.skills > div + div {
+  margin-top: 16px;
+}
+.muted {
+  margin-top: 2px;
+}

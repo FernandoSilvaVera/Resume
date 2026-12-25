@@ -2,21 +2,28 @@
 
 ```mermaid
 flowchart LR
-  Tokens --> Layout
-  Palette --> Layout
-  Layout --> Print
-  Palette --> Preview
-  Tailwind --> Preview
+  A[Templates] --> C[Library]
+  B[Palettes] --> C
+  C --> D[Editor schema]
+  C --> E[Web and PDF]
+  F[Shared components] --> E
 ```
 
 | Source | Responsibility |
 | --- | --- |
-| [Tokens](../../src/design-system/tokens.css) | A4 geometry, spacing and type scale |
-| [Colors](../../src/design-system/colors.css) | Semantic colors and calendar levels |
-| [Profile](../../src/design-system/profile.css) | Shared components, typography and responsive layout |
-| [Designs](../../src/design-system/designs/) | Layout overrides |
-| [Print](../../src/design-system/print.css) | Paper size, page boundaries and hidden controls |
-| [Preview](tailwind.md) | Compiled Tailwind controls |
+| [Tokens](../../src/design-system/tokens/) | A4 geometry, spacing and type scale |
+| [Components](../../src/design-system/components/) | Shared typography, sidebar, content and responsive rules |
+| [Templates](../../src/design-system/templates/) | One folder per layout |
+| [Palettes](../../src/design-system/palettes/) | One stylesheet per color |
+| [Print](../../src/design-system/print/) | Paper size and page boundaries |
+| [Preview](tailwind.md) | Tailwind controls |
 | [Icons](../architecture/catalog.md) | Brand artwork and sector symbols |
 
-Define each new palette in the [registry](../../src/core/appearance.js), colors stylesheet and editor schema. Keep stable URL keys. For a layout, add its stylesheet under designs, the registry entry and the schema key. Check both locales and the default PDF fallback.
+## Extend the library
+
+1. Copy a [template folder](../../src/design-system/templates/technical/). Give `template.json` a unique lowercase `id`, translated titles and a default color. Edit `layout.css`. Classic inherits the shared components.
+2. For a new color, copy a [palette](../../src/design-system/palettes/blue.css). Change the JSON header and the variables under `:root`. The build scopes these variables to the ID.
+3. Run `npm run build`. [Discovery](../../src/design-system/library.js) updates the browser options, editor suggestions and PDF matrix. No manual registration is needed.
+4. Check both locales and print a multi-page profile. Keep the existing IDs stable for bookmarks and downloads. Use `order` for sorting.
+
+The [resolver](../../src/core/appearance.js) accepts `?design=tecnico&color=azul`. A color override is independent of the layout. Generated CSS keeps its public paths so font references work on local files and HTTP.
