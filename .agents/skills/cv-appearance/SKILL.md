@@ -1,6 +1,8 @@
 ---
 name: cv-appearance
-description: Adjust a Resume layout, palette or preview control when visual changes affect shared components.
+description: Recommend, compare or change existing CV designs and colors, or maintain Resume layout and preview controls.
 ---
 
-Consult [architecture](../../../docs/architecture/README.md). Check the shared appearance registry before adding options. Compare the same fictional profile with one parameter changed at a time. Verify defaults, invalid values and the preview link. If measurements change, also check page breaks.
+For a profile, use the [gallery](../../../docs/development/setup.md) with the same saved CV. Compare requested variants via `?design=…&color=…`. Assess readability, mobile overflow and print breaks. Explain tradeoffs. Save selected keys in CV.md only when requested.
+
+For a new template or palette, follow the [design system](../../../docs/design-system/README.md). Check the shared appearance registry, invalid values, defaults and preview URLs. Use one fictional profile for matched PR captures.

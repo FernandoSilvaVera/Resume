@@ -1,6 +1,10 @@
 ---
 name: cv-pdf
-description: Diagnose blank pages, split CV entries, incorrect PDF downloads or calendar annotations in Resume.
+description: Generate or inspect a local CV PDF, diagnose split entries, missing downloads, blank pages or calendar annotations.
 ---
 
-Reproduce with a fictional multi-page profile. Compare the article sequence after fonts load and before print. Inspect page geometry, continuation headings and print rules. For mismatched downloads check the registry and file path first. Check links and first and last day hints in a compatible reader. Follow [print checks](../../../docs/testing/README.md).
+Confirm the [active source](../../../docs/architecture/sources.md) across commands. A previous single-command `--profile` does not persist. Use a local folder through `RESUME_LOCAL_PATH` for the entire run. Check [prerequisites](../../../docs/development/setup.md).
+
+Run `npm run cv:validate` and `npm run pdf`. Inspect the chosen download in `public/cv/`. Use `npm run serve` to preview it. A later regular build clears local downloads.
+
+Check identity, A4 dimensions, page breaks, entry order and links. Inspect the first and last day hints when activity is present. For renderer changes use [fictional print fixtures](../../../docs/testing/README.md). See [cv-publish](../cv-publish/SKILL.md) for releases.

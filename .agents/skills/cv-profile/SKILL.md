@@ -1,8 +1,10 @@
 ---
 name: cv-profile
-description: Edit a Resume profile, its experience entries, catalog keys or calendar when the requested change concerns CV content.
+description: Update confirmed facts, work history, projects, images, skills or contributions in an existing CV.md. Use cv-create for an initial import.
 ---
 
-Read [CV.md syntax](../../../docs/architecture/markdown.md) and [source selection](../../../docs/architecture/sources.md). For a new CV, copy [the blank template](../../../profiles/template/) to a new directory. Include `.gitignore` and connect the profile in the engine's ignored `.env`. Edit the existing CV document in its own repository.
+Identify the [selected profile](../../../docs/architecture/sources.md) and read its local instructions. For an edit, verify the local document belongs to the intended person. A public snapshot is read-only.
 
-Identify whether the target is local, fictional or the published reference. Preserve anchors and confirmed facts. Check technology aliases and sector keys against their catalogs. Activity starts on Sunday and optional levels match the day count. Run [profile checks](../../../docs/testing/README.md) and check affected links.
+Edit the smallest relevant part of [CV.md](../../../docs/architecture/markdown.md) directly. Preserve the language, anchors, unrequested entries, dates and links. Match [catalog keys](../../../docs/architecture/catalog.md). Use confirmed daily counts only. Sunday starts the calendar and levels match the counts.
+
+Run `npm run cv:validate` and `npm run build` with the same source. Check the diff, changed links and page breaks. Keep backups private. Static downloads need [regeneration](../cv-pdf/SKILL.md) after changes.
