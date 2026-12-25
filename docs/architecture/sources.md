@@ -9,6 +9,8 @@ flowchart LR
   C --> D[Website and PDFs]
 ```
 
+[Validation](../../src/core/profile.js) checks fields against the schema and current catalog keys. Run `npm run cv:validate` to check a profile without writing output.
+
 ## Configuration
 
 | Setting | Consumer | Purpose |

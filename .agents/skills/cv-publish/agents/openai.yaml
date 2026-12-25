@@ -1,0 +1,4 @@
+interface:
+  display_name: "Publish a CV"
+  short_description: "Verify and publish a reviewed CV release"
+  default_prompt: "Use $cv-publish to verify and publish a reviewed CV release."

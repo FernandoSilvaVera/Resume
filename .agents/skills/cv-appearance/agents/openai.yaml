@@ -1,4 +1,4 @@
 interface:
   display_name: "Change the design"
   short_description: "Adjust CV layouts, palettes and preview"
-  default_prompt: "Use $cv-appearance to adjust cv layouts, palettes and preview."
+  default_prompt: "Use $cv-appearance to adjust CV layouts, palettes and preview."
