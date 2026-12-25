@@ -45,12 +45,15 @@ aside p {
   gap: 9px;
   overflow-wrap: anywhere;
 }
+.contact {
+  font-size: var(--contact-size, inherit);
+}
 .contact > * + * {
-  margin-top: 10px;
+  margin-top: var(--contact-gap, 10px);
 }
 .contact .icon {
-  width: 16px;
-  height: 16px;
+  width: var(--contact-icon, 16px);
+  height: var(--contact-icon, 16px);
 }
 .distinction + .distinction {
   margin-top: 20px;
@@ -90,21 +93,4 @@ aside .muted {
 }
 .agent-print {
   display: none;
-}
-[data-featured-skills] .skills > div + div {
-  margin-top: 16px;
-}
-[data-featured-skills] .skills .tools {
-  column-gap: 3px;
-  margin-top: 6px;
-}
-[data-featured-skills] .skills .tools li {
-  font-size: 11px;
-  gap: 4px;
-  white-space: normal;
-  overflow-wrap: break-word;
-}
-[data-featured-skills] .skills .tools svg {
-  width: 12px;
-  height: 12px;
 }

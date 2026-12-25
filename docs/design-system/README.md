@@ -29,3 +29,16 @@ flowchart LR
 The [resolver](../../src/core/appearance.js) accepts `?design=tecnico&color=azul`. A color override is independent of the layout. Generated CSS keeps its public paths so font references work on local files and HTTP.
 
 [View the gallery with fictional data](gallery.png)
+
+## Template modules
+
+Keep the base geometry in `layout.css`. The [library](../../src/design-system/library.js) appends optional files in cascade order. Add only the modules a design needs.
+
+| Module | Scope |
+| --- | --- |
+| `content.css` | Main column, entries and typography |
+| `responsive.css` | Narrow containers |
+| `continuation.css` | Later sheets and their narrow rules |
+| `featured.css` | Adjustments for featured skills |
+
+Keep reusable rules in the shared components. All modules ship in one versioned file per design.

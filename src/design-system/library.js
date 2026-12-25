@@ -27,7 +27,13 @@ const palettes = files("palettes").filter(f => f.isFile() && f.name.endsWith(".c
 const colorTitles = register(palettes, palette => palette.title);
 const templates = files("templates").filter(f => f.isDirectory()).map(dir => {
   const folder = "templates/" + dir.name;
-  return { ...JSON.parse(read(folder + "/template.json")), layout: read(folder + "/layout.css") };
+  // Preserve the template cascade in a single cacheable stylesheet.
+  const layout = [read(folder + "/layout.css")];
+  for (const part of ["content", "responsive", "continuation", "featured"]) {
+    const file = folder + "/" + part + ".css";
+    if (fs.existsSync(path.join(__dirname, file))) layout.push(read(file));
+  }
+  return { ...JSON.parse(read(folder + "/template.json")), layout: layout.join("\n") };
 });
 const designs = register(templates, ({ id, title, color, header }) => {
   if (!Object.hasOwn(colorTitles, color)) throw new Error("Unknown palette for " + id);
@@ -46,7 +52,7 @@ function publishStyles(output) {
     id === "verde" ? css : css.replace(":root", ':root[data-color="' + id + '"]'));
   fs.writeFileSync(path.join(css, "colors.css"), styles.join("\n\n") + "\n");
   // Preserve the cascade and public font URLs when assembling the shared stylesheet.
-  const components = ["base", "sidebar", "identity", "experience", "education", "calendar", "responsive"];
+  const components = ["base", "sidebar", "identity", "experience", "skills", "education", "calendar", "responsive"];
   fs.writeFileSync(path.join(css, "profile.css"),
     components.map(name => read("components/" + name + ".css")).join(""));
 }
