@@ -65,7 +65,18 @@ function build(owner = false) {
   const page = render(profile, { image, contributions, pdf: owner ? profile.pdf : "" });
   fs.mkdirSync(output, { recursive: true });
   if (owner) {
-    fs.cpSync(path.join(folder, "static"), site, { recursive: true });
+    // Only seed generated downloads on first build. Keep subsequent PDF renders.
+    const downloads = new Set();
+    for (const design of Object.keys(designs)) {
+      for (const color of colors) {
+        const { pdf } = resolve({ design, color }, { pdf: profile.pdf });
+        downloads.add(path.join(site, pdf));
+      }
+    }
+    fs.cpSync(path.join(folder, "static"), site, {
+      recursive: true,
+      filter: (_, dest) => !downloads.has(dest) || !fs.existsSync(dest),
+    });
   } else {
     // Remove stale local downloads before publishing another profile.
     for (const design of Object.keys(designs)) {
