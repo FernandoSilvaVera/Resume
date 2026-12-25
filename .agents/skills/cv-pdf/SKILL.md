@@ -7,4 +7,4 @@ Confirm the [active source](../../../docs/architecture/sources.md) across comman
 
 Run `npm run cv:validate` and `npm run pdf`. Inspect the chosen download in `public/cv/`. Use `npm run serve` to preview it. A later regular build clears local downloads.
 
-Check identity, A4 dimensions, page breaks, entry order and links. Inspect the first and last day hints when activity is present. For renderer changes use [fictional print fixtures](../../../docs/testing/README.md). See [cv-publish](../cv-publish/SKILL.md) for releases.
+Check identity, A4 dimensions, entry order and links. Compare page count and breaks with the web preview. Flag clipped text, orphan headings, blank pages or a page added by a single short item. Use the [editorial guidelines](../cv-compose/references/editorial.md) to assess whether the extra space is justified. Inspect the first and last day hints when activity is present. For renderer changes use [fictional print fixtures](../../../docs/testing/README.md). See [cv-publish](../cv-publish/SKILL.md) for releases.
