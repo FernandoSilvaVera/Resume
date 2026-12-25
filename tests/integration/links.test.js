@@ -8,6 +8,7 @@ test("local documentation and skill links resolve", () => {
   const files = ["AGENTS.md", "README.md"];
   for (const dir of ["docs", ".agents", "src", "tools", "tests"]) {
     for (const file of fs.readdirSync(path.join(root, dir), {recursive: true})) {
+      if (dir === ".agents" && file === "preferences.local.md") continue;
       if (file.endsWith(".md")) files.push(path.join(dir, file));
     }
   }
