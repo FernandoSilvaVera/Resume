@@ -16,3 +16,5 @@ Use `npm run pdf` for local downloads and `npm run serve` to inspect them. Check
 ## Local verification
 
 Install development dependencies with `npm ci` and Chromium with `npx playwright install chromium` or set `CHROME_PATH`. Run `npm run verify` for changes spanning multiple modules. Use `npm run test:integration` for links, repeated site builds and isolated export, or `npm run test:browser` for the preview and print order. Browser checks use a disposable profile on an ephemeral loopback port.
+
+For calendar geometry, run `python3 tests/calendar.py` with PyMuPDF installed. It exercises short grids, a full year and missing cells.
