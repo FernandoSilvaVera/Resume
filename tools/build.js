@@ -12,7 +12,7 @@ function writeSchema() {
   fs.writeFileSync(path.join(local, "schema.json"), JSON.stringify(schema, null, 2) + "\n");
 }
 
-function init() {
+function init(quiet = false) {
   fs.mkdirSync(local, { recursive: true });
   const file = path.join(local, "cv.json");
   if (!fs.existsSync(file)) {
@@ -22,7 +22,7 @@ function init() {
     fs.copyFileSync(example, file, fs.constants.COPYFILE_EXCL);
   }
   writeSchema();
-  console.log("Edit " + path.relative(root, file) + " then run npm run build");
+  if (!quiet) console.log("Edit " + path.relative(root, file) + " then run npm run build");
 }
 
 function readData(folder, file) {
@@ -51,14 +51,7 @@ function parse(folder, file) {
   }
 }
 
-function build(owner = false, checkOnly = false) {
-  const profilePath = owner ? path.join(root, "profiles", require("../package.json").siteProfile)
-    : path.join(local, "cv.json");
-  const folder = path.dirname(profilePath);
-  const output = owner ? site : path.join(root, "public");
-  const file = path.basename(profilePath);
-  if (!owner && !fs.existsSync(path.join(folder, file))) init();
-  const profile = parse(folder, file);
+function renderProfile(profile, folder = local, owner = false, pdf = "") {
   require("../src/core/profile").validate(profile);
   const contributions = profile.calendar ? parse(folder, profile.calendar) : null;
   const image = (file) => {
@@ -78,15 +71,38 @@ function build(owner = false, checkOnly = false) {
     }
     return "data:image/" + type + ";base64," + readData(folder, file).toString("base64");
   };
+  return render(profile, { image, contributions, pdf });
+}
+
+function publishAssets(output = path.join(root, "public")) {
+  for (const [source, target] of Object.entries(resources)) {
+    fs.cpSync(path.join(root, source), path.join(output, target), { recursive: true });
+  }
+  require("../src/design-system/library").publishStyles(output);
+}
+
+function downloadFiles(output, filename = "CV.pdf") {
   const downloads = new Set();
   for (const design of Object.keys(designs)) {
     for (const color of colors) {
-      const { pdf } = resolve({ design, color }, { pdf: owner ? profile.pdf : "CV.pdf" });
+      const { pdf } = resolve({ design, color }, { pdf: filename });
       downloads.add(path.join(output, pdf));
     }
   }
+  return downloads;
+}
+
+function build(owner = false, checkOnly = false) {
+  const profilePath = owner ? path.join(root, "profiles", require("../package.json").siteProfile)
+    : path.join(local, "cv.json");
+  const folder = path.dirname(profilePath);
+  const output = owner ? site : path.join(root, "public");
+  const file = path.basename(profilePath);
+  if (!owner && !fs.existsSync(path.join(folder, file))) init();
+  const profile = parse(folder, file);
+  const downloads = downloadFiles(output, owner ? profile.pdf : "CV.pdf");
   const available = owner && [...downloads].every(file => fs.existsSync(file));
-  const page = render(profile, { image, contributions, pdf: available ? profile.pdf : "" });
+  const page = renderProfile(profile, folder, owner, available ? profile.pdf : "");
   if (!owner) writeSchema();
   if (checkOnly) return console.log("Profile validated.");
   fs.mkdirSync(output, { recursive: true });
@@ -108,10 +124,7 @@ function build(owner = false, checkOnly = false) {
     for (const file of downloads) fs.rmSync(file, { force: true });
     fs.writeFileSync(path.join(output, "favicon.svg"), page.favicon);
   }
-  for (const [source, target] of Object.entries(resources)) {
-    fs.cpSync(path.join(root, source), path.join(output, target), { recursive: true });
-  }
-  require("../src/design-system/library").publishStyles(output);
+  publishAssets(output);
   fs.writeFileSync(path.join(output, "index.html"), page.html);
   fs.writeFileSync(path.join(output, "comparar.html"), page.comparator);
   console.log("Generated " + path.relative(root, output) + "/index.html");
@@ -126,4 +139,4 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { resources, build };
+module.exports = { resources, build, renderProfile, local, readData, init, publishAssets, downloadFiles };

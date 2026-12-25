@@ -1,6 +1,7 @@
 # Project guide
 
 - [Architecture and data flow](architecture/README.md)
+- [Local editor](architecture/editor.md)
 - [Setup and publishing](development/setup.md)
 - [Branches, commits and reviews](development/workflow.md)
 - [Test architecture](testing/README.md)

@@ -11,21 +11,28 @@ const types = {
   ".woff2": "font/woff2",
   ".pdf": "application/pdf",
 };
-const port = Number(process.env.PORT || 8080);
-const server = http
-  .createServer((req, res) => {
-    try {
-      const url = new URL(req.url, "http://127.0.0.1");
-      const file = fs.realpathSync(
-        path.join(root, decodeURIComponent(url.pathname === "/" ? "index.html" : url.pathname)),
-      );
-      const mime = types[path.extname(file)];
-      if (!file.startsWith(root + path.sep) || !mime || !fs.statSync(file).isFile()) throw new Error();
-      res.writeHead(200, { "Content-Type": mime, "Cache-Control": "no-store" });
-      fs.createReadStream(file).pipe(res);
-    } catch {
-      res.writeHead(404);
-      res.end("File not found");
-    }
-  })
-  .listen(port, "127.0.0.1", () => console.log("http://127.0.0.1:" + server.address().port + "/"));
+function serve(req, res) {
+  try {
+    const url = new URL(req.url, "http://127.0.0.1");
+    const file = fs.realpathSync(
+      path.join(root, decodeURIComponent(url.pathname === "/" ? "index.html" : url.pathname)),
+    );
+    const mime = types[path.extname(file)];
+    if (!file.startsWith(root + path.sep) || !mime || !fs.statSync(file).isFile()) throw new Error();
+    if (path.extname(file) === ".woff2") res.setHeader("Access-Control-Allow-Origin", "*");
+    res.writeHead(200, { "Content-Type": mime, "Cache-Control": "no-store" });
+    fs.createReadStream(file).pipe(res);
+  } catch {
+    res.writeHead(404);
+    res.end("File not found");
+  }
+}
+
+function listen(handler, route = "") {
+  const port = Number(process.env.PORT || 8080);
+  const server = http.createServer(handler);
+  server.listen(port, "127.0.0.1", () => console.log("http://127.0.0.1:" + server.address().port + "/" + route));
+}
+
+if (require.main === module) listen(serve);
+module.exports = { serve, listen };

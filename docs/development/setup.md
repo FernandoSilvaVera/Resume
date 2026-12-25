@@ -2,6 +2,12 @@
 
 Use Node 22. Web generation requires no install.
 
+## Local editor
+
+Run `npm run editor`. Open [the editor](http://127.0.0.1:8080/). Edit the profile, sidebar and sections. Use relative filenames for photos, company logos and activity. Select **Save CV** to update `profiles/local/cv.json` and rebuild `public/`. The previous version stays in `profiles/local/cv.backup.json`. Open **Gallery** to compare saved designs. Stop the editor with Ctrl+C before starting another local server.
+
+## JSON editing
+
 1. Run `npm run cv:init`. It preserves an existing `profiles/local/cv.json`.
 2. Edit the local JSON. VS Code suggests fields and catalog keys after initialization. Run `npm run cv:validate` to check entries, links and local assets. Only `name` and `role` are required. Store images next to the file. Set `photo` to a relative filename or leave it empty for initials.
 3. Run `npm start`. Open [the CV](http://127.0.0.1:8080/) or [the preview](http://127.0.0.1:8080/comparar.html). Rebuild after edits with `npm run build`.

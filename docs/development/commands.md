@@ -4,6 +4,7 @@
 | --- | --- |
 | `npm run cv:init` | Create a local profile if missing |
 | `npm run cv:validate` | Check the profile without publishing files |
+| `npm run editor` | Edit a local CV with live previews and explicit saves |
 | `npm start` | Build and serve the local CV |
 | `npm run serve` | Serve the existing local build without changing PDFs |
 | `npm run build` | Render the local CV in public/ |
