@@ -21,7 +21,10 @@
     "pdf": "npm run build && node src/pdf/build-presentations.js",
     "pdf:site": "npm run build:site && node src/pdf/build-presentations.js --owner",
     "starter": "node src/export/starter.js",
-    "styles": "tailwindcss -i src/design-system/preview.css -o src/design-system/preview.min.css --minify"
+    "styles": "tailwindcss -i src/design-system/preview.css -o src/design-system/preview.min.css --minify",
+    "test:browser": "node tests/browser.cjs",
+    "test:integration": "node --test \"tests/*.test.js\" && node .agents/skills/cv-starter/scripts/check.cjs",
+    "verify": "npm test && npm run test:integration && npm run test:browser"
   },
   "description": "Static CV builder with portable profiles, designs and palettes",
   "keywords": [
@@ -38,6 +41,7 @@
   "private": true,
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",
+    "playwright": "1.66.1",
     "tailwindcss": "4.3.5"
   }
 }

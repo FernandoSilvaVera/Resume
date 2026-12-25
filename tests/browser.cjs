@@ -1,0 +1,83 @@
+// Exercise a fictional profile in a disposable copy. Never touch a user's local build.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const os = require("node:os");
+const { execFileSync, spawn } = require("node:child_process");
+const { once } = require("node:events");
+const { chromium } = require("playwright");
+const { designs, colors } = require("../src/core/appearance");
+
+async function check() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "resume-browser-"));
+  let browser, server;
+  try {
+    for (const dir of ["src", "tools", "examples"]) {
+      fs.cpSync(path.join(__dirname, "..", dir), path.join(root, dir), { recursive: true });
+    }
+    const build = () => execFileSync(process.execPath, ["tools/build.js"], { cwd: root });
+    build();
+    server = spawn(process.execPath, ["tools/serve.js"], {
+      cwd: root, env: { ...process.env, PORT: "0" }, stdio: ["ignore", "pipe", "inherit"]
+    });
+    const [address] = await once(server.stdout, "data", { signal: AbortSignal.timeout(10000) });
+    const url = address.toString().trim();
+    assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/$/);
+    browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
+    const page = await browser.newPage();
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("response", r => { if (r.status() >= 400) errors.push(r.url()); });
+    await page.addInitScript(() => { window.print = () => { window.printed = true; }; });
+    const fixture = require("../examples/profile.json");
+    const count = fixture.sections.reduce((sum, section) => sum + section.items.length, 0);
+    for (const design of Object.keys(designs)) {
+      for (const color of colors) {
+        const query = new URLSearchParams({ design, color });
+        await page.goto(url + "?" + query);
+        await page.evaluate(() => document.fonts.ready);
+        assert.equal(await page.locator("article").count(), count);
+        assert.equal(await page.locator("html").getAttribute("data-design"), design);
+        assert.equal(await page.locator("html").getAttribute("data-color"), color);
+        for (const width of [320, 390, 1240]) {
+          await page.setViewportSize({ width, height: 840 });
+          assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+            [design, color, width].join(" "));
+        }
+        await page.locator(".download").click();
+        assert(await page.evaluate(() => window.printed));
+      }
+    }
+    await page.goto(url + "comparar.html");
+    await page.locator("#design").selectOption("tecnico");
+    await page.locator("#color").selectOption("verde");
+    await page.locator("#phone").click();
+    const frame = page.frameLocator("iframe");
+    await frame.locator("html[data-design=tecnico][data-color=verde] article").first().waitFor();
+    assert.equal(await frame.locator("body").evaluate(el => el.clientWidth), 390);
+    assert.match(await page.locator("#open").getAttribute("href"), /design=tecnico&color=verde/);
+
+    const profile = structuredClone(fixture);
+    const entries = profile.sections[0].items;
+    profile.sections[0].items = Array.from({ length: 25 }, (_, i) => ({
+      ...entries[0], id: "job-" + i, title: "Test entry " + i
+    }));
+    fs.writeFileSync(path.join(root, "profiles/local/cv.json"), JSON.stringify(profile));
+    build();
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    assert(await page.locator(".sheet").count() > 1);
+    const ids = () => page.locator("article").evaluateAll(items => items.map(el => el.id));
+    const sequence = await ids();
+    await page.pdf({ preferCSSPageSize: true, printBackground: true });
+    assert.deepEqual(await ids(), sequence);
+    assert.deepEqual(sequence.filter(id => id.startsWith("job-")), profile.sections[0].items.map(item => item.id));
+    assert.deepEqual(errors, []);
+    console.log("Browser checks passed for all layouts, colors, preview and print order.");
+  } finally {
+    server?.kill();
+    await browser?.close();
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}
+check().catch(error => { console.error(error); process.exitCode = 1; });

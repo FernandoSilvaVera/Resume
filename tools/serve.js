@@ -12,7 +12,7 @@ const types = {
   ".pdf": "application/pdf",
 };
 const port = Number(process.env.PORT || 8080);
-http
+const server = http
   .createServer((req, res) => {
     try {
       const url = new URL(req.url, "http://127.0.0.1");
@@ -28,4 +28,4 @@ http
       res.end("File not found");
     }
   })
-  .listen(port, "127.0.0.1", () => console.log("http://127.0.0.1:" + port + "/"));
+  .listen(port, "127.0.0.1", () => console.log("http://127.0.0.1:" + server.address().port + "/"));

@@ -1,5 +1,4 @@
 """Add calendar tooltips to a Chrome PDF using PyMuPDF."""
-from collections import Counter
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -22,25 +21,37 @@ class Calendar(HTMLParser):
 
 
 def cells(page, count):
-    # Chrome preserves rounded SVG cells as vector paths.
-    # Exclude the five smaller legend swatches.
-    boxes = [path["rect"] for path in page.get_drawings()
-             if path["type"] == "f" and 4 < path["rect"].width < 7
-             and abs(path["rect"].height - path["rect"].width) < 0.1]
-    # Cell width varies by layout.
-    sizes = Counter(round(r.width, 2) for r in boxes)
-    boxes = [r for r in boxes if sizes[round(r.width, 2)] == count]
-    boxes.sort(key=lambda rect: (round(rect.x0), rect.y0))
-    if len(boxes) != count:
-        raise ValueError(f"Expected {count} days, found {len(boxes)}")
-    pitch = boxes[0].width * 10 / 8
-    pitch_y = boxes[0].height * 10 / 8
-    for i, box in enumerate(boxes):
-        dx = box.x0 - boxes[0].x0 - (i // 7) * pitch
-        dy = box.y0 - boxes[0].y0 - (i % 7) * pitch_y
-        if abs(dx) > 0.5 or abs(dy) > 0.5:
-            raise ValueError(f"Unexpected position for day {i}")
-    return boxes
+    # Locate the SVG grid by its weekday axis. Icons and legend swatches can
+    # have the same size and frequency as a short run of contribution cells.
+    words = page.get_text("words")
+    candidates = [item["rect"] for item in page.get_drawings()
+                  if item["type"] == "f" and 4 < item["rect"].width < 7
+                  and abs(item["rect"].height - item["rect"].width) < 0.1]
+    for first in words:
+        if first[4] not in ("Mon", "Lun"):
+            continue
+        for last in words:
+            if last[4] not in ("Fri", "Vie") or abs(first[2] - last[2]) > 1:
+                continue
+            pitch = (last[1] - first[1]) / 4
+            if not 5 < pitch < 9:
+                continue
+            # The first day's center is one column right and one row above Monday.
+            x = first[2] + pitch
+            y = (first[1] + first[3]) / 2 - pitch
+            grid = {}
+            for box in candidates:
+                if abs(box.width - pitch * 0.8) > 0.2:
+                    continue
+                col = ((box.x0 + box.x1) / 2 - x) / pitch
+                row = ((box.y0 + box.y1) / 2 - y) / pitch
+                if abs(col - round(col)) > 0.2 or abs(row - round(row)) > 0.2:
+                    continue
+                if 0 <= round(row) < 7 and round(col) >= 0:
+                    grid[round(col) * 7 + round(row)] = box
+            if set(grid) == set(range(count)):
+                return [grid[i] for i in range(count)]
+    raise ValueError(f"Could not locate the {count} calendar days")
 
 
 def add_tooltips(source, output, html):
@@ -65,7 +76,7 @@ def add_tooltips(source, output, html):
             widget.border_width = 0
             widget.rect = box
             annotation = page.add_widget(widget)
-            annotation.set_flags(0)  # Solo en pantalla. El gráfico original sigue impreso.
+            annotation.set_flags(0)  # Screen only. Keep the original artwork for print.
         document.save(output, garbage=4, deflate=True, use_objstms=1)
 
 
