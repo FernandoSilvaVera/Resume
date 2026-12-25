@@ -1,0 +1,4 @@
+[data-featured-skills] #perfil .timeline article ~ article {
+    margin-top: 8px;
+    padding-top: 8px;
+}

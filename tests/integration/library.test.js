@@ -12,6 +12,8 @@ test("adding a template and palette updates browser assets, PDF paths and profil
   const title = { en: "Sample", es: "Ejemplo" };
   fs.writeFileSync(path.join(dir, "template.json"), JSON.stringify({ id: "sample", color: "mint", title }));
   fs.writeFileSync(path.join(dir, "layout.css"), "aside { color: red; }");
+  fs.writeFileSync(path.join(dir, "responsive.css"), "aside { color: blue; }");
+  fs.writeFileSync(path.join(dir, "content.css"), "aside { color: green; }");
   fs.writeFileSync(path.join(system, "palettes/mint.css"),
     "/* " + JSON.stringify({ id: "mint", title }) + " */\n:root { --ink: blue; }");
   run(root, "tools/build.js", "--profile", "tests/fixtures");
@@ -21,7 +23,7 @@ test("adding a template and palette updates browser assets, PDF paths and profil
   assert(schema.properties.color.enum.includes("mint"));
   assert.match(read("public/assets/js/appearance.js"), /"sample"/);
   assert.match(read("public/assets/css/colors.css"), /data-color="mint"/);
-  assert.match(read("public/assets/css/designs/sample.css"), /aside/);
+  assert.match(read("public/assets/css/designs/sample.css"), /red.*green.*blue/s);
   const { resolve } = require(path.join(root, "src/core/appearance.js"));
   assert.equal(resolve("?design=sample").pdf, "cv/designs/sample-mint.pdf");
 });
@@ -46,7 +48,7 @@ test("cache keys follow emitted files and preserve public paths", t => {
   assert.notEqual(changed[1], original[1]);
   assert.equal(changed[2], original[2]);
 
-  fs.appendFileSync(path.join(root, "src/design-system/templates/technical/layout.css"), "\n/* changed */");
+  fs.appendFileSync(path.join(root, "src/design-system/templates/technical/responsive.css"), "\n/* changed */");
   build();
   snapshot().forEach((value, i) => assert.notEqual(value, changed[i]));
 });

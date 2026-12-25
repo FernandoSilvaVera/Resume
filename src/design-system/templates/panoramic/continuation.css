@@ -1,0 +1,51 @@
+.sheet + .sheet .timeline article ~ article {
+    margin-top: 5px;
+    padding-top: 5px;
+}
+.sheet + .sheet .timeline article {
+    line-height: 1.32;
+}
+.sheet + .sheet .work .tools {
+    gap: 3px;
+}
+.sheet + .sheet .work .tools li {
+    padding: 1px 4px;
+}
+.sheet + .sheet .dates {
+    margin-top: 1px;
+}
+.sheet + .sheet .right {
+    padding-top: 14px;
+}
+.sheet + .sheet h2 {
+    margin-bottom: 9px;
+}
+.sheet + .sheet .employer h3 ~ .sector {
+    font-size: 11px;
+}
+@container cv (max-width:830px) {
+    .sheet + .sheet .timeline article ~ article {
+        margin-top: 14px;
+        padding-top: 14px;
+    }
+    .sheet + .sheet .timeline article {
+        line-height: 1.4;
+    }
+}
+@container cv (max-width:830px) {
+    #perfil .group.distinction:nth-child(odd of .distinction) {
+        margin: 0 0 0 -18px;
+        padding: 10px 0 10px 18px;
+    }
+    #perfil .group.distinction:nth-child(even of .distinction) {
+        margin: 0 -18px 0 0;
+        padding: 10px 12px 10px 6px;
+    }
+}
+
+.right > .sidebar-details { background:var(--panel); padding:16px; margin-block:14px; }
+@container cv (max-width:830px) {
+  .right > .sidebar-details { display:block; }
+  .right > .sidebar-details .group { margin-top:12px; }
+  .right > .sidebar-details .cap { color:var(--accent); }
+}
