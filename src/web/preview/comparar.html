@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="es" data-default-design="{{design}}" data-default-color="{{color}}" data-pdf="{{pdf}}">
+<html lang="{{locale}}" data-default-design="{{design}}" data-default-color="{{color}}" data-pdf="{{pdf}}">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <title>Diseño y color · CV</title>
+        <title>{{previewTitle}}</title>
         <link rel="stylesheet" href="assets/css/colors.css" />
         <script src="assets/js/appearance.js" data-catalog></script>
         <link rel="stylesheet" href="assets/css/preview.css" />
     </head>
     <body>
         <header>
-            <h1>Vista previa del CV</h1>
-            <label>Diseño<select id="design"></select></label>
+            <h1>{{preview}}</h1>
+            <label>{{designLabel}}<select id="design"></select></label>
             <label>Color<select id="color"></select></label>
             <nav>
-                <button id="phone" aria-pressed="false">Móvil</button>
-                <a id="open" class="bg-cv-surface text-cv-on-surface border-transparent" target="_blank" rel="noopener">Abrir CV ↗</a>
-                <a id="save" download>Descargar PDF</a>
+                <button id="phone" aria-pressed="false">{{mobile}}</button>
+                <a id="open" class="bg-cv-surface text-cv-on-surface border-transparent" target="_blank" rel="noopener">{{open}} ↗</a>
+                <a id="save" download>{{save}}</a>
             </nav>
         </header>
-        <main><iframe title="Currículum"></iframe></main>
+        <main><iframe title="{{document}}"></iframe></main>
         <script src="assets/js/preview.js"></script>
     </body>
 </html>

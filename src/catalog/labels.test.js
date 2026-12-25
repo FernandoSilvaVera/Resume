@@ -30,7 +30,7 @@ test("Reject unknown and duplicate keys", () => {
 test("Keep the sample synchronized with the catalog", () => {
   const { render } = require("../renderer/render");
   const { html } = render(require("../../examples/profile.json"));
-  assert.equal(renderTechnologies(html), html);
+  assert.equal(renderTechnologies(html, "en"), html);
 });
 
 const sectors = require("./sectors.json");

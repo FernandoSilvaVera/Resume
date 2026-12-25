@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-default-design="{{design}}" data-default-color="{{color}}" data-pdf="{{pdf}}">
+<html lang="{{locale}}" data-default-design="{{design}}" data-default-color="{{color}}" data-pdf="{{pdf}}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -45,8 +45,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       class="download"
       href="cv/{{pdf}}"
       download
-      aria-label="Descargar CV en PDF"
-      title="Descargar CV en PDF"
+      aria-label="{{download}}"
+      title="{{download}}"
     >
       <svg
         viewBox="0 0 24 24"
@@ -63,7 +63,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </svg>
     </a>
     <main>
-      <section class="sheet" id="perfil" aria-label="Trayectoria profesional">
+      <section class="sheet" id="perfil" aria-label="{{journey}}">
         <div class="columns">
           <aside>
             <div class="pic">{{portrait}}</div>

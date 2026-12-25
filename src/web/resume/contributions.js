@@ -9,18 +9,19 @@
   const controls = document.querySelector(".day-controls");
   const [previous, next] = controls.querySelectorAll("button");
   const output = controls.querySelector("output");
-  const date = new Intl.DateTimeFormat("es-ES", {
+  const en = document.documentElement.lang === "en";
+  const date = new Intl.DateTimeFormat(en ? "en-US" : "es-ES", {
     timeZone: "UTC", day: "numeric", month: "long", year: "numeric",
   });
   const label = i => date.format(start + i * 86400000) + " · " +
-    counts[i] + (counts[i] === 1 ? " contribución" : " contribuciones");
+    counts[i] + (en ? (counts[i] === 1 ? " contribution" : " contributions") : counts[i] === 1 ? " contribución" : " contribuciones");
   let current = last;
 
-  // Coordenadas del SVG: semanas de domingo a sábado con paso de 10 unidades.
+  // The grid starts on Sunday. Each cell advances ten SVG units.
   const width = 562, height = 89, left = 32, top = 18, step = 10;
   grid.tabIndex = 0;
   grid.setAttribute("role", "slider");
-  grid.setAttribute("aria-label", "Contribuciones diarias. Usa las flechas para cambiar de día o semana");
+  grid.setAttribute("aria-label", en ? "Daily contributions. Use the arrow keys to change day or week" : "Contribuciones diarias. Usa las flechas para cambiar de día o semana");
   grid.setAttribute("aria-valuemin", 0);
   grid.setAttribute("aria-valuemax", last);
 

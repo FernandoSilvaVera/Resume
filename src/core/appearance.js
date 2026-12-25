@@ -59,7 +59,7 @@
         } else {
             download.removeAttribute("download");
             download.href = "#";
-            download.title = "Imprimir o guardar como PDF";
+            download.title = html.lang === "en" ? "Print or save as PDF" : "Imprimir o guardar como PDF";
             download.setAttribute("aria-label", download.title);
             download.addEventListener("click", event => {
                 event.preventDefault();
