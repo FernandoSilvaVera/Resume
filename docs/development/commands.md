@@ -16,7 +16,6 @@ Agents run these commands from Resume against the [selected profile](../architec
 | `npm run test:integration` | Check links, profile isolation and builds |
 | `npm run test:browser` | Test preview and print behavior in Chrome |
 | `npm run test:pdf` | Check geometry and generated PDFs |
-| `npm run verify` | Run unit, integration and browser checks |
 | `npm run ci:fast` | Run unit, integration and compiled CSS checks |
 | `npm run ci` | Reproduce all code checks, including browser and PDF |
 | `npm run ci:release` | Generate and check the reference release |

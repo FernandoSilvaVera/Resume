@@ -17,7 +17,6 @@ const resources = {
 };
 
 function renderProfile(profile, folder, owner, pdf, activity) {
-  require("../src/core/profile").validate(profile);
   const image = (file) => {
     const ext = path.extname(file).toLowerCase();
     const type = { ".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg", ".webp": "webp", ".svg": "svg+xml" }[
@@ -25,11 +24,7 @@ function renderProfile(profile, folder, owner, pdf, activity) {
     ];
     if (!type) throw new Error("Invalid image format");
     if (owner && fs.existsSync(path.join(folder, "static", file))) {
-      if (
-        !/^assets\/img\/[a-zA-Z0-9._/-]+$/.test(file) ||
-        file.includes("..") ||
-        !fs.existsSync(path.join(folder, "static", file))
-      )
+      if (!/^assets\/img\/[a-zA-Z0-9._/-]+$/.test(file) || file.includes(".."))
         throw new Error("Invalid image " + file);
       return file;
     }

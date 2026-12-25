@@ -22,7 +22,7 @@ flowchart LR
 
 Node 22 runs unit and integration tests without an install. For browser and PDF checks run `npm ci` and `npx playwright install chromium` or set `CHROME_PATH` to a local Chrome executable. For PDF checks also install PyMuPDF in a Python virtual environment with `python3 -m pip install PyMuPDF`.
 
-`npm run verify` combines unit, integration and browser checks. Run `npm run test:pdf` separately when print output is affected. For a single module, use a command such as `node --test src/renderer/profile.test.js`.
+`npm run ci` runs all suites, including style and PDF checks. For a single module, use a command such as `node --test src/renderer/profile.test.js`.
 
 ## Coverage boundaries
 
