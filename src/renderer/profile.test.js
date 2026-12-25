@@ -111,3 +111,14 @@ test("Section defaults are localized independently of published anchors", () => 
   assert.throws(() => page({ kind: "constructor" }), /kind/);
   assert.throws(() => page({ kind: undefined }), /kind or title/);
 });
+
+test("Skill group defaults preserve explicit labels, order and canonical keys", () => {
+  const skill = { group: "data", tech: ["redis"] };
+  const page = (item, locale) => render({ ...data, locale, skills: [item] }).html;
+  assert.match(page(skill, "es"), /<b>Datos y caché<\/b>/);
+  assert.match(page(skill, "en"), /<b>Data and caching<\/b>/);
+  assert.match(page({ ...skill, label: "A & B" }), /<b>A &amp; B<\/b>/);
+  assert.throws(() => page({ tech: ["redis"] }), /group or label/);
+  assert.throws(() => page({ ...skill, group: "constructor" }), /group/);
+  assert.throws(() => page({ ...skill, tech: ["Golang"] }), /tech/);
+});

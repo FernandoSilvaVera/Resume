@@ -9,3 +9,9 @@ Use a stable key, label and SVG path. Set `size` for nonstandard view boxes. Tec
 Use a [section kind](../../src/catalog/sections.json) for a localized heading and optional icon. Keep the published anchor separate, for example `{ "id": "history", "kind": "experience", "items": [{ "title": "Engineer" }] }`. Explicit titles and icons override defaults. A custom section only needs an ID, title and items.
 
 The sidebar shares the skills, education and languages labels. Keep dedicated profile fields and calendar data in their [existing slots](content.md). A kind never creates content or changes section order.
+
+## Technology groups
+
+Choose a [group](../../src/catalog/technology-groups.json) for a localized label, e.g. `{ "group": "data", "tech": ["redis"] }`. A custom `label` works alone or overrides a group. See [featured skills](content.md#featured-skills) for ordering.
+
+In the technology catalog, `aliases` are alternative names for the agent to check in context. The `groups` list suggests possible placements. Neither field adds a skill. Always put canonical IDs in `tech`. The `icon` field only controls symbol reuse.

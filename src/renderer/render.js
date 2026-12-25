@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const icons = require("../catalog/icons.json");
 const sectionKinds = require("../catalog/sections.json");
+const technologyGroups = require("../catalog/technology-groups.json");
 const { renderTechnologies, localizedLabel } = require("../catalog/labels");
 const { calendar } = require("./calendar");
 
@@ -72,7 +73,10 @@ function sidebar(profile, labels, agentLink) {
   });
   function skillGroup(items, className, id) {
     const rows = items
-      .map(item => `<div><b>${text(item.label)}</b>${tools(item.tech, labels)}</div>`)
+      .map(item => {
+        const label = item.label ?? localizedLabel(technologyGroups[item.group], labels.locale);
+        return `<div><b>${text(label)}</b>${tools(item.tech, labels)}</div>`;
+      })
       .join("");
     return group(labels.stack, rows && `<div class="skills">${rows}</div>`, className, id);
   }
