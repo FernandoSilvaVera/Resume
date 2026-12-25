@@ -5,6 +5,8 @@ description: Prepare or publish a verified static CV to a specified destination 
 
 Identify the authorized destination, visibility and selected profile. Confirm the intended identity and public fields. Treat editing, creating a public repository and deploying as distinct actions. With preview-only scope, stop locally.
 
+Compare the release with the [approved brief](../cv-compose/references/editorial.md#establish-the-brief) and the existing public version. Resolve missing required content, broken evidence links or unexpected page changes before deployment. Report remaining unverified items.
+
 - Personal site. Generate [local output](../cv-pdf/SKILL.md) for the chosen profile. Inspect `public/` for unrelated files.
 - Reference site. Use a clean workspace and a trusted local profile. Confirm the [checkout revision](../cv-connect/references/checkout.md). Inspect the [profile images](../../../docs/architecture/content.md#images), then follow [release checks](../../../docs/deployment/README.md). Verify the selected identity before publishing `site/`.
 

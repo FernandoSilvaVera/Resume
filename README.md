@@ -9,12 +9,14 @@ An agent turns a Markdown biography into a read-only website and A4 PDFs.
 ```text
 Read AGENTS.md. Use cv-connect to verify my biography at [folder or repository].
 Use cv-compose to prepare a CV for [role] in [language].
-Use relevant role guidance and catalog terms supported by my biography.
+Follow my profile preferences. Use terms supported by my biography.
 Keep my source intact. Check the facts and show a local preview.
 Tell me what you left out. Wait for authorization before publishing.
 ```
 
 Starting from scratch? Use the [authoring skill](https://github.com/FernandoSilvaVera/MyResume/blob/main/.agents/skills/cv-create/SKILL.md) in a separate folder. Any Markdown structure works. Keep your biography private unless you decide to share it.
+
+For repeatable results, keep owner preferences in the profile repository’s AGENTS.md. Describe the audience, items to keep, section order and preferred length. Keep facts in CV.md. See the [editorial guide](.agents/skills/cv-compose/references/editorial.md).
 
 ## Prompts by task
 
