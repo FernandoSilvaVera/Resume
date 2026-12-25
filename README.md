@@ -17,4 +17,4 @@ With Node 22, run `npm run cv:init`, edit `profiles/local/cv.json` and run `npm 
 | `public/` | Generated local site |
 | `site/`, `starter/` | Reference build and portable export |
 
-[Setup and PDF](docs/development/setup.md) · [Project guide](docs/README.md) · [Testing](docs/testing/README.md) · [Contributing](docs/development/workflow.md) · [License](LICENSE)
+[Setup and PDF](docs/development/setup.md) · [Project guide](docs/README.md) · [Testing](docs/testing/README.md) · [CI](docs/ci/README.md) · [Contributing](docs/development/workflow.md) · [License](LICENSE)

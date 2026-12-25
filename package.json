@@ -18,7 +18,12 @@
     "test:integration": "node --test \"tests/integration/*.test.js\"",
     "verify": "npm test && npm run test:integration && npm run test:browser",
     "test:starter": "node --test tests/integration/starter.test.js",
-    "test:pdf": "python3 -B -m unittest discover -s tests/pdf && node --test \"tests/pdf/*.test.js\""
+    "test:pdf": "python3 -B -m unittest discover -s tests/pdf && node --test \"tests/pdf/*.test.js\"",
+    "check:styles": "node tools/ci/check-styles.js",
+    "check:site": "node tools/ci/check-site.js",
+    "ci:fast": "npm test && npm run test:integration && npm run check:styles",
+    "ci": "npm run ci:fast && npm run test:browser && npm run test:pdf",
+    "ci:release": "npm run pdf:site && npm run check:site"
   },
   "description": "Static CV builder with portable profiles, designs and palettes",
   "keywords": [

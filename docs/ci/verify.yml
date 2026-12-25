@@ -1,0 +1,116 @@
+name: Verify CV
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      docs_only: ${{ steps.scope.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - id: scope
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE" HEAD -- . ':(exclude)**/*.md' ':(exclude)*.md'; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.scope.outputs.docs_only == 'true'
+        run: npm run test:integration
+      - if: steps.scope.outputs.docs_only != 'true'
+        run: |
+          npm ci --ignore-scripts
+          npm run ci:fast
+
+  test:
+    needs: fast
+    if: needs.fast.outputs.docs_only != 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [browser, pdf]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - if: matrix.suite == 'pdf'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - if: matrix.suite == 'pdf'
+        run: python3 -m pip install -r tools/ci/requirements.txt
+      - run: npm run test:${{ matrix.suite }}
+
+  ready:
+    if: always()
+    needs: [fast, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require all applicable checks
+        env:
+          FAST: ${{ needs.fast.result }}
+          SUITES: ${{ needs.test.result }}
+          DOCS: ${{ needs.fast.outputs.docs_only }}
+        run: |
+          test "$FAST" = success
+          if [ "$DOCS" = true ]; then
+            test "$SUITES" = skipped
+          else
+            test "$SUITES" = success
+          fi
+
+  package:
+    needs: ready
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps chromium
+      - run: python3 -m pip install -r tools/ci/requirements.txt
+      - run: npm run ci:release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: resume-site-${{ github.sha }}
+          path: site/
+          if-no-files-found: error
+          retention-days: 7
