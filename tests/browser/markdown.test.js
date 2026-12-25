@@ -5,7 +5,7 @@ const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const test = require("node:test");
 const { chromium } = require("playwright");
-const { testEnv, workspace } = require("../fixtures/workspace.cjs");
+const { example, testEnv, workspace } = require("../fixtures/workspace.cjs");
 const { parseMarkdown, toMarkdown } = require("../../src/markdown/profile");
 
 test("save one Markdown profile without changing activity, entries or the source on conflict", async t => {
@@ -13,7 +13,7 @@ test("save one Markdown profile without changing activity, entries or the source
   const directory = path.resolve(cwd, "../profile-repo");
   fs.mkdirSync(directory);
   const file = path.join(directory, "CV.md");
-  const profile = structuredClone(require("../../profiles/example/cv.json"));
+  const profile = example();
   profile.sections[0].items[0].achievements = "One\nTwo";
   const activity = { start: "2025-01-05", counts: [3] };
   const initial = toMarkdown(profile, activity);

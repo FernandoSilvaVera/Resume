@@ -4,25 +4,27 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { workspace, run } = require("../fixtures/workspace.cjs");
 
-test("initialization refreshes editor suggestions and preserves the local CV", t => {
+test("validation only reads the local Markdown and never initializes a second profile", t => {
   const root = workspace(t);
-  const init = () => run(root, "tools/build.js", "--init");
-  init();
   const local = path.join(root, "profiles/local");
-  const file = path.join(local, "cv.json");
-  const original = JSON.stringify({ name: "Test", role: "Engineering" });
+  fs.mkdirSync(local);
+  const file = path.join(local, "CV.md");
+  const original = "# Casey\n- role: Engineering\n";
   fs.writeFileSync(file, original);
-  init();
-  assert.equal(fs.readFileSync(file, "utf8"), original);
-  assert(require(path.join(local, "schema.json")).properties.design.enum.includes("editorial"));
   run(root, "tools/build.js", "--validate");
+  assert.deepEqual(fs.readdirSync(local), ["CV.md"]);
+  assert.equal(fs.readFileSync(file, "utf8"), original);
   assert(!fs.existsSync(path.join(root, "public")));
 });
 
-test("initialization never masks an unmigrated private CV with the example", t => {
+test("missing Markdown stops the build and editor without masking an old CV", t => {
   const root = workspace(t);
-  fs.mkdirSync(path.join(root, "profile"));
-  fs.writeFileSync(path.join(root, "profile/cv.json"), "{}");
-  assert.throws(() => run(root, "tools/build.js", "--init"), /Move your cv.json and assets/);
-  assert(!fs.existsSync(path.join(root, "profiles/local/cv.json")));
+  const local = path.join(root, "profiles/local");
+  fs.mkdirSync(local);
+  fs.writeFileSync(path.join(local, "cv.json"), "{}");
+  for (const command of ["tools/build.js", "tools/editor.js"]) {
+    assert.throws(() => run(root, command), /Missing CV.md/);
+  }
+  assert.deepEqual(fs.readdirSync(local), ["cv.json"]);
+  assert(!fs.existsSync(path.join(root, "public")));
 });

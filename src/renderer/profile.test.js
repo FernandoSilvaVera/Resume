@@ -1,7 +1,9 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { render } = require("./render");
-const data = require("../../profiles/example/cv.json");
+const data = require("../sources/profile").load({
+    folder: require("node:path").resolve(__dirname, "../../profiles/example"), file: "CV.md",
+  }).profile;
 const { calendar } = require("./calendar");
 
 test("Render both documents and preserve sections", () => {

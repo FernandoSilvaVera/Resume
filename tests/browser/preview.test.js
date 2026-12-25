@@ -1,7 +1,7 @@
 // Exercise a fictional profile in a disposable copy. Never touch a user's local build.
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { testEnv, workspace, run, longProfile, render } = require("../fixtures/workspace.cjs");
+const { example, testEnv, workspace, run, longProfile, render } = require("../fixtures/workspace.cjs");
 const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const { chromium } = require("playwright");
@@ -11,7 +11,7 @@ test("all CV variants, preview navigation and print ordering", async t => {
   const root = workspace(t);
   let browser, server;
   try {
-    run(root, "tools/build.js");
+    run(root, "tools/build.js", "--profile", "profiles/example");
     server = spawn(process.execPath, ["tools/serve.js"], {
       cwd: root, env: testEnv({ PORT: "0" }), stdio: ["ignore", "pipe", "inherit"]
     });
@@ -24,7 +24,7 @@ test("all CV variants, preview navigation and print ordering", async t => {
     page.on("pageerror", e => errors.push(e.message));
     page.on("response", r => { if (r.status() >= 400) errors.push(r.url()); });
     await page.addInitScript(() => { window.print = () => { window.printed = true; }; });
-    const fixture = require("../../profiles/example/cv.json");
+    const fixture = example();
     const count = fixture.sections.reduce((sum, section) => sum + section.items.length, 0);
     for (const design of Object.keys(designs)) {
       for (const color of colors) {

@@ -1,7 +1,7 @@
 // Local editing is opt-in. The static server and exported website have no write endpoints.
 const fs = require("node:fs");
 const path = require("node:path");
-const { init, publishAssets, downloadFiles, local: defaultFolder, renderProfile } = require("./build");
+const { publishAssets, downloadFiles, renderProfile } = require("./build");
 const { schema } = require("../src/core/profile");
 const { designs, colorTitles } = require("../src/core/appearance");
 const editor = path.resolve(__dirname, "../src/web/editor");
@@ -15,9 +15,7 @@ const { parseMarkdown, toMarkdown } = require("../src/markdown/profile");
 const { load, select } = require("../src/sources/profile");
 const input = select({ editor: true });
 const { folder: local, file } = input;
-const markdown = file === "CV.md";
-if (!markdown && local === defaultFolder) init(true);
-if (markdown) load(input);
+load(input);
 publishAssets();
 const { serve, listen } = require("./serve");
 
@@ -25,8 +23,8 @@ const { serve, listen } = require("./serve");
 function save(profile, original, page) {
   const { source: previous, activity } = load(input);
   if (previous !== original) throw new Error("The CV changed on disk. Reload before saving.");
-  const source = markdown ? toMarkdown(profile, activity) : JSON.stringify(profile, null, 2) + "\n";
-  if (markdown && !require("node:util").isDeepStrictEqual(parseMarkdown(source).profile, profile)) {
+  const source = toMarkdown(profile, activity);
+  if (!require("node:util").isDeepStrictEqual(parseMarkdown(source).profile, profile)) {
     throw new Error("Cannot save this text losslessly. Check spacing and line breaks in headings and fields.");
   }
   const output = path.resolve(__dirname, "../public");
@@ -36,7 +34,7 @@ function save(profile, original, page) {
     [path.join(output, "favicon.svg"), page.favicon],
   ]);
   if (source !== previous) {
-    files.set(path.join(local, markdown ? "CV.backup.md" : "cv.backup.json"), previous);
+    files.set(path.join(local, "CV.backup.md"), previous);
     files.set(path.join(local, file), source);
   }
   // Withhold stale downloads until the next PDF build.
@@ -104,7 +102,7 @@ listen(async (req, res) => {
       if (req.url.startsWith("/assets/")) return serve(req, res);
       if (req.url === "/profile" && req.headers["x-resume-editor"] === "1") {
         const { source, profile } = load(input);
-        return reply(200, { source, profile, markdown, schema, designs, colorTitles });
+        return reply(200, { source, profile, schema, designs, colorTitles });
       }
       return reply(404, {});
     }
@@ -119,7 +117,7 @@ listen(async (req, res) => {
       chunks.push(chunk);
     }
     const { profile, original } = JSON.parse(Buffer.concat(chunks).toString());
-    const page = renderProfile(profile, local, false, "", markdown ? load(input).activity : undefined);
+    const page = renderProfile(profile, local, false, "", load(input).activity);
     if (req.url === "/preview") return reply(200, { html: page.html });
     return reply(200, { source: save(profile, original, page) });
   } catch (error) {

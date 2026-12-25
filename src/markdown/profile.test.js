@@ -5,10 +5,11 @@ const path = require("node:path");
 const { render } = require("../renderer/render");
 const { parseMarkdown, toMarkdown } = require("./profile");
 
-test("the Markdown example matches the JSON example", () => {
+test("the example preserves every field on a Markdown round trip", () => {
   const example = fs.readFileSync(path.resolve(__dirname, "../../profiles/example/CV.md"), "utf8");
   const { profile } = parseMarkdown(example);
-  assert.deepEqual(profile, require("../../profiles/example/cv.json"));
+  assert.equal(profile.name, "Alex Rivera");
+  assert.equal(profile.sections[0].items[0].company, "Atlas Example");
   assert.equal(toMarkdown(profile), example);
 });
 

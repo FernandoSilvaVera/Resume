@@ -105,7 +105,6 @@ function parseMarkdown(source) {
 
 function toMarkdown(profile, activity) {
   validate(profile);
-  if (profile.calendar) throw new Error("Embed calendar data in Contributions");
   const lines = ["# " + profile.name, ""];
   function write(row, keys) {
     for (const key of keys) {

@@ -15,7 +15,7 @@ flowchart LR
 1. `npm run build -- --profile ../MyResume` overrides configuration for this command. A directory or its `CV.md` works.
 2. `RESUME_LOCAL_PATH=../MyResume` selects a local Markdown directory across commands.
 3. `RESUME_REPOSITORY=https://github.com/OWNER/REPO` selects a public, read-only snapshot. Set `RESUME_REF` to a branch, tag or commit. Default is `main`. Git reads only the document and referenced images from the fetched objects. No remote code runs.
-4. Without configuration, a local `profiles/local/CV.md` wins over `profiles/local/cv.json`. A clean checkout initializes the fictional JSON example.
+4. Local builds and the editor default to `profiles/local/CV.md`. Missing input stops the command. Reference builds default to `profiles/example/CV.md`. Set a trusted local path before a real release.
 
 Copy [the environment example](../../.env.example) to `.env`. Shell variables override matching file values. Keep backups and `.env` out of Git. A configured source that fails stops the build.
 
