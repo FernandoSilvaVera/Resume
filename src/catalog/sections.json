@@ -1,0 +1,12 @@
+{
+  "profile": { "label": "Perfil", "labelEn": "Profile" },
+  "experience": { "label": "Experiencia profesional", "labelEn": "Work experience", "icon": "experience" },
+  "freelance": { "label": "Experiencia freelance", "labelEn": "Freelance experience", "icon": "freelance" },
+  "projects": { "label": "Experiencia personal", "labelEn": "Personal projects", "icon": "projects" },
+  "education": { "label": "Formación", "labelEn": "Education" },
+  "certifications": { "label": "Certificaciones", "labelEn": "Certifications", "icon": "award" },
+  "skills": { "label": "Tecnologías", "labelEn": "Technologies" },
+  "languages": { "label": "Idioma", "labelEn": "Languages" },
+  "achievements": { "label": "Reconocimientos", "labelEn": "Achievements", "icon": "trophy" },
+  "contributions": { "label": "Contribuciones", "labelEn": "Contributions", "icon": "github" }
+}

@@ -1,6 +1,10 @@
 const technologies = require("./technologies.json");
 const sectors = require("./sectors.json");
 
+function localizedLabel(item, locale) {
+  return locale === "en" ? item.labelEn ?? item.label : item.label;
+}
+
 function renderTechnologies(html, locale = "es") {
   const icons = new Map();
   const sprite = /(<svg id="cv-icons"[^>]*>)[\s\S]*?<\/svg>/;
@@ -11,14 +15,14 @@ function renderTechnologies(html, locale = "es") {
       const kind = prefix === "sector" ? "Unknown sector" : "Unknown technology";
       throw new Error(kind + ": " + id);
     }
-    const { label, icon = id } = catalog[id];
+    const { icon = id } = catalog[id];
     const graphic = catalog[icon];
     if (!/^[a-z0-9-]+$/.test(icon) || !graphic) {
       throw new Error("Invalid SVG icon for " + id);
     }
     const symbol = prefix + "-" + icon;
     icons.set(symbol, graphic);
-    const localized = locale === "en" ? catalog[id].labelEn ?? label : label;
+    const localized = localizedLabel(catalog[id], locale);
     const text = localized.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
     return `<svg aria-hidden="true"><use href="#${symbol}"/></svg>${text}`;
   }
@@ -66,4 +70,4 @@ function renderTechnologies(html, locale = "es") {
   return result.replace(sprite, (_, opening) => [opening, ...symbols, "    </svg>"].join("\n"));
 }
 
-module.exports = { renderTechnologies };
+module.exports = { renderTechnologies, localizedLabel };

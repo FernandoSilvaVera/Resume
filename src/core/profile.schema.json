@@ -143,10 +143,11 @@
         "additionalProperties": false,
         "required": [
           "id",
-          "title",
           "items"
         ],
+        "anyOf": [{ "required": ["kind"] }, { "required": ["title"] }],
         "properties": {
+          "kind": { "type": "string" },
           "id": {
             "type": "string",
             "pattern": "^[a-z][a-z0-9-]*$"
