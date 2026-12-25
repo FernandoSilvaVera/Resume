@@ -22,6 +22,10 @@ Use `type(scope): imperative summary` for commits and PR titles. Scopes identify
 - `fix/issue-42-print-margin` → `fix(pdf): remove the extra A4 margin`
 - `chore/refresh-fonts` → `chore(web): refresh local font files`
 
+## Architecture review
+
+Apply the [shared rules](../../AGENTS.md#required-rules) and [PR checklist](../../.github/pull_request_template.md) before implementation and during review. A violation blocks merge. The reviewer cites the rule and affected path. The validator checks the final diff against the same rules even if the checklist is complete.
+
 ## Delivery
 
 1. Commit and push coherent checkpoints as work progresses. Exclude local profiles and unrelated files. Open the PR when ready.
