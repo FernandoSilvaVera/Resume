@@ -5,3 +5,7 @@
 - [Branches, commits and reviews](development/workflow.md)
 - [Checks by impact](testing/README.md)
 - [Agent entry point](../AGENTS.md)
+- [Commands](development/commands.md)
+- [Design system](design-system/README.md)
+- [Releases](deployment/README.md)
+- [Decisions](decisions/README.md)
