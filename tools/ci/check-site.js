@@ -13,8 +13,8 @@ const composition = load(input);
 const { profile, activity } = composition;
 profile.pdf ||= "CV.pdf";
 const site = path.join(root, "site");
-const links = require("./check-discovery").checkDiscovery(site, composition);
 const downloads = downloadFiles(profile.pdf);
+const links = require("./check-discovery").checkDiscovery(site, composition, downloads);
 assert.equal(new Set(downloads).size, downloads.length, "Duplicate PDF path");
 for (const page of ["index.html", "comparar.html"]) {
   const html = fs.readFileSync(path.join(site, page), "utf8");

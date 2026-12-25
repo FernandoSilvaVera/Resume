@@ -45,4 +45,12 @@ function publishApache(folder, enabled, downloads) {
   if (enabled) fs.writeFileSync(file, output, { flag: "wx" });
 }
 
-module.exports = { link, publishApache };
+function verifyApache(folder, enabled, downloads) {
+  const file = path.join(folder, ".htaccess");
+  if (fs.existsSync(file) && !fs.lstatSync(file).isFile()) throw new Error("Invalid Apache configuration");
+  const actual = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+  if (enabled && actual !== managed(apacheRules(downloads))) throw new Error("Incorrect Apache rules");
+  if (!enabled && actual.includes(marker)) throw new Error("Unexpected managed Apache rules");
+}
+
+module.exports = { link, publishApache, verifyApache };
