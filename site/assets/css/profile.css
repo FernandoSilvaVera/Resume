@@ -369,7 +369,9 @@ h3 {
 .skills svg {
   width: 14px;
   height: 14px;
-  color: var(--mint);
+  background: white;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px white;
 }
 .employer a {
   text-decoration: underline;
@@ -528,7 +530,8 @@ h3 {
     font-size: 13px;
   }
   .skills svg {
-    color: var(--mid);
+    background: none;
+    box-shadow: none;
   }
   .sidebar-details {
     display: contents;

@@ -19,7 +19,7 @@ function renderTechnologies(html) {
     }
     const { label, icon = id } = catalog[id];
     const graphic = catalog[icon];
-    if (!/^[a-z0-9-]+$/.test(icon) || !graphic?.path || !/^[Mm][MmZzLlHhVvCcSsQqTtAa0-9 .,+eE-]+$/.test(graphic.path)) {
+    if (!/^[a-z0-9-]+$/.test(icon) || !graphic) {
       throw new Error("Icono SVG incorrecto para " + id);
     }
     const symbol = prefix + "-" + icon;
@@ -47,14 +47,26 @@ function renderTechnologies(html) {
     `${opening}${renderLabel(sectors, "sector", key)}</span>`
   );
 
-  // Un único trazado por icono, también al abrir el HTML directamente desde disco.
+  // Los alias y las listas comparten un símbolo, incluso si tiene varias capas de color.
   const symbols = Array.from(icons.keys()).sort().map((id) => {
-    const { path, outline, size = 24 } = icons.get(id);
+    const graphic = icons.get(id);
+    const { layers = [graphic], size = 24 } = graphic;
     if (!Number.isInteger(size) || size <= 0) throw new Error("Tamaño de icono incorrecto para " + id);
-    const style = outline
-      ? 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
-      : 'fill="currentColor"';
-    return `      <symbol id="${id}" viewBox="0 0 ${size} ${size}"><path ${style} d="${path}"/></symbol>`;
+    if (!Array.isArray(layers) || !layers.length) throw new Error("Faltan trazados para " + id);
+    const paths = layers.map(({ path, color, outline }) => {
+      if (!/^[Mm][MmZzLlHhVvCcSsQqTtAa0-9 .,+eE-]+$/.test(path)) {
+        throw new Error("Trazado SVG incorrecto para " + id);
+      }
+      if ((color !== undefined || id.startsWith("tech-")) && !/^#[0-9a-f]{6}$/i.test(color)) {
+        throw new Error("Color SVG incorrecto para " + id);
+      }
+      const paint = color ?? "currentColor";
+      const style = outline
+        ? `fill="none" stroke="${paint}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`
+        : `fill="${paint}"`;
+      return `<path ${style} d="${path}"/>`;
+    });
+    return `      <symbol id="${id}" viewBox="0 0 ${size} ${size}">${paths.join("")}</symbol>`;
   });
   return result.replace(sprite, (_, opening) => [opening, ...symbols, "    </svg>"].join("\n"));
 }

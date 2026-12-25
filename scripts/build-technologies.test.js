@@ -56,3 +56,31 @@ test("detecta sectores desconocidos o sin clave", () => {
   assert.throws(() => renderTechnologies(example("go") + sector("errata")), /Sector desconocido/);
   assert.throws(() => renderTechnologies(example("go") + '<span class="sector">Moda</span>'), /data-sector/);
 });
+
+test("los símbolos de tecnología conservan sus colores y los sectores heredan el del texto", () => {
+  const page = renderTechnologies(example(Object.keys(catalog).join(" ")) + sector("saas-b2b"));
+  for (const [, paths] of page.matchAll(/<symbol id="tech-[^"]+"[^>]*>(.*?)<\/symbol>/g)) {
+    assert.doesNotMatch(paths, /currentColor/);
+    assert.match(paths, /(?:fill|stroke)="#[0-9a-f]{6}"/i);
+  }
+  assert.match(page, /id="sector-saas-b2b"[^>]*><path [^>]*stroke="currentColor"/);
+  for (const [id, colors] of [["gitlab", ["#E24329", "#FC6D26", "#FCA326"]], ["php", ["#777BB3", "#000000", "#FFFFFF"]]]) {
+    const paths = page.split(`id="tech-${id}"`)[1].split("</symbol>")[0];
+    for (const color of colors) assert.ok(paths.includes(`fill="${color}"`));
+  }
+  assert.equal(renderTechnologies(page), page);
+});
+
+test("se rechazan colores externos y trazados inválidos en cualquier capa", () => {
+  const layer = catalog.gitlab.layers[1];
+  const original = { ...layer };
+  try {
+    layer.color = "url(https://example.org)";
+    assert.throws(() => renderTechnologies(example("gitlab")), /Color SVG/);
+    layer.color = original.color;
+    layer.path = 'M0 0"/>';
+    assert.throws(() => renderTechnologies(example("gitlab")), /Trazado SVG/);
+  } finally {
+    Object.assign(layer, original);
+  }
+});

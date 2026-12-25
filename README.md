@@ -22,6 +22,8 @@ node --test scripts/build-technologies.test.js
 
 Se utilizan trazados propios, de [Simple Icons](https://github.com/simple-icons/simple-icons) (CC0) y de [Devicon](https://github.com/devicons/devicon) (MIT, aviso incluido en el HTML). El catálogo identifica los trazados importados.
 
+Cada tecnología define su propio color con `color` en formato `#RRGGBB`. Para un logotipo de varios colores, sustituye `path` y `color` por una lista `layers` de objetos con esos dos campos, en orden de dibujo. Por ejemplo, GitLab usa varias capas y Laravel una sola. Los alias comparten los colores del símbolo original. Los sectores heredan el color del texto si se omite `color`.
+
 ## Calendario del CV
 
 El SVG conserva el aspecto del calendario al imprimir. La web y el PDF leen la fecha inicial y los recuentos diarios de `data-start` y `data-counts` en `site/index.html`. Al actualizar la actividad, usa la misma consulta de GitHub para los recuentos, los colores del SVG, el total y la fecha de corte.
