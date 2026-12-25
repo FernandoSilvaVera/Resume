@@ -29,6 +29,7 @@ Node 22 runs unit and integration tests without an install. For browser and PDF 
 
 - **Integration** checks local Markdown links, repeated reference builds and an isolated starter. The starter test removes its source, reruns the bundled unit tests and edits the fictional profile.
 - **Browser** exercises every registered design and palette at 320, 390 and 1240 px. It checks overflow, native print invocation, preview controls and entry order after print.
+- **Editor** checks the portable app in Chrome. It covers invalid drafts, live preview, saved data, backup, conflicting edits and cross-origin rejection.
 - **PDF** tests synthetic calendar geometry and opens every generated download from a long fictional profile. It checks A4 dimensions, blank pages, entry order, the project link and one-day annotation.
 - **Visual review** covers typography, contrast, keyboard focus and clipping. Attach matching before and after captures to the PR. Historical screenshots are review evidence rather than executable assertions.
 

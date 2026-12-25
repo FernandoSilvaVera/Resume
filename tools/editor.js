@@ -61,6 +61,14 @@ listen(async (req, res) => {
         res.writeHead(200, { "Content-Type": type + "; charset=utf-8" });
         return res.end(body);
       }
+      const route = req.url.split("?")[0];
+      if (route === "/comparar.html" || route === "/index.html") {
+        const profile = JSON.parse(readData(local, "cv.json"));
+        const page = renderProfile(profile);
+        res.setHeader("X-Frame-Options", "SAMEORIGIN");
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+        return res.end(route === "/index.html" ? page.html : page.comparator);
+      }
       if (req.url.startsWith("/assets/")) return serve(req, res);
       if (req.url === "/profile" && req.headers["x-resume-editor"] === "1") {
         const source = readData(local, "cv.json").toString();

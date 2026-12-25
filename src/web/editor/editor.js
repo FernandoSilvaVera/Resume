@@ -54,6 +54,7 @@ async function preview() {
 function changed() {
   revision++;
   dirty = true;
+  $("#gallery").hidden = true;
   save.disabled = true;
   statusLine.textContent = "Updating preview…";
   clearTimeout(timer);
@@ -68,6 +69,7 @@ save.onclick = async () => {
     const result = await request("/save", { profile, original: data.source });
     data.source = result.source;
     dirty = false;
+    $("#gallery").hidden = false;
     notify();
     statusLine.textContent = "Saved locally";
   } catch (error) {

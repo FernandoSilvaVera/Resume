@@ -19,6 +19,7 @@ function serve(req, res) {
     );
     const mime = types[path.extname(file)];
     if (!file.startsWith(root + path.sep) || !mime || !fs.statSync(file).isFile()) throw new Error();
+    if (path.extname(file) === ".woff2") res.setHeader("Access-Control-Allow-Origin", "*");
     res.writeHead(200, { "Content-Type": mime, "Cache-Control": "no-store" });
     fs.createReadStream(file).pipe(res);
   } catch {
