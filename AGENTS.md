@@ -14,7 +14,7 @@ Build a static CV from one profile. Keep the public example, local data and refe
 | [template](template/AGENTS.md) | Shared markup and preview |
 | [scripts](scripts/AGENTS.md) | Rendering, catalogs, PDF and export |
 | [site](site/) | Reference site and shared browser assets |
-| src, dist | Historical Bootstrap theme |
+| [legacy](legacy/bootstrap/) | Historical Bootstrap theme |
 
 Read the local guide for each affected area, including when working from the root. Follow [the contribution workflow](docs/development/workflow.md).
 

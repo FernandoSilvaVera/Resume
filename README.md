@@ -13,6 +13,8 @@ With Node 22, run `npm run cv:init`, edit `profile/cv.json` and run `npm start`.
 | `profiles/` | Published reference data |
 | `scripts/` | Generator, catalogs, PDF and tests |
 | `site/` | Reference site and browser assets |
-| `src/`, `dist/` | Historical Bootstrap theme |
+| `legacy/bootstrap/` | Historical Bootstrap theme |
+
+To rebuild the historical theme, run `npm ci --prefix legacy/bootstrap` and `npm run build:legacy`.
 
 [Setup and PDF](template/README.md) · [Project guide](docs/README.md) · [Contributing](docs/development/workflow.md) · [License](LICENSE)
