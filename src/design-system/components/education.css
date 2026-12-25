@@ -25,3 +25,6 @@
   margin-top: 3px;
   font-size: var(--secondary);
 }
+.education .work h3 {
+  text-wrap: balance;
+}
