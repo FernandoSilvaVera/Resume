@@ -89,3 +89,35 @@ aside .muted {
     display: none;
   }
 }
+
+/* Keep room for qualifications when skill groups share the first sidebar. */
+@container (min-width: 210mm) {
+  :root[data-featured-skills]:not([data-header="wide"]) #perfil aside {
+    padding-block: 26px;
+
+    .pic {
+      width: 112px;
+      height: 112px;
+      margin-bottom: 18px;
+    }
+    .contact > * + * {
+      margin-top: 7px;
+    }
+    .group + :is(.group, .sidebar-details) {
+      margin-top: 15px;
+      padding-top: 15px;
+    }
+    .distinction + .distinction {
+      padding-top: 0;
+    }
+    .skills > div + div {
+      margin-top: 11px;
+    }
+    .skills .tools {
+      row-gap: 5px;
+    }
+    .skills li {
+      font-size: 12px;
+    }
+  }
+}
