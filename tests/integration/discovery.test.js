@@ -69,6 +69,13 @@ test("owner builds keep custom Apache settings and remove managed rules on opt-o
   assert.match(rules, /cv\/designs\/compacto-verde/);
   build({ apacheDiscovery: true });
   assert(!fs.existsSync(config));
+  build(options);
+  fs.appendFileSync(config, "DirectoryIndex index.html\n");
+  const edited = fs.readFileSync(config, "utf8");
+  for (const settings of [options, {}]) {
+    assert.throws(() => build(settings), /edited Apache/);
+    assert.equal(fs.readFileSync(config, "utf8"), edited);
+  }
   fs.writeFileSync(config, "# Custom");
   assert.throws(() => build(options), /existing Apache rules/);
   assert.equal(fs.readFileSync(config, "utf8"), "# Custom");

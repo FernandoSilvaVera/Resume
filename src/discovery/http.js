@@ -1,3 +1,4 @@
+const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -9,7 +10,7 @@ function apacheRules(downloads) {
     if (!/^cv\/(?:designs\/)?[a-zA-Z0-9_-]+\.pdf$/.test(file)) throw new Error("Invalid PDF path");
     return file.replace(".", "[.]");
   });
-  return marker + `RewriteEngine On
+  return `RewriteEngine On
 RewriteCond %{HTTP:Accept} =text/markdown [NC]
 RewriteRule ^(index[.]html)?$ CV.md [END]
 RewriteRule ^cv[.]md$ CV.md [END]
@@ -23,16 +24,25 @@ Header set Link '${link}' "expr=%{REQUEST_URI} =~ m#^/(index[.]html|${paths.join
 `;
 }
 
+function managed(rules) {
+  return marker + "# " + createHash("sha256").update(rules).digest("hex") + "\n" + rules;
+}
+
 function publishApache(folder, enabled, downloads) {
+  const output = enabled && managed(apacheRules(downloads));
   const file = path.join(folder, ".htaccess");
   if (fs.existsSync(file)) {
-    if (!fs.lstatSync(file).isFile() || !fs.readFileSync(file, "utf8").startsWith(marker)) {
+    const current = fs.lstatSync(file).isFile() ? fs.readFileSync(file, "utf8") : "";
+    if (!current.startsWith(marker)) {
       if (enabled) throw new Error("Keep existing Apache rules and merge discovery settings manually.");
       return;
     }
+    const body = current.slice(current.indexOf("\n", marker.length) + 1);
+    if (managed(body) !== current) throw new Error("Keep edited Apache rules and resolve changes manually.");
+    if (output === current) return;
     fs.unlinkSync(file);
   }
-  if (enabled) fs.writeFileSync(file, apacheRules(downloads), { flag: "wx" });
+  if (enabled) fs.writeFileSync(file, output, { flag: "wx" });
 }
 
 module.exports = { link, publishApache };
