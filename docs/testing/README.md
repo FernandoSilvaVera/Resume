@@ -15,7 +15,6 @@ flowchart LR
 | --- | --- | --- |
 | Pure functions and rendering | `src/**/*.test.js` | `npm test` |
 | Guides, links or build outputs | [Integration](../../tests/integration/) | `npm run test:integration` |
-| Export allowlist | [Portable starter](../../tests/integration/starter.test.js) | `npm run test:starter` |
 | UI, URLs, breakpoints or pagination | [Browser](../../tests/browser/) | `npm run test:browser` |
 | Calendar geometry or downloads | [PDF](../../tests/pdf/) | `npm run test:pdf` |
 
@@ -27,14 +26,13 @@ Node 22 runs unit and integration tests without an install. For browser and PDF 
 
 ## Coverage boundaries
 
-- **Integration** checks local Markdown links, repeated reference builds and an isolated starter. The starter test removes its source, reruns the bundled unit tests and fills the blank Markdown template.
-- **Browser** exercises every registered design and palette at 320, 390 and 1240 px. It checks overflow, native print invocation, preview controls and entry order after print.
-- **Editor** checks the portable app in Chrome. It covers invalid drafts, live preview, saved data, backup, conflicting edits and cross-origin rejection.
+- **Integration** checks local Markdown links, source isolation, a blank template, and repeated reference builds.
+- **Browser** exercises every registered design and palette at 320, 390 and 1240 px. It checks that the preview serves only generated files, rejects write methods and handles overflow, native print invocation, preview controls and entry order after print.
 - **PDF** tests synthetic calendar geometry and opens every generated download from a long fictional profile. It checks A4 dimensions, blank pages, entry order, the project link and one-day annotation.
 - **Visual review** covers typography, contrast, keyboard focus and clipping. Attach matching before and after captures to the PR. Historical screenshots are review evidence rather than executable assertions.
 
 ## Adding coverage
 
-Keep fast tests beside the implementation. Name Node tests `*.test.js` and Python geometry tests `test_*.py`. Use an isolated workspace for filesystem effects. Start with a failing case and verify the fix against the same input. When adding a unit test or source to a portable module, check the [starter manifest](../../src/export/starter.js).
+Keep fast tests beside the implementation. Name Node tests `*.test.js` and Python geometry tests `test_*.py`. Use an isolated workspace for filesystem effects. Start with a failing case and verify the fix against the same input.
 
 See [architecture](../architecture/README.md), [CI jobs](../ci/README.md) and [release checks](../deployment/README.md).

@@ -4,12 +4,11 @@ const path = require("node:path");
 const fs = require("node:fs");
 const { execFileSync } = require("node:child_process");
 const { colors, designs, resolve } = require("../../src/core/appearance");
-const { testEnv, workspace, longProfile, render } = require("../fixtures/workspace.cjs");
+const { testEnv, workspace, buildLongProfile } = require("../fixtures/workspace.cjs");
 
 test("generated downloads preserve A4 pages, links, entries and one-day annotations", t => {
   const root = workspace(t);
-  const profile = longProfile();
-  render(root, profile, [1]);
+  const entries = buildLongProfile(root, [1]);
   // Use the installed test browser without copying node_modules into the fixture.
   execFileSync(process.execPath, ["src/pdf/build-presentations.js"], {
     cwd: root,
@@ -25,7 +24,7 @@ test("generated downloads preserve A4 pages, links, entries and one-day annotati
   }
   execFileSync("python3", [
     path.join(__dirname, "check_downloads.py"),
-    String(profile.sections[0].items.length),
+    String(entries.length),
     ...files,
   ], { cwd: path.join(root, "public"), stdio: "inherit" });
 });

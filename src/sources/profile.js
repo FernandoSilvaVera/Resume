@@ -58,10 +58,10 @@ function remote({ repo, ref }) {
   } finally { clean(); }
 }
 
-function select({ owner = false, editor = false } = {}) {
+function select({ owner = false } = {}) {
   const configured = settings();
-  if (configured.repo && (editor || owner))
-    throw new Error("Use a local checkout for editing or publishing a reference site");
+  if (configured.repo && owner)
+    throw new Error("Use a local checkout for publishing a reference site");
   const folder = configured.folder ?? (configured.repo ? remote(configured)
     : owner ? path.join(root, "profiles/example") : local);
   if (!fs.existsSync(path.join(folder, "CV.md"))) {
@@ -78,8 +78,7 @@ function readData(folder, file) {
 }
 
 function load({ folder, file }) {
-  const source = readData(folder, file).toString();
-  return { ...parseMarkdown(source), source };
+  return parseMarkdown(readData(folder, file).toString());
 }
 
-module.exports = { settings, select, readData, load, local };
+module.exports = { select, readData, load };

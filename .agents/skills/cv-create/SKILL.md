@@ -9,7 +9,6 @@ Read [source selection](../../../docs/architecture/sources.md). Check the resolv
 
 - Existing CV.md. Verify the owner and destination. Use the existing document. For a remote source, use a local checkout for edits.
 - First CV. Copy [the template](../../../profiles/template/) including `.gitignore` to a **new** sibling folder. Leave existing paths intact. Use a local repository if requested. Creating or publishing a remote requires authorization.
-- Portable starter. Use its existing `profiles/local/CV.md`. Never replace an edited profile with the template.
 
 Connect the chosen folder with `RESUME_LOCAL_PATH` in Resume's ignored `.env`. Preserve other settings. If another CV is selected, use `--profile` for a temporary preview unless asked to switch. Confirm the effective source before writing.
 

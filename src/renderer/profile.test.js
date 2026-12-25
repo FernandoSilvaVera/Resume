@@ -36,7 +36,7 @@ test("Render profile counts with palette variables", () => {
   assert.throws(() => calendar({ ...contributions, counts: [-1] }, () => ""), /Calendar/);
 });
 
-test("the English starter and existing Spanish profiles keep their own labels", () => {
+test("the English example and existing Spanish profiles keep their own labels", () => {
   const contributions = { start: "2025-01-05", counts: [1, 2] };
   const en = render(data, { contributions });
   assert.match(en.html, /lang="en"/);

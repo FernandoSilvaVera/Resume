@@ -12,6 +12,10 @@ const types = {
   ".pdf": "application/pdf",
 };
 function serve(req, res) {
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.writeHead(405, { Allow: "GET, HEAD" });
+    return res.end();
+  }
   try {
     const url = new URL(req.url, "http://127.0.0.1");
     const file = fs.realpathSync(
@@ -21,6 +25,7 @@ function serve(req, res) {
     if (!file.startsWith(root + path.sep) || !mime || !fs.statSync(file).isFile()) throw new Error();
     if (path.extname(file) === ".woff2") res.setHeader("Access-Control-Allow-Origin", "*");
     res.writeHead(200, { "Content-Type": mime, "Cache-Control": "no-store" });
+    if (req.method === "HEAD") return res.end();
     fs.createReadStream(file).pipe(res);
   } catch {
     res.writeHead(404);
@@ -28,11 +33,7 @@ function serve(req, res) {
   }
 }
 
-function listen(handler, route = "") {
-  const port = Number(process.env.PORT || 8080);
-  const server = http.createServer(handler);
-  server.listen(port, "127.0.0.1", () => console.log("http://127.0.0.1:" + server.address().port + "/" + route));
-}
-
-if (require.main === module) listen(serve);
-module.exports = { serve, listen };
+const server = http.createServer(serve);
+server.listen(Number(process.env.PORT || 8080), "127.0.0.1", () => {
+  console.log("http://127.0.0.1:" + server.address().port + "/");
+});

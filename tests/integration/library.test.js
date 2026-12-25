@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { workspace, run } = require("../fixtures/workspace.cjs");
 
-test("adding a template and palette updates browser assets, PDF paths and editor suggestions", t => {
+test("adding a template and palette updates browser assets, PDF paths and profile validation", t => {
   const root = workspace(t);
   const system = path.join(root, "src/design-system");
   const dir = path.join(system, "templates/simplicity");

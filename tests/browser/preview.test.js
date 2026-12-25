@@ -1,7 +1,7 @@
 // Exercise a fictional profile in a disposable copy. Never touch a user's local build.
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { example, testEnv, workspace, run, longProfile, render } = require("../fixtures/workspace.cjs");
+const { example, testEnv, workspace, run, buildLongProfile } = require("../fixtures/workspace.cjs");
 const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const { chromium } = require("playwright");
@@ -18,6 +18,15 @@ test("all CV variants, preview navigation and print ordering", async t => {
     const [address] = await once(server.stdout, "data", { signal: AbortSignal.timeout(10000) });
     const url = address.toString().trim();
     assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/$/);
+    assert.equal((await fetch(url, { method: "HEAD" })).status, 200);
+    for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
+      const response = await fetch(url, { method });
+      assert.equal(response.status, 405);
+      assert.equal(response.headers.get("allow"), "GET, HEAD");
+    }
+    for (const route of ["profile", "save", "preview", "profiles/example/CV.md", ".env"]) {
+      assert.equal((await fetch(url + route)).status, 404);
+    }
     browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
     const page = await browser.newPage();
     const errors = [];
@@ -67,8 +76,7 @@ test("all CV variants, preview navigation and print ordering", async t => {
     assert.equal(await page.locator("#design").inputValue(), "editorial");
     assert.equal(await page.locator("#color").inputValue(), "azul");
 
-    const profile = longProfile();
-    render(root, profile);
+    const expected = buildLongProfile(root);
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
     assert(await page.locator(".sheet").count() > 1);
@@ -76,7 +84,7 @@ test("all CV variants, preview navigation and print ordering", async t => {
     const sequence = await ids();
     await page.pdf({ preferCSSPageSize: true, printBackground: true });
     assert.deepEqual(await ids(), sequence);
-    assert.deepEqual(sequence.filter(id => id.startsWith("job-")), profile.sections[0].items.map(item => item.id));
+    assert.deepEqual(sequence.filter(id => id.startsWith("job-")), expected);
     assert.deepEqual(errors, []);
   } finally {
     server?.kill();

@@ -4,7 +4,7 @@ const { designs, colors, resolve } = require("../src/core/appearance");
 const { render } = require("../src/renderer/render");
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "site");
-const { select, readData, load, local } = require("../src/sources/profile");
+const { select, readData, load } = require("../src/sources/profile");
 
 const resources = {
   "src/web/preview/preview.js": "assets/js/preview.js",
@@ -16,7 +16,7 @@ const resources = {
   "src/web/resume/pagination.js": "assets/js/pagination.js",
 };
 
-function renderProfile(profile, folder = local, owner = false, pdf = "", activity) {
+function renderProfile(profile, folder, owner, pdf, activity) {
   require("../src/core/profile").validate(profile);
   const image = (file) => {
     const ext = path.extname(file).toLowerCase();
@@ -39,14 +39,14 @@ function renderProfile(profile, folder = local, owner = false, pdf = "", activit
   return render(profile, { image, contributions: activity, pdf });
 }
 
-function publishAssets(output = path.join(root, "public")) {
+function publishAssets(output) {
   for (const [source, target] of Object.entries(resources)) {
     fs.cpSync(path.join(root, source), path.join(output, target), { recursive: true });
   }
   require("../src/design-system/library").publishStyles(output);
 }
 
-function downloadFiles(output, filename = "CV.pdf") {
+function downloadFiles(output, filename) {
   const downloads = new Set();
   for (const design of Object.keys(designs)) {
     for (const color of colors) {
@@ -116,4 +116,4 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { checkDestination, resources, build, renderProfile, publishAssets, downloadFiles };
+module.exports = { checkDestination, build };

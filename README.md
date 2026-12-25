@@ -64,7 +64,7 @@ flowchart LR
   D --> F[A4 PDFs]
 ```
 
-[MyResume](https://github.com/FernandoSilvaVera/MyResume) shows how a separate public profile works. Your own profile can stay local. The ignored `.env` in Resume selects the [source](docs/architecture/sources.md).
+[MyResume](https://github.com/FernandoSilvaVera/MyResume) shows how a separate public profile works. Your own profile can stay local. The agent edits CV.md directly. Readers can compare layouts, follow links and download a PDF without changing the saved profile. The ignored `.env` in Resume selects the [source](docs/architecture/sources.md).
 
 | Root directory | Responsibility |
 | --- | --- |
@@ -72,12 +72,11 @@ flowchart LR
 | [.github/](.github/) | Pull request template |
 | [docs/](docs/README.md) | Architecture, setup, testing and release guides |
 | [profiles/](profiles/) | Blank template, fictional example and ignored local profile |
-| [src/](src/) | Profile reader, validation, catalogs, layouts, rendering and export |
+| [src/](src/) | Profile reader, validation, catalogs, layouts, rendering and PDF generation |
 | [tests/](tests/) | Integration, browser and PDF checks with fictional data |
 | [tools/](tools/) | Agent tooling for builds, preview and CI checks |
 | `public/` | Generated personal website and downloads |
 | `site/` | Generated reference release |
-| `starter/` | Portable source copy with a blank local CV |
 
 ## Contribute
 

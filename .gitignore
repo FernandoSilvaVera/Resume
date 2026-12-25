@@ -1,6 +1,7 @@
 node_modules
 .DS_Store
 /public/
+# Existing standalone copies may contain personal profiles.
 /starter/
 /site/
 /.site-source
