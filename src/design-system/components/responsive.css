@@ -1,7 +1,10 @@
 /* Apply the narrow layout after measuring A4 breaks. */
+main {
+  container-type: inline-size;
+}
 @media screen {
   main:not(.measuring) {
-    container: cv / inline-size;
+    container-name: cv;
   }
 }
 @media screen and (max-width: 830px) {
@@ -243,8 +246,8 @@
   .pic .initials { width: 60px; height: 60px; border-radius: 50%; font-size: 22px; }
 }
 @container cv (max-width: 830px) {
-  .group.featured-skills {
-    order: 2;
+  :root:not([data-header="wide"]) #perfil :is(.distinction, .featured-skills, .contributions) {
+    order: 4;
   }
   [data-featured-skills] .skills .tools li {
     font-size: 13px;

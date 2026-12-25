@@ -1,7 +1,7 @@
 // Exercise a fictional profile in a disposable copy. Never touch a user's local build.
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { example, testEnv, workspace, run, buildLongProfile } = require("../fixtures/workspace.cjs");
+const { compose, example, testEnv, workspace, run, buildLongProfile } = require("../fixtures/workspace.cjs");
 const { spawn } = require("node:child_process");
 const { once } = require("node:events");
 const { chromium } = require("playwright");
@@ -81,6 +81,34 @@ test("all CV variants, preview navigation and print ordering", async t => {
     await page.locator("#design").waitFor();
     assert.equal(await page.locator("#design").inputValue(), "editorial");
     assert.equal(await page.locator("#color").inputValue(), "azul");
+
+    // A compact skills sidebar should not force a second sheet just for education.
+    fixture.contacts.push({ text: "LinkedIn" }, { text: "+1 202 555 0100" });
+    fixture.skills = [
+      { label: "Development", featured: true, tech: ["javascript", "react", "html", "css"] },
+      { label: "Services", featured: true, tech: ["python", "sql", "php", "go"] },
+      { label: "Tools", featured: true, tech: ["git", "docker", "gitlab", "figma"] },
+    ];
+    fixture.sections.find(section => section.kind === "education").placement = "sidebar";
+    compose(root, undefined, fixture, undefined, { publicMarkdownUrl: "https://example.org/CV.md", publicSiteUrl: "https://cv.example.org/" });
+    run(root, "tools/build.js", "--profile", "tests/fixtures");
+    for (const design of Object.keys(designs)) {
+      await page.goto(url + "?design=" + design);
+      await page.evaluate(() => document.fonts.ready);
+      for (const media of ["screen", "print"]) {
+        await page.emulateMedia({ media });
+        await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+        assert.equal(await page.locator(".sheet").count(), 1, design + " " + media);
+        assert.equal(await page.locator("#perfil .study-period").count(), 1);
+      }
+      await page.emulateMedia({ media: "screen" });
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(url + "?design=actual");
+    await page.evaluate(() => document.fonts.ready);
+    const top = selector => page.locator(selector).first().evaluate(el => el.getBoundingClientRect().top);
+    assert(await top("article") < await top(".featured-skills"));
+    assert(await top("article") < await top(".distinction"));
 
     const expected = buildLongProfile(root, undefined, { publicMarkdownUrl: "https://example.org/CV.md", publicSiteUrl: "https://cv.example.org/", publishMarkdown: true });
     const home = await fetch(url);
