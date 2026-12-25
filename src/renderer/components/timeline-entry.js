@@ -1,5 +1,6 @@
 const { text } = require("../shared/html");
 const { link } = require("../shared/links");
+const { period } = require("../shared/period");
 const { tools } = require("../shared/tools");
 
 function timelineEntry(item, { image, labels, id }) {
@@ -10,17 +11,20 @@ function timelineEntry(item, { image, labels, id }) {
       : "";
   const label = text(item.title);
   const title = `<h3>${item.url ? link(item.url, label) : label}</h3>`;
-  const employer = item.company
-    ? `<div class="company">${logo}<span class="company-name">${text(item.company)}</span></div>`
+  const dates = period(item, labels.locale);
+  const organization = item.institution || item.company;
+  const nameClass = item.institution ? "institution" : "company-name";
+  const employer = organization
+    ? `<div class="company">${logo}<span class="${nameClass}">${text(organization)}</span></div>`
     : title;
   return `<article${id(item.id)}>
   <div class="employer">
     ${employer}
     ${item.sector ? `<span class="sector" data-sector="${text(item.sector)}"></span>` : ""}
-    ${item.dates ? `<span class="dates">${text(item.dates)}</span>` : ""}
+    ${dates ? `<span class="dates">${text(dates)}</span>` : ""}
   </div>
   <div class="work">
-    ${item.company ? title : ""}
+    ${organization ? title : ""}
     ${item.description ? `<p>${text(item.description)}</p>` : ""}
     ${item.achievements ? "<ul>" + item.achievements.split("\n").map(line => "<li>" + text(line) + "</li>").join("") + "</ul>" : ""}${tools(item.tech, labels)}
   </div>

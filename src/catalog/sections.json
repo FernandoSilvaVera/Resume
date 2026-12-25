@@ -3,7 +3,7 @@
   "experience": { "label": "Experiencia profesional", "labelEn": "Work experience", "icon": "experience" },
   "freelance": { "label": "Experiencia freelance", "labelEn": "Freelance experience", "icon": "freelance" },
   "projects": { "label": "Experiencia personal", "labelEn": "Personal projects", "icon": "projects" },
-  "education": { "label": "Formación", "labelEn": "Education" },
+  "education": { "label": "Formación", "labelEn": "Education", "icon": "education" },
   "certifications": { "label": "Certificaciones", "labelEn": "Certifications", "icon": "award" },
   "skills": { "label": "Tecnologías", "labelEn": "Technologies" },
   "languages": { "label": "Idioma", "labelEn": "Languages" },

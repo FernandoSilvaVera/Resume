@@ -7,7 +7,7 @@ const { calendar } = require("./components/calendar");
 test("Render both documents and preserve sections", () => {
   const { html, comparator } = render(data);
   assert.match(html, /Alex Rivera/);
-  assert.equal((html.match(/<article/g) || []).length, 4);
+  assert.equal((html.match(/<article/g) || []).length, 5);
   assert.match(comparator, /data-default-design="compacto"/);
   assert.doesNotMatch(html, /calendar-grid|\.pdf\?|<section[^>]*undefined/);
   assert.match(html, /href="#projects"/);

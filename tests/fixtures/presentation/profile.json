@@ -54,8 +54,6 @@
       ]
     }
   ],
-  "education": "Web Application Development",
-  "school": "Example College · 2020",
   "languages": "English",
   "sections": [
     {
@@ -126,6 +124,19 @@
       "id": "projects",
       "title": "Personal projects",
       "icon": "projects"
+    },
+    {
+      "id": "education",
+      "kind": "education",
+      "placement": "main",
+      "items": [
+        {
+          "title": "Web Application Development",
+          "institution": "Example College",
+          "start": "Sep 2018",
+          "end": "Jun 2020"
+        }
+      ]
     }
   ]
 }

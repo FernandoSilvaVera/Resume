@@ -1,7 +1,8 @@
 const { timeline } = require("../components/timeline");
+const { education } = require("../components/education");
 
 function content(sections, image, labels) {
-  const ids = new Set(["perfil", "stack", "education", "about", "cv-icons"]);
+  const ids = new Set(["perfil", "stack", "about", "cv-icons"]);
   function id(value) {
     if (!value) return "";
     if (!/^[a-z][a-z0-9-]*$/.test(value) || ids.has(value))
@@ -10,9 +11,13 @@ function content(sections, image, labels) {
     return ` id="${value}"`;
   }
   const context = { image, labels, id };
-  return sections.filter(section => section.items.length)
-    .map(section => timeline(section, context))
-    .join("\n");
+  const visible = sections.filter(section => section.items.length);
+  const study = visible.find(section => section.placement === "sidebar");
+  const main = visible.filter(section => section !== study);
+  return {
+    sections: main.map(section => timeline(section, context)).join("\n"),
+    education: study ? education(study, context) : "",
+  };
 }
 
 module.exports = { content };
