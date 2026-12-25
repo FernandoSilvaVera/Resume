@@ -25,3 +25,9 @@ Use a Sunday `start` in YYYY-MM-DD format, `counts` with one nonnegative integer
 Use relative paths such as `photo: images/portrait.jpg` and `logo: images/companies/acme.svg`. Use regular PNG, JPEG, WebP or SVG files under `images/`. Map approved images in profile.json. Leave biography prose intact. Review SVGs before use.
 
 Both builds embed only referenced images. An optional `images/favicon.svg` overrides the initials icon. Omit image fields when no picture is available.
+
+## Public Markdown link
+
+Default to private. Only after explicit authorization, add `publicMarkdownUrl` to `source.json`. Use a public HTTPS link to the raw Markdown without credentials, query or fragment. Verify the unauthenticated response matches CV.md and review its entire contents, including material omitted from the visual CV. Omit the field for private sources.
+
+The first contact group and the HTML alternate link point to the same URL. Print uses a compact label. Repository hints alone never enable these links.

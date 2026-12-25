@@ -18,6 +18,10 @@
     min-height: 0;
     background: none;
   }
+  .agent-print {
+    display: inline;
+  }
+  .agent-screen,
   .day-tip,
   .day-marker,
   .day-controls,

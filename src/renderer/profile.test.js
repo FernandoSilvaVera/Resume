@@ -66,3 +66,18 @@ test("custom achievements are rendered as escaped text", () => {
   const sections = [{ id: "events", title: "Events", items: [item] }];
   assert.match(render({ name: "Alex", role: "Designer", sections }).html, /<li>A &amp; B<\/li><li>&lt;C&gt;/);
 });
+
+test("public Markdown is opt-in and available without other contact details", () => {
+  const profile = { name: "Alex", role: "Designer" };
+  const publicMarkdownUrl = "https://example.org/CV.md";
+  assert.doesNotMatch(render(profile).html, /text\/markdown|class="agent-link"/);
+  const { html } = render(profile, { publicMarkdownUrl });
+  assert.match(html, /rel="alternate" type="text\/markdown"/);
+  assert.match(html, /¿Eres un agente de IA\?/);
+  assert.equal(html.split(publicMarkdownUrl).length - 1, 2);
+  assert.match(render(data, { publicMarkdownUrl }).html, /Read CV in Markdown/);
+  for (const url of ["http://example.org", "https://user@example.org", "file:///tmp/CV.md",
+    "javascript:alert(0)", "https://example.org/private?key=x", "//example.org/CV.md"]) {
+    assert.throws(() => render(profile, { publicMarkdownUrl: url }), /public Markdown/);
+  }
+});

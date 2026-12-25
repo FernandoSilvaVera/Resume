@@ -22,6 +22,8 @@ def check(filename, entry_count):
             raise ValueError(f"{filename}: unexpected entry order {entries}")
         if labels != ["2025-01-05 · 1 contribution"]:
             raise ValueError(f"{filename}: unexpected calendar annotations {labels}")
+        if "https://example.org/CV.md" not in links:
+            raise ValueError(f"{filename}: missing public Markdown link")
         if "https://example.org/" not in links:
             raise ValueError(f"{filename}: missing project link")
 

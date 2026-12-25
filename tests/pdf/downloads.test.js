@@ -8,7 +8,7 @@ const { testEnv, workspace, buildLongProfile } = require("../fixtures/workspace.
 
 test("generated downloads preserve A4 pages, links, entries and one-day annotations", t => {
   const root = workspace(t);
-  const entries = buildLongProfile(root, [1]);
+  const entries = buildLongProfile(root, [1], { publicMarkdownUrl: "https://example.org/CV.md" });
   // Use the installed test browser without copying node_modules into the fixture.
   execFileSync(process.execPath, ["src/pdf/build-presentations.js"], {
     cwd: root,
