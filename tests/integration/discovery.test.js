@@ -80,3 +80,43 @@ test("owner builds keep custom Apache settings and remove managed rules on opt-o
   assert.throws(() => build(options), /existing Apache rules/);
   assert.equal(fs.readFileSync(config, "utf8"), "# Custom");
 });
+
+test("release verification rejects stale or unapproved public biography files", t => {
+  const { checkDiscovery } = require("../../tools/ci/check-discovery");
+  const { readComposition } = require("../../src/sources/composition");
+  const root = workspace(t);
+  const local = path.join(root, "tests/fixtures");
+  const site = path.join(root, "site");
+  compose(root, local, undefined, undefined, {
+    publicSiteUrl: "https://cv.example.org/", publicMarkdownUrl: "https://example.org/CV.md", publishMarkdown: true,
+  });
+  run(root, "tools/build.js", "--owner", "--profile", local);
+  const composition = readComposition(path.join(root, ".generated"), fs.readFileSync(path.join(local, "CV.md")));
+  checkDiscovery(site, composition);
+  fs.appendFileSync(path.join(site, "CV.md"), "edited");
+  assert.throws(() => checkDiscovery(site, composition), /Stale public file/);
+  assert.throws(() => checkDiscovery(site, { ...composition, source: {} }), /Unexpected public file/);
+});
+
+test("release verification catches replaced and stale managed rules but allows custom configurations", t => {
+  const { checkDiscovery } = require("../../tools/ci/check-discovery");
+  const { readComposition } = require("../../src/sources/composition");
+  const { downloadFiles } = require("../../tools/build");
+  const root = workspace(t);
+  const local = path.join(root, "tests/fixtures");
+  const site = path.join(root, "site");
+  compose(root, local, undefined, undefined, {
+    publicSiteUrl: "https://cv.example.org/", publicMarkdownUrl: "https://example.org/CV.md",
+    publishMarkdown: true, apacheDiscovery: true,
+  });
+  run(root, "tools/build.js", "--owner", "--profile", local);
+  const composition = readComposition(path.join(root, ".generated"), fs.readFileSync(path.join(local, "CV.md")));
+  const check = () => checkDiscovery(site, composition, downloadFiles(composition.profile.pdf || "CV.pdf"));
+  check();
+  composition.source.apacheDiscovery = false;
+  assert.throws(check, /Unexpected managed Apache/);
+  fs.writeFileSync(path.join(site, ".htaccess"), "# Custom");
+  check();
+  composition.source.apacheDiscovery = true;
+  assert.throws(check, /Incorrect Apache/);
+});

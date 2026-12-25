@@ -3,8 +3,16 @@ import sys
 import pymupdf as pdf
 
 
-def check(filename, days):
+def check(filename, days, markdown):
     with pdf.open(filename) as doc:
+        xml = doc.get_xml_metadata()
+        if markdown:
+            from xml.etree import ElementTree
+            source = ElementTree.fromstring(xml).findtext(".//{http://purl.org/dc/elements/1.1/}source")
+            if source != markdown or source not in doc.metadata["subject"].splitlines():
+                raise ValueError(f"{filename}: incorrect biography URL")
+        elif "dc:source" in xml:
+            raise ValueError(f"{filename}: unexpected biography metadata")
         if not len(doc):
             raise ValueError(f"{filename}: no pages")
         for page in doc:
@@ -17,6 +25,6 @@ def check(filename, days):
 
 
 if __name__ == "__main__":
-    for item in sys.argv[2:]:
-        check(item, int(sys.argv[1]))
-    print(f"Verified {len(sys.argv) - 2} release PDFs.")
+    for item in sys.argv[3:]:
+        check(item, int(sys.argv[1]), sys.argv[2])
+    print(f"Verified {len(sys.argv) - 3} release PDFs.")
