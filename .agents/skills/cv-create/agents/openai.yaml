@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create a CV"
+  short_description: "Set up a profile from a template or existing CV"
+  default_prompt: "Use $cv-create to set up a profile from a template or existing CV."

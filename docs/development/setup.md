@@ -13,7 +13,7 @@ Use Node 22. Web generation requires no install.
 
 ## Moving existing profiles
 
-Keep any previous local profile or standalone copy intact. Connect its `profiles/local/CV.md` through `RESUME_LOCAL_PATH` or move a copy and its assets into a separate profile repository. Verify the result before changing any published files. For older JSON input follow the [migration guide](../architecture/profiles.md).
+For existing files, follow the [import guide](../../.agents/skills/cv-create/references/import.md). Verify the preview before switching profiles.
 
 ## Edit and preview
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review a CV"
+  short_description: "Review CV content and layout before release"
+  default_prompt: "Use $cv-review to review CV content and layout before release."

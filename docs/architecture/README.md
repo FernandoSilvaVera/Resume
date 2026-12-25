@@ -48,6 +48,6 @@ Apply the [product model](../../.agents/rules/product.md) first. A parallel mana
 | [Design system](../../src/design-system/) | Palettes, layouts, fonts and print rules |
 | [PDF](../../src/pdf/) | Chrome printing and calendar annotations |
 
-[Profile contract](profiles.md) · [Rendering](renderer.md) · [Catalogs](catalog.md) · [PDF](pdf.md)
+[Profile sources](sources.md) · [Markdown contract](markdown.md) · [Rendering](frontend.md#rendering) · [Catalogs](catalog.md) · [PDF](pdf.md)
 
 [Testing architecture](../testing/README.md) · [Continuous integration](../ci/README.md) · [Release process](../deployment/README.md)
