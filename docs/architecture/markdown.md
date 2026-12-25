@@ -1,6 +1,6 @@
 # CV.md contract
 
-[Full example](../../profiles/example/CV.md) · [Reader and writer](../../src/markdown/profile.js)
+[Full example](../../profiles/example/CV.md) · [Markdown parser](../../src/markdown/profile.js)
 
 One Markdown document holds the editable profile. Store images beside it. Keep heading keys in English and write the visible content in the CV language.
 
@@ -45,4 +45,4 @@ I built a booking system.
 
 Only name and role are required. Keep fields on single lines as `- key: value`. For a multiline field, use a JSON-quoted string with `\n` escapes. Use the shared [catalog](catalog.md) keys. Entry fields are `id`, `company`, `logo`, `initials`, `sector`, `dates`, `tech` and `url`. Free text is the description. End an entry with optional `#### Achievements` and one bullet per achievement.
 
-This is a restricted Markdown dialect. Prefix literal headings or bullets in prose with a backslash. Unsupported sections and fields fail validation. Presentation uses the existing profile schema and escapes text. The writer normalizes spacing and field order.
+This is a restricted Markdown dialect. Prefix literal headings or bullets in prose with a backslash. Unsupported sections and fields fail validation. Presentation uses the existing profile schema and escapes text.

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Check the starter"
-  short_description: "Verify a portable CV outside the source tree"
-  default_prompt: "Use $cv-starter to verify a portable cv outside the source tree."

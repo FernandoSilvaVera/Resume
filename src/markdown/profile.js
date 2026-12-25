@@ -1,4 +1,4 @@
-// A small, reversible Markdown grammar. Profile prose is text, never executable markup.
+// Read the restricted Markdown format. Profile prose is text, never executable markup.
 const { validate } = require("../core/profile");
 const { calendar } = require("../renderer/calendar");
 
@@ -103,53 +103,4 @@ function parseMarkdown(source) {
   return { profile, activity };
 }
 
-function toMarkdown(profile, activity) {
-  validate(profile);
-  const lines = ["# " + profile.name, ""];
-  function write(row, keys) {
-    for (const key of keys) {
-      const value = row[key];
-      if (value === undefined) continue;
-      const text = key === "tech" ? value.join(", ") : value;
-      const encoded = /^"|[\r\n]|\s$/.test(text) ? JSON.stringify(text) : text;
-      lines.push(("- " + key + ": " + encoded).trimEnd());
-    }
-  }
-  function body(text) {
-    if (text) lines.push("", text.replace(/^[#\\-]/gm, "\\$&"));
-  }
-  write(profile, identity);
-  body(profile.summary);
-  for (const [heading, [key, label, keys]] of Object.entries(groups)) {
-    if (!profile[key]) continue;
-    lines.push("", "## " + heading);
-    for (const row of profile[key]) {
-      lines.push("", "### " + row[label], "");
-      write(row, keys);
-    }
-  }
-  for (const [heading, keys] of [["Education", ["education", "school"]], ["Languages", ["languages"]]]) {
-    if (!keys.some(k => profile[k] !== undefined)) continue;
-    lines.push("", "## " + heading, "");
-    write(profile, keys);
-  }
-  for (const section of profile.sections || []) {
-    const heading = Object.keys(sections).find(key => sections[key] === section.id) || "Section";
-    lines.push("", "## " + heading, "");
-    if (heading === "Section") write(section, ["id"]);
-    write(section, ["title", "icon", "headingId"]);
-    for (const item of section.items) {
-      lines.push("", "### " + item.title, "");
-      write(item, entryFields);
-      body(item.description);
-      if (item.achievements) {
-        lines.push("", "#### Achievements", "");
-        for (const text of item.achievements.split("\n")) lines.push("- " + text);
-      }
-    }
-  }
-  if (activity) lines.push("", "## Contributions", "", "```json", JSON.stringify(activity), "```");
-  return lines.join("\n").trimEnd() + "\n";
-}
-
-module.exports = { parseMarkdown, toMarkdown };
+module.exports = { parseMarkdown };

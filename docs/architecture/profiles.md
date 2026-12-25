@@ -2,7 +2,7 @@
 
 Each profile has one [CV.md](markdown.md). See the [template](../../profiles/template/CV.md), [fictional example](../../profiles/example/CV.md) and [source selection](sources.md).
 
-The parser and editor share [validation](../../src/core/profile.js). Catalogs supply the current sector, icon, technology, design and palette keys. Run `npm run cv:validate` without changing the profile or its output.
+The parser applies [validation](../../src/core/profile.js). Catalogs supply the current sector, icon, technology, design and palette keys. Run `npm run cv:validate` without changing the profile or its output.
 
 ## Moving an existing CV
 

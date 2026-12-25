@@ -1,4 +1,6 @@
-# Customize your CV
+# Agent setup
+
+These steps are for the agent. Start with the [creation workflow](../../.agents/skills/cv-create/SKILL.md) or [update an existing profile](../../.agents/skills/cv-profile/SKILL.md).
 
 Use Node 22. Web generation requires no install.
 
@@ -6,14 +8,17 @@ Use Node 22. Web generation requires no install.
 
 - New profile. Copy `profiles/template/` including `.gitignore` into a **new** sibling folder. Set `RESUME_LOCAL_PATH=../MyCV` in the engine's ignored `.env` using the actual folder name.
 - Existing profile. Connect the folder that contains `CV.md`. Preserve its assets. Keep a backup before editing.
-- Portable starter. Edit `profiles/local/CV.md`. It starts with blank sections.
 - Demo. Run `npm run build -- --profile profiles/example` and `npm run serve`. This selection lasts for one build.
+
+## Moving existing profiles
+
+When replacing an older standalone copy, keep its original folder. Connect its `profiles/local/CV.md` through `RESUME_LOCAL_PATH` or move a copy and its assets into a separate profile repository. Verify the result before changing any published files. For older JSON input follow the [migration guide](../architecture/profiles.md).
 
 ## Edit and preview
 
 Follow `profiles/example/CV.md` for syntax. Replace the name and role, use `locale: es` for Spanish and localize section titles. Use catalog keys from `src/catalog/`. Keep photos and logos relative to the document. Daily counts go in the optional Contributions block.
 
-Run `npm run cv:validate` and `npm start`. Open the printed local URL. Stop the server before switching tools. Use `npm run editor` for an optional visual editor. **Save CV** updates the selected Markdown and keeps `CV.backup.md` beside it.
+Edit the selected CV.md directly. Review the diff, run `npm run cv:validate` and `npm start`. Check the printed loopback address. Stop the server before switching tools.
 
 Use the [gallery](http://127.0.0.1:8080/comparar.html?view=gallery) to compare saved designs. Set `design` and `color` in Markdown or try `?design=tecnico&color=azul` in the preview.
 

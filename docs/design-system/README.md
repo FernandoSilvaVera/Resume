@@ -4,7 +4,7 @@
 flowchart LR
   A[Templates] --> C[Library]
   B[Palettes] --> C
-  C --> D[Editor schema]
+  C --> D[Profile schema]
   C --> E[Web and PDF]
   F[Shared components] --> E
 ```
@@ -23,7 +23,7 @@ flowchart LR
 
 1. Copy a [template folder](../../src/design-system/templates/technical/). Give `template.json` a unique lowercase `id`, translated titles and a default color. Edit `layout.css`. Classic inherits the shared components.
 2. For a new color, copy a [palette](../../src/design-system/palettes/blue.css). Change the JSON header and the variables under `:root`. The build scopes these variables to the ID.
-3. Run `npm run build`. [Discovery](../../src/design-system/library.js) updates the browser options, editor suggestions and PDF matrix. No manual registration is needed.
+3. Run `npm run build`. [Discovery](../../src/design-system/library.js) updates the browser options, profile validation and PDF matrix. No manual registration is needed.
 4. Check both locales and print a multi-page profile. Keep the existing IDs stable for bookmarks and downloads. Use `order` for sorting.
 
 The [resolver](../../src/core/appearance.js) accepts `?design=tecnico&color=azul`. A color override is independent of the layout. Generated CSS keeps its public paths so font references work on local files and HTTP.
