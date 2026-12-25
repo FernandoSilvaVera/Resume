@@ -125,7 +125,8 @@ aside .icon {
 aside p {
   color: #e0ece9;
 }
-.group + .group {
+.group + .group,
+.sidebar-details {
   border-top: 1px solid #ffffff30;
   margin-top: 22px;
   padding-top: 22px;
@@ -204,7 +205,13 @@ aside .muted {
 .right section {
   margin-top: 24px;
 }
-h2 {
+@media screen {
+  .timeline .print-heading {
+    display: none;
+  }
+}
+h2,
+.print-heading {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -214,7 +221,32 @@ h2 {
   letter-spacing: -0.035em;
   margin-bottom: 14px;
 }
-h2::after {
+h2 .icon,
+.print-heading .icon {
+  width: 21px;
+  height: 21px;
+  color: var(--mid);
+  margin-right: -6px;
+}
+#freelance {
+  scroll-margin-top: 20px;
+}
+#freelance .company {
+  align-items: flex-start;
+}
+#freelance img {
+  border-radius: 3px;
+}
+.monogram {
+  flex: 0 0 18px;
+  line-height: 18px;
+  text-align: center;
+  font-size: 10px;
+  border-radius: 4px;
+  background: var(--sage);
+}
+h2::after,
+.print-heading::after {
   content: "";
   height: 1px;
   background: var(--line);
@@ -232,7 +264,7 @@ h3 {
   gap: 16px;
   scroll-margin-top: 20px;
 }
-.timeline article + article {
+.timeline article ~ article {
   margin-top: 15px;
   border-top: 1px solid var(--line);
   padding-top: 15px;
@@ -395,7 +427,16 @@ h3 {
 .scale i:nth-child(3) { background: #75c1a8; }
 .scale i:nth-child(4) { background: #339577; }
 .scale i:nth-child(5) { background: #115b49; }
+@media screen and (min-width: 831px) and (min-height: 570px) {
+  .sidebar-details {
+    position: sticky;
+    top: 16px;
+  }
+}
 @media screen and (max-width: 830px) {
+  .sidebar-details {
+    display: contents;
+  }
   main {
     max-width: 620px;
     margin: auto;
@@ -598,7 +639,26 @@ h3 {
     left: calc((var(--sidebar-width) - var(--photo-size)) / 2);
     margin: 0;
   }
+  .sidebar-details {
+    break-before: page;
+    border: 0;
+    margin: 0;
+    padding-top: calc(var(--photo-top) + var(--photo-size) + var(--photo-gap));
+  }
+  /* La segunda hoja comienza con el sexto encargo y conserva la foto. */
+  .timeline .print-heading + article {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .print-heading {
+    break-before: page;
+    break-after: avoid;
+    padding-top: 32px;
+    margin-bottom: 8px;
+  }
   .right {
+    display: block;
     padding-block: 32px 22px;
   }
   .right section {
@@ -615,8 +675,8 @@ h3 {
     break-inside: avoid;
   }
   .timeline article + article {
-    margin-top: 6px;
-    padding-top: 6px;
+    margin-top: 5px;
+    padding-top: 5px;
   }
   .company,
   .employer h3 {
