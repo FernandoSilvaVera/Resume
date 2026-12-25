@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { designs, colors, resolve } = require("../src/core/appearance");
 const { render } = require("../src/renderer/render");
+const { versionLinks } = require("../src/core/assets");
 const root = path.resolve(__dirname, "..");
 const site = path.join(root, "site");
 const { select, readData, load } = require("../src/sources/profile");
@@ -41,12 +42,18 @@ function publishAssets(output) {
   require("../src/design-system/library").publishStyles(output);
 }
 
-function downloadFiles(output, filename) {
-  const downloads = new Set();
+function publishPages(output, page, downloads = []) {
+  require("../src/design-system/library").publishCatalog(output, downloads);
+  fs.writeFileSync(path.join(output, "index.html"), versionLinks(output, page.html));
+  fs.writeFileSync(path.join(output, "comparar.html"), versionLinks(output, page.comparator));
+}
+
+function downloadFiles(filename) {
+  const downloads = [];
   for (const design of Object.keys(designs)) {
     for (const color of colors) {
       const { pdf } = resolve({ design, color }, { pdf: filename });
-      downloads.add(path.join(output, pdf));
+      downloads.push(pdf);
     }
   }
   return downloads;
@@ -68,7 +75,8 @@ function build(owner = false, checkOnly = false) {
   const output = owner ? site : path.join(root, "public");
   const { profile, activity } = load({ folder, file });
   if (owner && !profile.pdf) profile.pdf = "CV.pdf";
-  const downloads = downloadFiles(output, owner ? profile.pdf : "CV.pdf");
+  const names = downloadFiles(owner ? profile.pdf : "CV.pdf");
+  const downloads = new Set(names.map(name => path.join(output, name)));
   const available = owner && [...downloads].every(file => fs.existsSync(file));
   const page = renderProfile(profile, folder, owner, available ? profile.pdf : "", activity);
   if (checkOnly) return console.log("Profile validated.");
@@ -88,18 +96,17 @@ function build(owner = false, checkOnly = false) {
     if (fs.existsSync(versions)) {
       fs.mkdirSync(path.join(site, "cv"), { recursive: true });
       const link = available
-        ? `href="${profile.pdf}?v=20261225-25" download>Descargar CV en PDF`
+        ? `href="${profile.pdf}" download>Descargar CV en PDF`
         : 'href="../">Ver CV';
-      fs.writeFileSync(path.join(site, "cv/index.html"),
-        fs.readFileSync(versions, "utf8").replace("{{primaryDownload}}", link));
+      const archive = fs.readFileSync(versions, "utf8").replace("{{primaryDownload}}", link);
+      fs.writeFileSync(path.join(site, "cv/index.html"), versionLinks(path.join(site, "cv"), archive));
     }
   } else {
     for (const file of downloads) fs.rmSync(file, { force: true });
     fs.writeFileSync(path.join(output, "favicon.svg"), page.favicon);
   }
   publishAssets(output);
-  fs.writeFileSync(path.join(output, "index.html"), page.html);
-  fs.writeFileSync(path.join(output, "comparar.html"), page.comparator);
+  publishPages(output, page, available ? names : []);
   console.log("Generated " + path.relative(root, output) + "/index.html");
 }
 
@@ -111,4 +118,4 @@ if (require.main === module) {
     process.exitCode = 1;
   }
 }
-module.exports = { checkDestination, build };
+module.exports = { checkDestination, build, publishPages, downloadFiles };

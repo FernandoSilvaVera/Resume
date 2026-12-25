@@ -38,7 +38,6 @@ const catalog = { designs, colorTitles };
 
 function publishStyles(output) {
   const css = path.join(output, "assets/css");
-  const js = path.join(output, "assets/js");
   fs.mkdirSync(path.join(css, "designs"), { recursive: true });
   for (const { id, layout } of templates) {
     fs.writeFileSync(path.join(css, "designs", id + ".css"), layout);
@@ -50,8 +49,17 @@ function publishStyles(output) {
   const components = ["base", "sidebar", "identity", "experience", "calendar", "responsive"];
   fs.writeFileSync(path.join(css, "profile.css"),
     components.map(name => read("components/" + name + ".css")).join(""));
-  fs.writeFileSync(path.join(js, "appearance.js"),
-    "window.CVLibrary = " + JSON.stringify(catalog) + ";\n" + read("../core/appearance.js"));
 }
 
-module.exports = { catalog, publishStyles };
+function publishCatalog(output, downloads) {
+  const { versioned } = require("../core/assets");
+  const browser = structuredClone(catalog);
+  for (const design of Object.values(browser.designs)) {
+    design.css = versioned(path.join(output, "assets/css/designs"), design.css);
+  }
+  browser.downloads = Object.fromEntries(downloads.map(name => [name, versioned(output, name)]));
+  fs.writeFileSync(path.join(output, "assets/js/appearance.js"),
+    "window.CVLibrary = " + JSON.stringify(browser) + ";\n" + read("../core/appearance.js"));
+}
+
+module.exports = { catalog, publishStyles, publishCatalog };

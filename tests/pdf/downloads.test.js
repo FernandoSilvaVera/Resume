@@ -19,6 +19,9 @@ test("generated downloads preserve A4 pages, links, entries and one-day annotati
   for (const design of Object.keys(designs)) {
     for (const color of colors) files.push(resolve({ design, color }).pdf);
   }
+  const catalog = fs.readFileSync(path.join(root, "public/assets/js/appearance.js"), "utf8");
+  const { versioned } = require("../../src/core/assets");
+  for (const file of files) assert(catalog.includes(versioned(path.join(root, "public"), file)));
   for (const page of ["index.html", "comparar.html"]) {
     assert.match(fs.readFileSync(path.join(root, "public", page), "utf8"), /data-pdf="CV.pdf"/);
   }

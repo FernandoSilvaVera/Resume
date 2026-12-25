@@ -25,3 +25,28 @@ test("adding a template and palette updates browser assets, PDF paths and profil
   const { resolve } = require(path.join(root, "src/core/appearance.js"));
   assert.equal(resolve("?design=sample").pdf, "cv/designs/sample-mint.pdf");
 });
+
+test("cache keys follow emitted files and preserve public paths", t => {
+  const root = workspace(t);
+  const build = () => run(root, "tools/build.js", "--profile", "tests/fixtures");
+  const read = file => fs.readFileSync(path.join(root, "public", file), "utf8");
+  const snapshot = () => ["index.html", "comparar.html", "assets/js/appearance.js"].map(read);
+  build();
+  const original = snapshot();
+  assert.match(original[0], /profile\.css\?v=[0-9a-f]{12}"/);
+  assert.match(original[1], /preview\.js\?v=[0-9a-f]{12}"/);
+  assert.match(original[2], /tecnico\.css\?v=[0-9a-f]{12}"/);
+  build();
+  assert.deepEqual(snapshot(), original);
+
+  fs.appendFileSync(path.join(root, "src/web/preview/preview.js"), "\n// changed");
+  build();
+  const changed = snapshot();
+  assert.equal(changed[0], original[0]);
+  assert.notEqual(changed[1], original[1]);
+  assert.equal(changed[2], original[2]);
+
+  fs.appendFileSync(path.join(root, "src/design-system/templates/technical/layout.css"), "\n/* changed */");
+  build();
+  snapshot().forEach((value, i) => assert.notEqual(value, changed[i]));
+});
