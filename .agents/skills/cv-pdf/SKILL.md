@@ -15,4 +15,9 @@ Run `npm run cv:validate` and `npm run pdf`. Inspect the chosen download in `pub
 
 Check identity, A4 dimensions, entry order and links. Verify the [source metadata](../../../docs/architecture/pdf.md#source-metadata) against the selected publication level. Compare page count and breaks with the web preview. Flag clipped text, orphan headings, blank pages or a page added by a single short item. Check [line budgets](../cv-compose/references/line-budgets.md) for new drafts. Use the [editorial guidelines](../cv-compose/references/editorial.md) to assess whether the extra space is justified. Inspect the first and last day hints when activity is present. For renderer changes use [fictional print fixtures](../../../docs/testing/README.md). See [cv-publish](../cv-publish/SKILL.md) for releases.
 
-Check [reading order](../../../docs/architecture/pdf.md#reading-order) on the final download. Extract text per page without coordinate sorting. Check that the name comes first and that the sidebar never interrupts an experience. Verify each employer or project stays with its dates, role, description and technologies. Report differences in readers that reconstruct columns. Follow the published Markdown link when available to check ambiguous details.
+## Resolve mixed columns
+
+1. Inspect [reading order](../../../docs/architecture/pdf.md#reading-order) on the final download. Start with the tags and the name. For each article check the employer or project, dates, role, description and technologies together.
+2. If a reader mixes columns, compare the [content-order modes](../../../docs/architecture/pdf.md#reader-diagnostics) on the same page. Confirm spaces in names and headings. Keep page boundaries when checking continuations.
+3. If associations remain unclear, check the website and its published Markdown when available. Distinguish PDF evidence from additional biography details. Leave unresolved facts open.
+4. Report the reader, mode, affected page and recovery result. Fix generation regressions before release. Preserve the layout and avoid duplicate or hidden text.
