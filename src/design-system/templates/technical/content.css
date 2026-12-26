@@ -57,15 +57,12 @@ h2::after {
     gap: 5px;
     padding-inline-end: 0;
 }
-.company img,
+.company svg,
 .sector svg {
     width: 15px;
     height: 15px;
 }
-.monogram {
-    flex-basis: 15px;
-    line-height: 15px;
-}
+
 .sector {
     gap: 5px;
     margin-top: 3px;

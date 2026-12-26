@@ -7,7 +7,7 @@ flowchart LR
   A4 --> Enrich --> Download
 ```
 
-[The builder](../../src/pdf/build-presentations.js) waits for fonts, prints each registered combination and passes headings, activity, selected icon credits and public source links to [PyMuPDF](../../src/pdf/enrich.py). The generated PDF keeps the credits in its subject metadata. Native print works without tooling. [Check page breaks](../testing/README.md) with a long fixture.
+[The builder](../../src/pdf/build-presentations.js) waits for fonts, prints each registered combination and passes headings, activity and public source links to [PyMuPDF](../../src/pdf/enrich.py). Native print works without tooling. [Check page breaks](../testing/README.md) with a long fixture.
 
 All generated downloads pass through PyMuPDF. For multiword names, roles, organizations and headings, a Unicode `ActualText` span preserves spaces lost to tight letter spacing. Only complete text runs matching the HTML heading text qualify, including repeated headings. Leave split runs and unknown stream layouts untouched. Keep the original text, positions and tags.
 
@@ -17,7 +17,7 @@ All generated downloads pass through PyMuPDF. For multiword names, roles, organi
 
 ## Source metadata
 
-For a [public biography](content.md#public-markdown-link), generated downloads include the Markdown URL in the PDF subject and XMP Dublin Core source. For a link-only biography, expect `publicMarkdownUrl`. When the site republishes the biography, expect the site's own `/CV.md` URL. Related URLs point to the site, directory and approved repository when available. Icon credits remain in the subject. A native browser print may omit metadata. Keep the website contact readable as text.
+For a [public biography](content.md#public-markdown-link), generated downloads include the Markdown URL in the PDF subject and XMP Dublin Core source. For a link-only biography, expect `publicMarkdownUrl`. When the site republishes the biography, expect the site's own `/CV.md` URL. Related URLs point to the site, directory and approved repository when available. A native browser print may omit metadata. Keep the website contact readable as text.
 
 ## Reading order
 
