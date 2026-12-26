@@ -30,6 +30,8 @@ flowchart TD
 
 ## Featured skills
 
+Use [competencies](catalog.md#competencies) for professional skills and `tech` for catalog technologies. A skill group requires a label or group ID and at least one of these lists.
+
 Set `featured: true` on a short skill group to show it alongside the profile highlights. Other groups stay in the sidebar with languages and any sidebar education. The agent chooses the groups and their order. The first rendered group keeps the `#stack` anchor. Omitting the flag keeps the original layout.
 
 ## Optional daily activity

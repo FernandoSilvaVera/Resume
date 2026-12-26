@@ -105,10 +105,10 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "tech"
+        "allOf": [
+          { "anyOf": [{ "required": ["group"] }, { "required": ["label"] }] },
+          { "anyOf": [{ "required": ["tech"] }, { "required": ["competencies"] }] }
         ],
-        "anyOf": [{ "required": ["group"] }, { "required": ["label"] }],
         "properties": {
           "group": { "type": "string" },
           "label": {
@@ -117,6 +117,20 @@
           },
           "featured": {
             "type": "boolean"
+          },
+          "competencies": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "oneOf": [{ "required": ["key"] }, { "required": ["text"] }],
+              "properties": {
+                "key": { "type": "string" },
+                "text": { "type": "string", "pattern": "\\S" },
+                "icon": { "type": "string" }
+              }
+            }
           },
           "tech": {
             "type": "array",

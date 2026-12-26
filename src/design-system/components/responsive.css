@@ -34,6 +34,7 @@ main {
   .skills .tools {
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
   }
+  .skills .competencies li,
   .skills .tools li {
     color: var(--body);
   }

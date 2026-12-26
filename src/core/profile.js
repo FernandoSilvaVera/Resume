@@ -3,9 +3,11 @@ const schema = structuredClone(require("./profile.schema.json"));
 const fields = schema.properties;
 const section = fields.sections.items.properties;
 const entry = section.items.items.properties;
+const competency = fields.skills.items.properties.competencies.items.properties;
+competency.key.enum = Object.keys(require("../catalog/competencies.json"));
 fields.design.enum = Object.keys(designs);
 fields.color.enum = colors;
-for (const group of [fields.contacts.items.properties, fields.highlights.items.properties, section]) {
+for (const group of [fields.contacts.items.properties, fields.highlights.items.properties, section, competency]) {
   group.icon.enum = Object.keys(require("../catalog/icons.json"));
 }
 section.kind.enum = Object.keys(require("../catalog/sections.json"));
@@ -26,12 +28,17 @@ function validate(value, rule = schema, path = "profile.json") {
     fail(path.endsWith(".pdf") ? "expected a PDF filename" : "use a lowercase ID starting with a letter");
   }
   if (rule.properties) {
-    // The schema only uses anyOf for alternative sets of required fields.
-    if (rule.anyOf && !rule.anyOf.some(option =>
-      option.required.every(key => Object.hasOwn(value, key) && value[key] !== undefined))) {
-      fail("provide " + rule.anyOf.map(option => option.required.join(" and ")).join(" or "));
+    // Alternative branches in this schema only test field presence.
+    for (const { anyOf, oneOf } of rule.allOf ?? [rule]) {
+      const options = anyOf ?? oneOf;
+      if (!options) continue;
+      const matches = options.filter(option => option.required.every(key =>
+        Object.hasOwn(value, key) && value[key] !== undefined));
+      if (!matches.length || (oneOf && matches.length !== 1)) {
+        fail("provide " + options.map(option => option.required.join(" and ")).join(" or "));
+      }
     }
-    for (const key of rule.required) {
+    for (const key of rule.required ?? []) {
       if (!Object.hasOwn(value, key) || value[key] === undefined) fail("missing " + key);
     }
     for (const [key, child] of Object.entries(value)) {
@@ -62,6 +69,7 @@ function validate(value, rule = schema, path = "profile.json") {
     }
   }
   if (rule.items) {
+    if (rule.minItems && value.length < rule.minItems) fail("expected at least " + rule.minItems + " item");
     if (rule.uniqueItems && new Set(value).size !== value.length) fail("remove duplicate entries");
     value.forEach((v, i) => validate(v, rule.items, path + "[" + i + "]"));
   }
