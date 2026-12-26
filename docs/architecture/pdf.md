@@ -19,3 +19,5 @@ For a [public biography](content.md#public-markdown-link), generated downloads i
 Playwright requests tagged PDF output from Chromium. Keep the structure tree through enrichment. Keep the role specialty and activity caption compatible with readers that skip Em and Strong tags.
 
 For side-by-side layouts, the paginator places the main column first on each printed sheet. CSS Grid keeps it on the right. After printing, the preview returns to its original order. Wide layouts keep the introduction above the content.
+
+Each timeline article contains two semantic groups. The first keeps the organization or project, sector and dates together. The second keeps the role, description, achievements and technologies together when present. Preserve the heading and list semantics inside these groups.

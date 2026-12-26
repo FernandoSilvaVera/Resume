@@ -21,12 +21,12 @@ function timelineEntry(item, { image, labels, id }) {
     ? `<div class="company">${logo}<span class="${nameClass}">${text(organization)}</span></div>`
     : title;
   return `<article${id(item.id)}>
-  <div class="employer">
+  <div class="employer" role="group">
     ${employer}
     ${item.sector ? `<span class="sector" data-sector="${text(item.sector)}"></span>` : ""}
     ${dates ? `<span class="dates">${text(dates)}</span>` : ""}
   </div>
-  <div class="work">
+  <div class="work" role="group">
     ${organization ? title : ""}
     ${item.description ? `<p>${text(item.description)}</p>` : ""}
     ${item.achievements ? "<ul>" + item.achievements.split("\n").map(line => "<li>" + text(line) + "</li>").join("") + "</ul>" : ""}${tools(item.tech, labels)}

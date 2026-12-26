@@ -8,6 +8,10 @@ test("Render both documents and preserve sections", () => {
   const { html, comparator } = render(data);
   assert.match(html, /Alex Rivera/);
   assert.equal((html.match(/<article/g) || []).length, 5);
+  for (const field of ["employer", "work"]) {
+    const group = new RegExp(`<div class="${field}" role="group">`, "g");
+    assert.equal((html.match(group) || []).length, 5);
+  }
   assert.match(comparator, /data-default-design="compacto"/);
   assert.doesNotMatch(html, /calendar-grid|\.pdf\?|<section[^>]*undefined/);
   assert.match(html, /href="#projects"/);
