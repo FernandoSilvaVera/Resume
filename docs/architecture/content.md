@@ -29,6 +29,8 @@ Use [role guidance](roles.md) to select facts. The [module map](../../src/struct
 | `education` | Qualification and optional institution |
 | `languages` | Unique language codes with registered levels, one per row |
 
+Use one optional `description` paragraph per job, freelance engagement or personal project. Include relevant results in that paragraph.
+
 See [entry fields](../../src/schema/experience.js). Use `YYYY` or `YYYY-MM`. A single `date` stands alone. A `start` with `end: null` means ongoing. Omit an unknown endpoint. The renderer localizes periods.
 
 ## Featured skills
@@ -37,7 +39,7 @@ Use [catalog IDs](catalog.md) in `technologies` and `competencies` by group. The
 
 ## Migration
 
-Recompose ignored inputs from each verified biography. Replace free sections, contact rows, language strings and custom skill labels with module data. Refresh digests and validate before rebuilding. Preserve the biography, approved links, locale, design and publication scope. Retire obsolete compositions.
+Recompose ignored inputs from each verified biography. For entries with the retired `achievements` field, preserve relevant facts in `description` and remove the old field. Replace free sections, contact rows, language strings and custom skill labels with module data. Refresh digests and validate before rebuilding. Preserve the biography, approved links, locale, design and publication scope. Retire obsolete compositions.
 
 ## Optional daily activity
 

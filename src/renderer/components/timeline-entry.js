@@ -29,7 +29,7 @@ function timelineEntry(item, { image, labels, id }) {
   <div class="work" role="group">
     ${organization ? title : ""}
     ${item.description ? `<p>${text(item.description)}</p>` : ""}
-    ${item.achievements ? "<ul>" + item.achievements.split("\n").map(line => "<li>" + text(line) + "</li>").join("") + "</ul>" : ""}${tools(item.tech, labels)}
+    ${tools(item.tech, labels)}
   </div>
 </article>`;
 }

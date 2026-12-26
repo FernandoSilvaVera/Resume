@@ -65,10 +65,18 @@ test("activity captions pluralize the total in both languages", () => {
   }
 });
 
-test("custom achievements are rendered as escaped text", () => {
-  const item = { name: "Talk", achievements: "A & B\n<C>" };
-  const personalExperience = [item];
-  assert.match(render({ profile: { name: "Alex", position: "Designer" }, personalExperience }).html, /<li>A &amp; B<\/li><li>&lt;C&gt;/);
+test("experience entries render one escaped paragraph and reject separate achievements", () => {
+  for (const field of ["professionalExperience", "freelanceExperience", "personalExperience"]) {
+    const item = { ...data[field][0], description: "A & B\n<C>" };
+    const input = { profile: data.profile, [field]: [item] };
+    const { html } = render(input);
+    const work = html.match(/<div class="work"[^>]*>([\s\S]*?)<\/div>/)[1];
+    assert.match(work, /<p>A &amp; B\n&lt;C&gt;<\/p>/);
+    assert.doesNotMatch(work, /<ul>/);
+    assert.match(work, /<ul class="tools"/);
+    item.achievements = "Extra detail";
+    assert.throws(() => render(input), /unknown field achievements/);
+  }
 });
 
 test("public Markdown is opt-in and available without other contact details", () => {
