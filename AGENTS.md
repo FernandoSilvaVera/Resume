@@ -17,6 +17,7 @@ Run CV tasks from Resume. Use the relevant skill below and the [data rules](.age
 
 | Request | Skill |
 | --- | --- |
+| Start a first CV from any source | [cv-start](.agents/skills/cv-start/SKILL.md) |
 | Create a biography from files or an interview | [cv-create](.agents/skills/cv-create/SKILL.md) |
 | Update facts or images | [cv-profile](.agents/skills/cv-profile/SKILL.md) |
 | Select a local or remote biography | [cv-connect](.agents/skills/cv-connect/SKILL.md) |

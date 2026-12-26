@@ -1,0 +1,3 @@
+interface:
+  display_name: "Start a CV"
+  short_description: "Prepare a first CV from files, an interview or a repository"
