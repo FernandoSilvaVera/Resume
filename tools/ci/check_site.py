@@ -2,6 +2,8 @@
 import sys
 import pymupdf as pdf
 
+from pdf_readers import check_readers
+
 
 def check(filename, days, markdown):
     with pdf.open(filename) as doc:
@@ -27,4 +29,5 @@ def check(filename, days, markdown):
 if __name__ == "__main__":
     for item in sys.argv[3:]:
         check(item, int(sys.argv[1]), sys.argv[2])
+    check_readers(sys.argv[3:])
     print(f"Verified {len(sys.argv) - 3} release PDFs.")

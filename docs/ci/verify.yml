@@ -66,6 +66,8 @@ jobs:
         with:
           python-version: '3.12'
       - if: matrix.suite == 'pdf'
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - if: matrix.suite == 'pdf'
         run: python3 -m pip install -r tools/ci/requirements.txt
       - run: npm run test:${{ matrix.suite }}
 
@@ -106,6 +108,7 @@ jobs:
           python-version: '3.12'
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: python3 -m pip install -r tools/ci/requirements.txt
       - run: cp -R tests/fixtures/presentation .generated
       - run: npm run ci:release
