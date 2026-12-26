@@ -71,3 +71,60 @@ test("split featured and detail skills only when a second A4 sheet already exist
     }
   }
 });
+
+test("Classic balances two pages without losing categories across print and mobile", async t => {
+  const root = workspace(t);
+  const data = example();
+  data.design = "actual";
+  data.technologies.languages = ["python", "php"];
+  data.technologies.backend = ["laravel", "rest", "symfony", "fastapi"];
+  data.technologies.devops = ["git", "docker"];
+  data.professionalExperience = Array(10).fill(data.professionalExperience[0]);
+  compose(root, undefined, data);
+  run(root, "tools/build.js", "--profile", "tests/fixtures");
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1240, height: 1100 } });
+  await page.goto(pathToFileURL(root + "/public/index.html").href);
+  await page.evaluate(() => document.fonts.ready);
+  const expected = await page.locator(".skills li").allTextContents();
+  assert.equal(await page.locator("[data-balance]").count(), 2);
+  assert.equal(await page.locator(".sheet").count(), 2);
+  const original = await page.locator(".skills > div > b").allTextContents();
+  for (const width of [320, 390, 1240]) {
+    await page.setViewportSize({ width, height: 1100 });
+    for (const media of ["screen", "print"]) {
+      await page.emulateMedia({ media });
+      await page.evaluate(() => {
+        window.dispatchEvent(new Event("beforeprint"));
+        window.dispatchEvent(new Event("afterprint"));
+      });
+      assert.deepEqual(await page.locator(".skills li").allTextContents(), expected);
+      assert.deepEqual(await page.locator(".skills > div > b").allTextContents(), original);
+      assert.equal(await page.locator(".sheet").count(), 2);
+      assert.equal(await page.locator("#stack").count(), 1);
+    }
+  }
+  await page.setViewportSize({ width: 1240, height: 1100 });
+  await page.emulateMedia({ media: "print" });
+  // An oversized optional group must restore every moved category before fallback.
+  await page.evaluate(() => {
+    const giant = document.createElement("div");
+    giant.style.width = "800px";
+    giant.style.height = "1600px";
+    document.querySelector(".sidebar-details").append(giant);
+    window.dispatchEvent(new Event("beforeprint"));
+  });
+  assert.equal(await page.locator("[data-balance]").count(), 0);
+  assert.deepEqual(await page.locator(".skills li").allTextContents(), expected);
+  for (const [design, jobs] of [["actual", 1], ["actual", 25], ["compacto", 10]]) {
+    data.design = design;
+    data.professionalExperience = Array(jobs).fill(data.professionalExperience[0]);
+    compose(root, undefined, data);
+    run(root, "tools/build.js", "--profile", "tests/fixtures");
+    await page.reload();
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.locator("[data-balance]").count(), 0);
+    assert.deepEqual(await page.locator(".skills li").allTextContents(), expected);
+  }
+});

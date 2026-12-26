@@ -33,7 +33,7 @@ const templates = files("templates").filter(f => f.isDirectory()).map(dir => {
     layout.push(read(folder + "/settings.css"));
   }
   layout.push(read(folder + "/layout.css"));
-  for (const part of ["content", "responsive", "continuation", "featured"]) {
+  for (const part of ["content", "responsive", "continuation", "featured", "sidebar"]) {
     const file = folder + "/" + part + ".css";
     if (fs.existsSync(path.join(__dirname, file))) layout.push(read(file));
   }

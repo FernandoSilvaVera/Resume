@@ -133,13 +133,56 @@
     }
   }
 
+  const detailSkills = details.querySelector(".skills");
+  const originalSkills = detailSkills ? [...detailSkills.children] : [];
+
+  function restoreSkills() {
+    for (const aside of main.querySelectorAll("[data-balance]")) delete aside.dataset.balance;
+    if (detailSkills) detailSkills.replaceChildren(...originalSkills);
+  }
+
+  function balanceSidebar() {
+    if (wide || main.children.length !== 2 ||
+        document.documentElement.dataset.design !== "actual") return;
+    const left = first.querySelector("[data-sidebar]");
+    const right = first.nextElementSibling.querySelector("[data-sidebar]");
+    const featured = left.querySelector(".featured-skills .skills");
+    if (!featured || !detailSkills || !right.contains(detailSkills) || !originalSkills.length) return;
+    const fits = aside => !overflows(aside) &&
+      aside.scrollWidth <= aside.clientWidth &&
+      [...aside.querySelectorAll(".tools")].every(list => list.scrollWidth <= list.clientWidth);
+    // Keep at least one complete category under the continuation heading.
+    for (const mode of ["list", "grid"]) {
+      let best = Infinity;
+      let split = 0;
+      for (const aside of [left, right]) aside.dataset.balance = mode;
+      for (let count = 0; count < originalSkills.length; count++) {
+        if (count) featured.append(originalSkills[count - 1]);
+        if (!fits(left) || !fits(right)) continue;
+        const difference = Math.abs(left.getBoundingClientRect().height - right.getBoundingClientRect().height);
+        if (difference < best) {
+          best = difference;
+          split = count;
+        }
+      }
+      detailSkills.replaceChildren(...originalSkills);
+      if (Number.isFinite(best)) {
+        featured.append(...originalSkills.slice(0, split));
+        return;
+      }
+    }
+    restoreSkills();
+  }
+
   function paginate(printing = false) {
     changes.disconnect();
     main.classList.add("measuring");
+    restoreSkills();
     fitCompanyNames();
     const { sections, groups } = restoreSections();
     paginateContent(sections);
     paginateSidebar(groups);
+    balanceSidebar();
     // Print the story before its sidebar. Wide layouts already start with the profile.
     if (!wide && printing) {
       for (const columns of main.querySelectorAll(".columns")) {

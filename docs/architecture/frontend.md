@@ -50,3 +50,5 @@ The first sheet supplies the column structure. Each main section in `data-conten
 [Pagination](../../src/web/resume/pagination.js) measures the A4 layout after fonts load. It keeps entries intact and reassembles sections before remeasuring for print. The narrow layout adapts the result. Test repeated pagination with and without a calendar.
 
 [Design system](../design-system/README.md) · [Validation](../testing/README.md)
+
+The Classic two-page layout tries larger sidebar typography in one-column and then two-column technology lists. It moves only complete category prefixes and retains at least one category on the second sheet. Each trial must fit horizontally and vertically. The smallest height difference wins within the first fitting mode. If neither mode fits, the original spacing and placement remain. Every pagination restores the original category order before measuring again. Other designs and page counts keep their existing layout.
