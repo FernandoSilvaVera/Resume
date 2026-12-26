@@ -26,6 +26,8 @@ def check_articles(doc, filename, expected):
 def check_reading_order(text, page, filename, wide):
     if page == 0 and not text.startswith("alexrivera"):
         raise ValueError(f"{filename}: profile must precede the sidebar")
+    if page == 0 and ("atlasexample" not in text or "testentry0" not in text):
+        raise ValueError(f"{filename}: first job missing on page 1")
     if not wide and "testentry" in text:
         for label in ("contact", "technologies"):
             if label in text and text.index(label) < text.rfind("javascriptreactsqlgit"):
