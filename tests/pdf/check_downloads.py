@@ -1,4 +1,5 @@
 """Check actual PDF contents rather than inferring them from the DOM."""
+import json
 import re
 import sys
 from xml.etree import ElementTree
@@ -11,10 +12,41 @@ def check_initials(page, filename):
         raise ValueError(f"{filename}: decorative initials leaked into selectable text")
 
 
-def check(filename, entry_count):
+def check_articles(doc, filename, expected):
+    # Chromium maps each article and its two role groups to Art > Div, Div.
+    articles = [i for i in range(1, doc.xref_length()) if doc.xref_get_key(i, "S")[1] == "/Art"]
+    if len(articles) != expected:
+        raise ValueError(f"{filename}: expected {expected} tagged articles")
+    for article in articles:
+        children = re.findall(r"(\d+) 0 R", doc.xref_get_key(article, "K")[1])
+        if [doc.xref_get_key(int(i), "S")[1] for i in children] != ["/Div", "/Div"]:
+            raise ValueError(f"{filename}: missing employer or work group in article {article}")
+
+
+def check_reading_order(text, page, filename, wide):
+    if page == 0 and not text.startswith("alexrivera"):
+        raise ValueError(f"{filename}: profile must precede the sidebar")
+    if not wide and "testentry" in text:
+        for label in ("contact", "technologies"):
+            if label in text and text.index(label) < text.rfind("javascriptreactsqlgit"):
+                raise ValueError(f"{filename}: sidebar interrupts work on page {page + 1}")
+    if text.count("atlasexample") != text.count("testentry"):
+        raise ValueError(f"{filename}: separated employer and role on page {page + 1}")
+    for block in text.split("atlasexample")[1:]:
+        fields, end, _ = block.partition("javascriptreactsqlgit")
+        # The sector also occurs in the description. Compact prints it last.
+        if not end or fields.count("webapplication") != 2 or fields.count("testentry") != 1:
+            raise ValueError(f"{filename}: split experience on page {page + 1}")
+        if "2023–present" not in fields or fields.find("combinedbookings") < fields.index("testentry"):
+            raise ValueError(f"{filename}: incomplete experience on page {page + 1}")
+
+
+def check(filename, entry_count, wide):
     with pdf.open(filename) as doc:
         if doc.xref_get_key(doc.pdf_catalog(), "StructTreeRoot")[0] != "xref":
             raise ValueError(f"{filename}: missing tagged PDF structure")
+        # The long fixture includes one personal project after the jobs.
+        check_articles(doc, filename, entry_count + 1)
         if "Git by Jason Long" not in doc.metadata["subject"]:
             raise ValueError(f"{filename}: missing Git credit")
         xml = ElementTree.fromstring(doc.get_xml_metadata())
@@ -36,8 +68,7 @@ def check(filename, entry_count):
             if "CV for AI agents" in text or (page.number == 0 and "cv.example.org" not in text):
                 raise ValueError(f"{filename}: unexpected print contact")
             normalized = re.sub(r"\s+", "", text).casefold()
-            if page.number == 0 and not all(s in normalized for s in ("alexrivera", "atlasexample")):
-                raise ValueError(f"{filename}: missing name or employer")
+            check_reading_order(normalized, page.number, filename, wide)
             studies += normalized.count("examplecollegesep2018–jun2020")
             if page.number == 0 and not all(s in text for s in ("Orchestration", "MCP", "AGENTS.md", "Claude", "Codex CLI", "OpenCode")):
                 raise ValueError(f"{filename}: featured skills missing on the first page")
@@ -59,5 +90,6 @@ def check(filename, entry_count):
 
 
 if __name__ == "__main__":
-    for item in sys.argv[2:]:
-        check(item, int(sys.argv[1]))
+    wide_files = json.loads(sys.argv[2])
+    for item in sys.argv[3:]:
+        check(item, int(sys.argv[1]), item in wide_files)
