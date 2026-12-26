@@ -13,7 +13,7 @@ All generated downloads pass through PyMuPDF. For multiword names, roles, organi
 
 ## Editorial review
 
-[Measure](../../src/pdf/measure.js) runs once per design after fonts load. The [line limits](../../src/structure/line-budgets.json) flag excess lines without printing personal text. Review the selected layout and its final file. The agent revises the composition. Warnings never trim content or resize type.
+[Measure](../../src/pdf/measure.js) runs once per design after fonts load. The [line limits](../../src/structure/line-budgets.json) flag excess lines without printing personal text. An overlong summary or entry description in any design blocks the batch before printing. Other checks remain advisory. Review the selected layout and its final file. The agent revises the composition. Warnings never trim content or resize type.
 
 ## Source metadata
 

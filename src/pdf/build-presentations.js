@@ -23,23 +23,29 @@ async function build() {
     });
     await page.emulateMedia({ media: "print" });
     const raw = path.join(temp, "raw.pdf");
+    async function openDesign(design, color) {
+      const url = pathToFileURL(html);
+      url.search = new URLSearchParams({ design, color });
+      await page.goto(url.href);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForSelector(".sheet");
+    }
+    // Palettes only change colors. Check every layout before writing any downloads.
+    let overflow = false;
+    for (const design of Object.keys(designs)) {
+      await openDesign(design, colors[0]);
+      for (const row of await measure(page)) {
+        if (row.lines <= row.limit) continue;
+        console.warn("A4 review", design, "page", row.page, row.module, row.entry, row.field, row.lines, "lines vs", row.limit);
+        if (row.field === "summary" || row.field === "description") overflow = true;
+      }
+    }
+    if (overflow) throw new Error("A4 summary or description exceeds its limit. Revise the composition before export.");
+
     for (const design of Object.keys(designs)) {
       for (const color of colors) {
-        const params = new URLSearchParams({ design, color });
-        const file = path.join(site, resolve(params, { pdf }).pdf);
-        const url = pathToFileURL(html);
-        url.search = params;
-        await page.goto(url.href);
-        await page.evaluate(() => document.fonts.ready);
-        await page.waitForSelector(".sheet");
-        if (color === colors[0]) {
-          // Palettes only change colors. Review each layout once.
-          for (const row of await measure(page)) {
-            if (row.lines > row.limit) console.warn(
-              "A4 review", design, "page", row.page, row.module, row.entry, row.field, row.lines, "lines vs", row.limit
-            );
-          }
-        }
+        const file = path.join(site, resolve({ design, color }, { pdf }).pdf);
+        await openDesign(design, color);
         const count = await page.locator(".sheet").count();
         await page.pdf({
           path: raw,
