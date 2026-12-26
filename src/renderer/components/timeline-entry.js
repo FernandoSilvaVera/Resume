@@ -20,7 +20,7 @@ function timelineEntry(item, { image, labels, id }) {
   const employer = organization
     ? `<div class="company">${logo}<span class="${nameClass}">${text(organization)}</span></div>`
     : title;
-  return `<article${id(item.id)}>
+  return `<article${id(item.id)}${item.end === null ? " data-current" : ""}>
   <div class="employer" role="group">
     ${employer}
     ${item.sector ? `<span class="sector" data-sector="${text(item.sector)}"></span>` : ""}

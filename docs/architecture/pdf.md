@@ -11,6 +11,10 @@ flowchart LR
 
 All generated downloads pass through PyMuPDF. For multiword names, roles, organizations and headings, a Unicode `ActualText` span preserves spaces lost to tight letter spacing. Only complete text runs matching the HTML heading text qualify, including repeated headings. Leave split runs and unknown stream layouts untouched. Keep the original text, positions and tags.
 
+## Editorial review
+
+[Measure](../../src/pdf/measure.js) runs once per design after fonts load. The [line limits](../../src/structure/line-budgets.json) flag excess lines without printing personal text. Review the selected layout and its final file. The agent revises the composition. Warnings never trim content or resize type.
+
 ## Source metadata
 
 For a [public biography](content.md#public-markdown-link), generated downloads include the Markdown URL in the PDF subject and XMP Dublin Core source. For a link-only biography, expect `publicMarkdownUrl`. When the site republishes the biography, expect the site's own `/CV.md` URL. Related URLs point to the site, directory and approved repository when available. Icon credits remain in the subject. A native browser print may omit metadata. Keep the website contact readable as text.
