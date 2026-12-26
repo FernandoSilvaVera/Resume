@@ -1,4 +1,6 @@
 :root {
+  --photo-size: 115px;
+  --photo-top: 22px;
   --name-size: 38px;
   --name-weight: 710;
   --name-tracking: -0.05em;

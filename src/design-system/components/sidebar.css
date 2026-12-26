@@ -94,16 +94,19 @@ aside .muted {
   }
 }
 
-/* Keep room for qualifications when skill groups share the first sidebar. */
+/* Reserve the same compact portrait slot on every A4 sheet. */
 @container (min-width: 210mm) {
-  :root[data-featured-skills]:not([data-header="wide"]) #perfil aside {
-    padding-block: 26px;
+  :root[data-featured-skills]:not([data-header="wide"]) .sheet aside {
+    padding-top: var(--featured-photo-top, 26px);
 
     .pic {
-      width: 112px;
-      height: 112px;
+      width: var(--featured-photo-size, 112px);
+      height: var(--featured-photo-size, 112px);
       margin-bottom: 18px;
     }
+  }
+  :root[data-featured-skills]:not([data-header="wide"]) #perfil aside {
+    padding-bottom: 26px;
     .contact > * + * {
       margin-top: 7px;
     }
