@@ -41,7 +41,8 @@ A biography repository needs only `CV.md` and optional pictures under `images/`.
 | [Create](.agents/skills/cv-create/SKILL.md) | Interview me in my language. Draft a biography in a new folder using only my facts and images. |
 | [Connect](.agents/skills/cv-connect/SKILL.md) | Verify the owner and revision of [repository]. Connect my local copy. |
 | [Compose](.agents/skills/cv-compose/SKILL.md) | Focus my CV on [role]. Preserve dates and support each claim with my biography. |
-| [Target a vacancy](docs/architecture/roles.md) | Compare [posting] with my biography. Prioritize supported skills and list gaps privately. Keep my actual job titles. |
+| [Target a vacancy](docs/architecture/roles.md) | Use [posting] to prepare a separate local PDF. Keep my general CV intact, prioritize evidence and report gaps privately. |
+| [Sync](.agents/skills/cv-sync/SKILL.md) | Check my connected biography for changes. Refresh the local website and PDF, keep my design and summarize the differences. |
 | [Update](.agents/skills/cv-profile/SKILL.md) | Update [section] with [confirmed facts] in my biography. Refresh the presentation after review. |
 | [Review](.agents/skills/cv-review/SKILL.md) | Check coverage and unsupported claims. Leave files unchanged. |
 | [Appearance](.agents/skills/cv-appearance/SKILL.md) | Compare two designs at mobile and A4 sizes. |
