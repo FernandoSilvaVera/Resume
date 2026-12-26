@@ -1,9 +1,14 @@
 """Check actual PDF contents rather than inferring them from the DOM."""
 import json
 import re
+import runpy
+from pathlib import Path
 import sys
 from xml.etree import ElementTree
 import pymupdf as pdf
+
+
+HEADINGS = ("Alex Rivera", "Work experience", "Personal projects")
 
 
 def check_initials(page, filename):
@@ -67,7 +72,7 @@ def check(filename, entry_count, wide):
                 raise ValueError(f"{filename}: page {page.number + 1} is not A4")
             text = page.get_text()
             stream = page.read_contents()
-            for heading in ("Alex Rivera", "Work experience", "Personal projects"):
+            for heading in HEADINGS:
                 if heading in text:
                     replacement = b"/ActualText <FEFF" + heading.encode("utf-16be").hex().encode()
                     if replacement not in stream:
@@ -101,3 +106,5 @@ if __name__ == "__main__":
     wide_files = json.loads(sys.argv[2])
     for item in sys.argv[3:]:
         check(item, int(sys.argv[1]), item in wide_files)
+    readers = runpy.run_path(str(Path(__file__).parents[2] / "tools/ci/pdf_readers.py"))
+    readers["check_readers"](sys.argv[3:], HEADINGS)

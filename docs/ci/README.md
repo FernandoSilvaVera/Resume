@@ -31,7 +31,7 @@ Both suites report independently. A newer PR commit cancels its predecessor. If 
 
 ## Reproduce locally
 
-Use Node 22 and a Python 3.12 virtual environment. Install with `npm ci --ignore-scripts`, `npx playwright install chromium` and `python3 -m pip install -r tools/ci/requirements.txt`. Set `CHROME_PATH` instead of installing Chromium if Chrome is available.
+Use Node 22 and a Python 3.12 virtual environment. Install with `npm ci --ignore-scripts`, `npx playwright install chromium` and `python3 -m pip install -r tools/ci/requirements.txt`. Install Poppler for PDF checks and releases (`sudo apt-get install poppler-utils` on Ubuntu). Set `CHROME_PATH` instead of installing Chromium if Chrome is available.
 
 - `npm run ci` runs the same code checks sequentially. Start with the failed job's command to diagnose a failure.
 - If the CSS check fails, run `npm run styles` and inspect the diff.

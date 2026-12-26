@@ -27,6 +27,6 @@ for (const page of ["index.html", "comparar.html"]) {
   }
 }
 execFileSync("python3", [
-  path.join(__dirname, "check_site.py"), String(activity?.counts.length ?? 0),
+  "-B", path.join(__dirname, "check_site.py"), String(activity?.counts.length ?? 0),
   links.markdown?.href ?? "", ...downloads,
 ], { cwd: site, stdio: "inherit" });

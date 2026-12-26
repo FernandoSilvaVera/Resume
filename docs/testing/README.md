@@ -20,7 +20,7 @@ flowchart LR
 
 ## Dependencies
 
-Node 22 runs unit and integration tests without an install. For browser and PDF checks run `npm ci` and `npx playwright install chromium` or set `CHROME_PATH` to a local Chrome executable. For PDF checks also install PyMuPDF in a Python virtual environment with `python3 -m pip install PyMuPDF`.
+Node 22 runs unit and integration tests without an install. For browser and PDF checks run `npm ci` and `npx playwright install chromium` or set `CHROME_PATH` to a local Chrome executable. For PDF checks install [the Python and Poppler prerequisites](../ci/README.md#reproduce-locally).
 
 `npm run ci` runs all suites, including style and PDF checks. For a single module, use a command such as `node --test src/renderer/profile.test.js`.
 
@@ -32,6 +32,7 @@ Node 22 runs unit and integration tests without an install. For browser and PDF 
 - [Composition](../../tests/integration/composition.test.js) builds independent fictional biographies in sequence, checks profile isolation and verifies role guide references. The tests supply explicit presentations. Editorial judgment stays with the agent.
 - **Browser** exercises every registered design and palette at 320, 390 and 1240 px. It checks that the preview serves only generated files, rejects write methods and handles overflow, native print invocation, preview controls and entry order after print. Check both education placements, sidebar date contrast and repeated pagination.
 - **PDF** tests synthetic calendar geometry and opens every generated download from a long fictional profile. It checks the structure tree, two groups per article, profile and sidebar reading order, complete entries on each page, A4 dimensions, blank pages, entry order, a single school and study period, the project link and one-day annotation.
+- **Reader compatibility** runs on fictional downloads and release PDFs. The [reader checks](../../tools/ci/pdf_readers.py) compare Poppler RAW and PDFMiner stream output to PyMuPDF per page. Missing or reordered content fails after Unicode and whitespace normalization. Fictional heading spacing is checked separately. Differences from default layout reconstruction produce warnings. Logs omit extracted text.
 - **Visual review** covers typography, contrast, keyboard focus and clipping. Attach matching before and after captures to the PR. Historical screenshots are review evidence rather than executable assertions.
 
 [Discovery checks](../../tests/integration/discovery.test.js) cover publication consent, stale copies, overlapping paths and managed Apache settings. Release checks compare the biography bytes, directory and PDF source with the selected inputs. Follow the [live probes](../architecture/agent-discovery.md#release-probes) for network behavior.
