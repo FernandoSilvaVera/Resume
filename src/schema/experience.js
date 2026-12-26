@@ -6,7 +6,7 @@ const common = {
   url: web, description: text,
 };
 const work = {
-  ...common, logo: image, initials: text, achievements: text,
+  ...common, logo: image, initials: text,
   sector: keys(require("../catalog/sectors.json")),
   technologies: unique(keys(require("../catalog/technologies.json"))),
 };

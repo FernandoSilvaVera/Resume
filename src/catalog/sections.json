@@ -7,6 +7,5 @@
   "certifications": { "label": "Certificaciones", "labelEn": "Certifications", "icon": "award" },
   "skills": { "label": "Tecnologías", "labelEn": "Technologies" },
   "languages": { "label": "Idiomas", "labelEn": "Languages" },
-  "achievements": { "label": "Reconocimientos", "labelEn": "Achievements", "icon": "trophy" },
   "contributions": { "label": "Contribuciones", "labelEn": "Contributions", "icon": "github" }
 }

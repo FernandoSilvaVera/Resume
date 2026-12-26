@@ -12,7 +12,7 @@ Character ranges are starting points for the default Spanish layout. Never pad s
 
 ## Check the result
 
-The [A4 limits](../../../../src/structure/line-budgets.json) drive the PDF builder's advisory checks. The first personal project gets the longer allowance. A current job has an explicit null endpoint. Other descriptions use the standard allowance. Achievement bullets are reviewed separately.
+The [A4 limits](../../../../src/structure/line-budgets.json) drive the PDF builder's advisory checks. The first personal project gets the longer allowance. A current job has an explicit null endpoint. Other descriptions use the standard allowance.
 
 1. Read the `A4 review` notices for the requested design. Each names a page, module, one-based entry, field, measured lines and target. After fonts load, count visible text lines in the selected A4 layout. Check print preview and, for PDF delivery, the generated file. Verify each delivered design and the page target.
 2. Record the entry, observed lines and target privately. Rewrite only failing passages. Render again and recheck facts, order, required evidence and page breaks.
