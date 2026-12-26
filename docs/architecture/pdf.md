@@ -17,3 +17,5 @@ For a [public biography](content.md#public-markdown-link), generated downloads i
 ## Reading order
 
 Playwright requests tagged PDF output from Chromium. Keep the structure tree through enrichment. Keep the role specialty and activity caption compatible with readers that skip Em and Strong tags.
+
+For side-by-side layouts, the paginator places the main column first on each printed sheet. CSS Grid keeps it on the right. After printing, the preview returns to its original order. Wide layouts keep the introduction above the content.

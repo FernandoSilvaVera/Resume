@@ -43,6 +43,12 @@ test("all CV variants, preview navigation and print ordering", async t => {
         await page.goto(url + "?" + query);
         await page.evaluate(() => document.fonts.ready);
         await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+        const firstColumn = page.locator(".columns > :first-child");
+        const wide = !!designs[design].header;
+        assert(await firstColumn.evaluateAll((nodes, wide) =>
+          nodes.length > 0 && nodes.every(n => n.matches(wide ? "[data-sidebar]" : "[data-content]")), wide));
+        await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+        assert(await firstColumn.evaluateAll(nodes => nodes.every(n => n.matches("[data-sidebar]"))));
         assert.equal(await page.locator("article").count(), count);
         const study = page.locator("[data-content] > section:last-of-type#education");
         assert.deepEqual(await study.locator(".institution").allTextContents(), ["Example College"]);

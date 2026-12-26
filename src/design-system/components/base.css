@@ -74,6 +74,9 @@ b {
   align-items: start;
   background: linear-gradient(to right, var(--surface) var(--sidebar-width), transparent var(--sidebar-width));
 }
+.columns > [data-content] {
+  grid-area: 1 / 2;
+}
 main.measuring {
   width: var(--page-width);
   max-width: none;
