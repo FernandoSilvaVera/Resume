@@ -4,7 +4,7 @@
 .contributions {
     margin-top: 14px;
 }
-.contributions strong {
+.contributions b {
     font-size: 12.5px;
     font-weight: 620;
 }

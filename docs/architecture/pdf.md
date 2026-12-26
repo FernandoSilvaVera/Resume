@@ -13,3 +13,7 @@ flowchart LR
 ## Source metadata
 
 For a [public biography](content.md#public-markdown-link), generated downloads include the Markdown URL in the PDF subject and XMP Dublin Core source. For a link-only biography, expect `publicMarkdownUrl`. When the site republishes the biography, expect the site's own `/CV.md` URL. Related URLs point to the site, directory and approved repository when available. Icon credits remain in the subject. A native browser print may omit metadata. Keep the website contact readable as text.
+
+## Reading order
+
+Playwright requests tagged PDF output from Chromium. Keep the structure tree through enrichment. Keep the role specialty and activity caption compatible with readers that skip Em and Strong tags.

@@ -56,7 +56,7 @@ test("activity captions pluralize the total in both languages", () => {
     for (const [counts, label] of [[[0], many], [[0, 1], one], [[1, 1], many]]) {
       const contributions = { start: "2025-01-05", counts };
       const { html } = render({ ...data, locale }, { contributions });
-      assert.ok(html.includes("</span> " + label + "</strong>"));
+      assert.ok(html.includes("</span> " + label + "</b>"));
     }
   }
 });

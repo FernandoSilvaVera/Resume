@@ -10,7 +10,7 @@
         height: 68px;
     }
     .role,
-    .role em {
+    .role .specialty {
         color: var(--light);
     }
     header {
