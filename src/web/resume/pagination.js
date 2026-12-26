@@ -127,13 +127,21 @@
     }
   }
 
-  function paginate() {
+  function paginate(printing = false) {
     changes.disconnect();
     main.classList.add("measuring");
     fitCompanyNames();
     const { sections, groups } = restoreSections();
     paginateContent(sections);
     paginateSidebar(groups);
+    // Print the story before its sidebar. Wide layouts already start with the profile.
+    if (!wide && printing) {
+      for (const columns of main.querySelectorAll(".columns")) {
+        columns.prepend(columns.querySelector("[data-content]"));
+      }
+    } else if (sidebar.previousElementSibling) {
+      sidebar.parentElement.prepend(sidebar);
+    }
     main.classList.remove("measuring");
     changes.observe(main, { childList: true, characterData: true, subtree: true });
   }
@@ -143,7 +151,8 @@
       paginate();
     }
   });
-  window.addEventListener("beforeprint", paginate);
+  window.addEventListener("beforeprint", () => paginate(true));
+  window.addEventListener("afterprint", () => paginate());
   function ready() {
     document.fonts.ready.then(() => {
       paginate();
