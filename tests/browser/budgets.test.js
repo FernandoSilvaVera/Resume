@@ -10,6 +10,8 @@ test("line review uses A4 layout, respects continuations and keeps prose private
   const data = example();
   data.profile.summary = "Private summary ".repeat(30);
   const project = { name: "Example", description: "Private description ".repeat(10) };
+  data.education[0].description = "Private study ".repeat(20);
+  data.certifications = [{ name: "Course", description: "Private training" }];
   data.personalExperience = Array(14).fill(project);
   compose(root, undefined, data);
   run(root, "tools/build.js", "--profile", "tests/fixtures");
@@ -19,17 +21,29 @@ test("line review uses A4 layout, respects continuations and keeps prose private
   await page.emulateMedia({ media: "print" });
   await page.goto(pathToFileURL(root + "/public/index.html").href);
   const report = await measure(page);
-  assert.ok(report.some(item => item.field === "summary" && item.lines > item.limit));
+  assert.ok(report.some(item => item.field === "summary" && item.limit === 3 && item.lines > item.limit));
   const jobs = report.filter(item => item.module === "experience" && item.field === "description");
-  assert.deepEqual(jobs.map(row => row.limit), [3, 2]);
+  assert.deepEqual(jobs.map(row => row.limit), [3, 3]);
   assert.equal(report.filter(item => item.field === "language" && item.lines === 1).length, 2);
   assert.ok(report.every(row => Number.isInteger(row.lines) && row.lines > 0));
   const projects = report.filter(item => item.module === "projects" && item.field === "description");
   assert.equal(projects.length, 14);
   assert.ok(projects.at(-1).page > projects[0].page);
-  assert.equal(projects[0].limit, 3);
-  assert.ok(projects.slice(1).every(item => item.limit === 2));
+  const descriptions = report.filter(item => item.field === "description");
+  assert.ok(descriptions.every(item => item.limit === 3));
+  assert.deepEqual(new Set(descriptions.map(item => item.module)),
+    new Set(["experience", "projects", "freelance", "certifications", "education"]));
   assert.doesNotMatch(JSON.stringify(report), /Private/);
+
+  data.professionalExperience.push(data.professionalExperience[0]);
+  compose(root, undefined, data);
+  run(root, "tools/build.js", "--profile", "tests/fixtures");
+  await page.reload();
+  assert.equal(await page.locator(".qualification").count(), 1);
+  const study = (await measure(page)).filter(item => item.module === "education" && item.field === "description");
+  assert.equal(study.length, 1);
+  assert.equal(study[0].limit, 3);
+  assert.ok(study[0].lines > 3);
 });
 
 test("split featured and detail skills only when a second A4 sheet already exists", async t => {

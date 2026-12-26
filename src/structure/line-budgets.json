@@ -1,14 +1,12 @@
 {
   "name": 1,
   "headline": 1,
-  "summary": 2,
+  "summary": 3,
   "company": 1,
   "position": 1,
   "sector": 1,
   "dates": 1,
-  "description": 2,
-  "currentRole": 3,
-  "leadProject": 3,
+  "description": 3,
   "badges": 1,
   "language": 1
 }
