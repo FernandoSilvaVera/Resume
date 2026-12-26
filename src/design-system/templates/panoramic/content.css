@@ -130,6 +130,9 @@ h2:after {
 .sidebar-details .muted {
     color: var(--soft);
 }
+.sidebar-details .competencies {
+    grid-column: 2;
+}
 .sidebar-details .skills > div {
     display: grid;
     grid-template-columns: 101px 1fr;
@@ -143,7 +146,7 @@ h2:after {
     gap: 4px 11px;
     margin: 0;
 }
-.skills .tools li {
+.skills :is(.tools, .competencies) li {
     color: var(--body);
     gap: 4px;
 }

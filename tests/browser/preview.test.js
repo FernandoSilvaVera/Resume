@@ -180,6 +180,34 @@ test("all CV variants, preview navigation and print ordering", async t => {
       assert.equal(await page.locator("#perfil #stack .skills > div").count(), 2);
       assert.equal(await page.locator(".sidebar-details .skills > div").count(), 2);
     }
+    fixture.skills = [true, false].map(featured => ({
+      label: featured ? "Operations" : "Coordination", featured, tech: ["react"],
+      competencies: [{ key: "negotiation" }, { text: "Inventory and transport planning" }],
+    }));
+    compose(root, undefined, fixture);
+    run(root, "tools/build.js", "--profile", "tests/fixtures");
+    for (const design of Object.keys(designs)) {
+      await page.goto(url + "?design=" + design);
+      await page.evaluate(() => document.fonts.ready);
+      for (const [media, width] of [["print", 1240], ["screen", 1240], ["screen", 320]]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.emulateMedia({ media });
+        const readable = await page.locator(".skills > div").evaluateAll(groups =>
+          groups.length === 2 && groups.every(row => {
+            const color = getComputedStyle(row.querySelector(".tools li")).color;
+            const items = row.querySelectorAll(".competencies li");
+            return items.length === 2 && [...items].every(item =>
+              getComputedStyle(item).color === color && item.scrollWidth <= item.clientWidth + 1);
+          }));
+        assert(readable, design + " competency contrast and width in " + media + " at " + width);
+        if (design === "panoramico" && width === 1240) {
+          const left = await page.locator(".skill-details .skills ul").evaluateAll(lists =>
+            lists.map(list => list.getBoundingClientRect().left));
+          assert.equal(left.length, 2);
+          assert.equal(left[0], left[1], "mixed lists should share the value column");
+        }
+      }
+    }
     assert.deepEqual(errors, []);
   } finally {
     server?.kill();

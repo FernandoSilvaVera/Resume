@@ -1,0 +1,5 @@
+{
+  "leadership": { "label": "Liderazgo", "labelEn": "Leadership", "icon": "experience" },
+  "negotiation": { "label": "Negociación", "labelEn": "Negotiation", "icon": "experience" },
+  "training": { "label": "Formación de equipos", "labelEn": "Team training", "icon": "education" }
+}

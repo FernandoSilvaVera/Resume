@@ -159,3 +159,33 @@ test("print a single site domain with or without a matching contact label", () =
   assert.equal(direct.match(/>cv\.example\.org</g).length, 1);
   assert.doesNotMatch(direct, /class="print-site"/);
 });
+
+test("Sidebar competencies support catalog entries and escaped text in both languages", () => {
+  const page = (competencies, locale = "es") => render({
+    name: "Sam Example", role: "Operations", locale,
+    skills: [{ label: "Operations", featured: true, competencies }],
+  }).html;
+  const html = page([{ key: "negotiation" }, { text: "Routes & <planning>", icon: "location" }, { text: "Stock" }]);
+  assert.match(html, /Competencias<\/div>/);
+  assert.match(html, /Negociación.*Routes &amp; &lt;planning&gt;.*<li>Stock<\/li>/);
+  assert.equal((html.match(/<svg class="icon"/g) || []).length, 2);
+  assert.doesNotMatch(html, /Tecnologías/);
+  assert.match(page([{ key: "negotiation" }], "en"), /Skills<\/div>.*\s.*Negotiation/);
+  for (const invalid of [[], [{}], [{ text: " " }], [{ key: "unknown" }], [{ text: "foo", icon: "unknown" }], [{ key: "negotiation", text: "other" }]]) {
+    assert.throws(() => page(invalid), /competencies/);
+  }
+  assert.throws(() => render({ ...data, skills: [{ label: "Empty" }] }), /tech or competencies/);
+});
+
+test("Mixed skill groups retain brand artwork and localize catalog competencies", () => {
+  for (const [key, labels] of Object.entries(require("../catalog/competencies.json"))) {
+    for (const locale of ["en", "es"]) {
+      const { html } = render({ ...data, locale, skills: [
+        { label: "Team", tech: ["react"], competencies: [{ key }] },
+      ] });
+      assert(html.includes(locale === "en" ? labels.labelEn : labels.label));
+      assert.match(html, /href="#tech-react"/);
+      assert.match(html, /class="competencies"><li><svg/);
+    }
+  }
+});

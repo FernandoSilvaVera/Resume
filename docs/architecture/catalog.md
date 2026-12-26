@@ -15,3 +15,18 @@ The sidebar shares the skills, education and languages labels. Keep [education](
 Choose a [group](../../src/catalog/technology-groups.json) for a localized label, e.g. `{ "group": "data", "tech": ["redis"] }`. A custom `label` works alone or overrides a group. See [featured skills](content.md#featured-skills) for ordering.
 
 In the technology catalog, `aliases` are alternative names for the agent to check in context. The `groups` list suggests possible placements. Neither field adds a skill. Always put canonical IDs in `tech`. The `icon` field only controls symbol reuse.
+
+## Competencies
+
+Use `skills[].competencies` for abilities outside the technology catalog. Each entry has either a [catalog key](../../src/catalog/competencies.json) with a localized label or plain text in the CV language. An optional [icon](../../src/catalog/icons.json) overrides the default. Keep approved technologies in `tech` for their brand artwork. The same group can contain both lists.
+
+```json
+{
+  "label": "Operations",
+  "competencies": [
+    { "key": "negotiation" },
+    { "text": "Route planning", "icon": "location" },
+    { "text": "Inventory control" }
+  ]
+}
+```

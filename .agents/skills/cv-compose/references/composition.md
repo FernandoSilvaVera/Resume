@@ -8,6 +8,7 @@ Use the [presentation contract](../../../../docs/architecture/content.md) for fi
 | Work and projects | Employment, independent engagements and personal work | Stable section `id` and optional [kind](../../../../src/catalog/sections.json) or custom title |
 | Industries | Stated business context | Supported [sector ID](../../../../src/catalog/sectors.json) or prose |
 | Technologies | Explicit tool use or listed skills | [Technology IDs](../../../../src/catalog/technologies.json) scoped to the source |
+| Professional skills | Confirmed abilities in any profession | [Competencies](../../../../docs/architecture/catalog.md#competencies) with a registered key or localized text and an optional icon |
 | Skill headings | Evidence and reader priorities | [Group ID](../../../../src/catalog/technology-groups.json) or custom label |
 | Icons | Meaning of the item | Optional [icon ID](../../../../src/catalog/icons.json) |
 

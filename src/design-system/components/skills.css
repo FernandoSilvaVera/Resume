@@ -65,3 +65,31 @@
   width: 12px;
   height: 12px;
 }
+.skills .competencies {
+  display: grid;
+  gap: 5px;
+  margin-top: 6px;
+  min-width: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--skill-size);
+  line-height: 1.4;
+}
+.skills .competencies li {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.skills .competencies svg {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 0.15em;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+}
+.skills .competencies:has(svg) li:not(:has(svg))::before {
+  content: "";
+  flex: 0 0 14px;
+}
