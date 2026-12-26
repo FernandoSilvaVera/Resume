@@ -1,13 +1,10 @@
 @container (min-width: 210mm) {
   .sheet {
-    --entry-space: 12px;
-    --section-gap: 26px;
+    --entry-space: 18px;
+    --section-gap: 30px;
     --description-size: 14px;
     --description-leading: 1.42;
   }
-}
-
-@container (min-width: 210mm) {
   .contact > * { gap: 7px; }
   .contact [href^="mailto:"] {
     letter-spacing: -0.02em;

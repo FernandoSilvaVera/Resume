@@ -45,7 +45,7 @@ The gallery uses `comparar.html?view=gallery`. Its non-interactive frames render
 
 ## Pagination
 
-The first sheet supplies the column structure. Each main section in `data-content` has a heading and one `data-entries` list. Keep direct entries intact. The `data-sidebar` column repeats only `data-portrait`. Wide layouts can move sidebar details below short content.
+The first sheet supplies the column structure. Each main section in `data-content` has a heading and one `data-entries` list. Keep direct entries intact. The `data-sidebar` column repeats only `data-portrait`. When a second sheet already exists, sidebars separate featured skills from the remaining technology groups. Wide layouts can move sidebar details below short content.
 
 [Pagination](../../src/web/resume/pagination.js) measures the A4 layout after fonts load. It keeps entries intact and reassembles sections before remeasuring for print. The narrow layout adapts the result. Test repeated pagination with and without a calendar.
 

@@ -110,11 +110,23 @@
     let sheet = first;
     let aside = sidebar;
     for (const group of groups) {
+      // Separate two skills headings only if the main column already needs page two.
+      if (group === details && sheet === first && sheet.nextElementSibling &&
+          aside.querySelector(".featured-skills") && group.querySelector(".skill-details")) {
+        sheet = sheet.nextElementSibling;
+        aside = sheet.querySelector("[data-sidebar]");
+      }
       aside.append(group);
       if (overflows(aside) && aside.childElementCount > 2) {
         sheet = sheet.nextElementSibling || addSheet();
         aside = sheet.querySelector("[data-sidebar]");
-        aside.append(group);
+        // Separate two skills headings only if the main column already needs page two.
+      if (group === details && sheet === first && sheet.nextElementSibling &&
+          aside.querySelector(".featured-skills") && group.querySelector(".skill-details")) {
+        sheet = sheet.nextElementSibling;
+        aside = sheet.querySelector("[data-sidebar]");
+      }
+      aside.append(group);
       }
     }
     if (wide && !details.isConnected && details.childElementCount) {
