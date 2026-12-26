@@ -13,4 +13,4 @@ The floating button opens print by default. Choose A4, zero margins and backgrou
 
 For direct downloads install Playwright with `npm install --no-save --ignore-scripts playwright` and Chromium with `npx playwright install chromium` or set `CHROME_PATH`. For generated downloads install PyMuPDF with `python3 -m pip install PyMuPDF` in a virtual environment. Run `npm run pdf` last. Review with `npm run serve`. A regular build clears local downloads.
 
-See LICENSE and the bundled font notices. Symbols are authored in Resume; letterform outlines retain the bundled Inter OFL notice.
+See LICENSE and the bundled font notices. Icons include [Simple Icons](https://github.com/simple-icons/simple-icons) and [Devicon](https://github.com/devicons/devicon).

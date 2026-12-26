@@ -1,4 +1,4 @@
-"""Preserve heading spaces and add public source metadata and calendar tooltips to a Chrome PDF using PyMuPDF."""
+"""Preserve heading spaces and add public source metadata, icon credits and calendar tooltips to a Chrome PDF using PyMuPDF."""
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -15,6 +15,7 @@ MONTHS = ("enero", "febrero", "marzo", "abril", "mayo", "junio",
 class Presentation(HTMLParser):
     def __init__(self):
         super().__init__()
+        self.credits = []
         self.counts = []
         self.markdown = None
         self.related = []
@@ -40,6 +41,8 @@ class Presentation(HTMLParser):
                 self.related.append(data["href"])
         if tag == "meta" and data.get("name") == "dcterms.source" and data.get("content"):
             self.related.append(data["content"])
+        if tag == "symbol" and data.get("data-credit"):
+            self.credits.append(data["data-credit"])
         if tag == "html":
             self.language = data.get("lang", "es")
         if data.get("class") == "calendar-grid":
@@ -147,9 +150,9 @@ def enrich(source, output, html):
     with pdf.open(source) as document:
         if presentation.markdown:
             document.set_xml_metadata(source_xmp(presentation.markdown, presentation.related))
-        if presentation.markdown:
+        if presentation.credits or presentation.markdown:
             metadata = document.metadata
-            metadata["subject"] = "\n".join(filter(None, [metadata.get("subject"), presentation.markdown]))
+            metadata["subject"] = "\n".join(filter(None, [metadata.get("subject"), presentation.markdown, *presentation.credits]))
             document.set_metadata(metadata)
         for page in document:
             mark_headings(page, presentation.headings)
