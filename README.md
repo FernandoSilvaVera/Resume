@@ -2,7 +2,7 @@
 
 An agent turns a Markdown biography into a read-only website and A4 PDFs.
 
-[Live CV](https://cv.fernandosilvavera.com/) · [Gallery](https://cv.fernandosilvavera.com/comparar.html?view=gallery) · [Example biography](https://github.com/FernandoSilvaVera/MyResume/blob/main/CV.md)
+[Live CV](https://cv.fernandosilvavera.com/) · [Gallery](https://cv.fernandosilvavera.com/comparar.html?view=gallery) · [Reference CV · Fernando Silva Vera](https://github.com/FernandoSilvaVera/MyResume/blob/main/CV.md)
 
 ## Start with an agent
 
