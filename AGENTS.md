@@ -9,6 +9,7 @@ Read these before planning, changing or reviewing the project.
 - [Product model](.agents/rules/product.md)
 - [Responsibility boundaries](.agents/rules/responsibilities.md)
 - [Simplicity](.agents/rules/simplicity.md)
+- [Presentation boundaries](.agents/rules/presentation.md)
 - [Data ownership](.agents/rules/data.md)
 
 ## Choose the task

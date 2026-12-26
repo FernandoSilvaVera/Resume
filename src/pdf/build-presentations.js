@@ -1,3 +1,4 @@
+const { measure } = require("./measure");
 const { chromium } = require("playwright");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -31,6 +32,14 @@ async function build() {
         await page.goto(url.href);
         await page.evaluate(() => document.fonts.ready);
         await page.waitForSelector(".sheet");
+        if (color === colors[0]) {
+          // Palettes only change colors. Review each layout once.
+          for (const row of await measure(page)) {
+            if (row.lines > row.limit) console.warn(
+              "A4 review", design, "page", row.page, row.module, row.entry, row.field, row.lines, "lines vs", row.limit
+            );
+          }
+        }
         const count = await page.locator(".sheet").count();
         await page.pdf({
           path: raw,
