@@ -24,3 +24,15 @@ For side-by-side layouts, the paginator places the main column first on each pri
 Each timeline article contains two semantic groups. The first keeps the organization or project, sector and dates together. The second keeps the role, description, achievements and technologies together when present. Preserve the heading and list semantics inside these groups.
 
 Verify the enriched download using the [PDF suite](../testing/README.md). Read text in content order. Readers that sort by coordinates may interleave adjacent columns even with tags. For a public CV, use the [Markdown source](#source-metadata) to resolve ambiguous associations.
+
+## Reader diagnostics
+
+Use the [PDF checks](../testing/README.md#coverage-boundaries) on generated files. For an individual download use the [validation prerequisites](../ci/README.md#reproduce-locally) and inspect locally.
+
+| Question | Reader and mode |
+|---|---|
+| Which fields belong together? | Poppler `pdfinfo -struct-text CV.pdf` shows tagged articles, groups, headings and lists. Repeated headings can be absent from the tags. |
+| What order did the generator write? | Compare PyMuPDF `page.get_text(sort=False)` with `pdftotext -raw CV.pdf -` and PDFMiner `extract_text_to_fp` with `laparams=None`. |
+| What might another reader see? | Compare default `pdftotext` and PDFMiner `extract_text`. They can reorder text based on coordinates. |
+
+PDFMiner stream output can join adjacent words. When reconstructing lines, preserve glyph sequence and use position changes only to separate adjacent glyphs. Check the original page before attributing a technology to a role. Keep extracted contact details out of logs.
