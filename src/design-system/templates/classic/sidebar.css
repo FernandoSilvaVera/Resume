@@ -36,7 +36,7 @@
 }
 /* Shared optical size for the authored symbol set. */
 :root { --mark-size: 18px; }
-:root[data-featured-skills] :is(#perfil,.sheet) :is(.tools,.skills,.company,.sector,.contact,.cert,.cap,h2) svg {
+:root :is(#perfil,.sheet) :is(.tools,.skills,.company,.sector,.contact,.cert,.cap,h2) svg {
   width: var(--mark-size);
   height: var(--mark-size);
   min-width: var(--mark-size);

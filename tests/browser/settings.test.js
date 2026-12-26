@@ -4,7 +4,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const test = require("node:test");
 const { chromium } = require("playwright");
-const { workspace, run } = require("../fixtures/workspace.cjs");
+const { workspace, run, compose, example } = require("../fixtures/workspace.cjs");
 
 test("template settings stay local and mobile sizing stays out of print", async t => {
   const root = workspace(t);
@@ -35,4 +35,35 @@ test("template settings stay local and mobile sizing stays out of print", async 
   assert.equal(await page.locator("h2").first().evaluate(el => getComputedStyle(el).fontFamily), "serif");
   await page.goto(url.href + "?design=plain&color=azul");
   assert.equal(await size(), "33px");
+});
+
+test("Classic symbol size does not depend on featured technology groups", async t => {
+  const root = workspace(t);
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const url = pathToFileURL(path.join(root, "public/index.html"));
+  for (const featured of [false, true]) {
+    const data = example();
+    data.design = "actual";
+    if (featured) data.technologies.languages = ["python", "php"];
+    compose(root, undefined, data);
+    run(root, "tools/build.js", "--profile", "tests/fixtures");
+    for (const [media, width] of [["screen", 1240], ["screen", 390], ["print", 1240]]) {
+      await page.setViewportSize({ width, height: 1200 });
+      await page.emulateMedia({ media });
+      await page.goto(url.href);
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.locator("html[data-featured-skills]").count(), Number(featured));
+      const sizes = await page.locator(".sheet :is(.tools,.company,.sector,.contact,.cap,h2) svg").evaluateAll(nodes =>
+        nodes.map(node => {
+          const box = node.getBoundingClientRect();
+          return [box.width, box.height];
+        }));
+      assert.ok(sizes.length > 10);
+      assert.ok(sizes.every(([width, height]) => width === 18 && height === 18),
+        JSON.stringify({ featured, media, width, sizes }));
+      if (media === "screen") assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    }
+  }
 });
