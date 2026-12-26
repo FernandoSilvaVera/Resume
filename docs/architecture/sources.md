@@ -18,11 +18,11 @@ Run `npm run cv:validate` after composing. This checks inputs without writing ou
 
 The agent can start with a URL alone. It verifies the [checkout](../../.agents/skills/cv-connect/references/checkout.md) before saving these keys in Resume’s ignored `.env`. The build reads only the local path.
 
-- Git source. Save the verified credential-free remote, selected branch, tag or full commit, and local checkout path. Keep a moving branch name for future updates. Record its resolved commit in [source.json](content.md).
+- Git source. Save the verified credential-free remote, selected branch, tag or full commit, and local checkout path. Keep a moving branch name for future updates. Only during composition, record its resolved commit in [source.json](content.md) after preparing the matching presentation.
 - Folder only. Save the path and clear both Git hints. Quote paths containing spaces or a hash. Relative paths in `.env` start at the Resume root.
 - Preserve other settings and existing user work. Avoid duplicate keys. Check for an overriding process variable. Never copy a biography repository’s environment file.
 
-On failure keep the previous selection and report the mismatch. A successful connection alone produces no website.
+On failure keep the previous selection and report the mismatch. A connection alone leaves `.generated/` and existing outputs untouched. They are unverified for the new selection until composition.
 
 ## Selection order
 
