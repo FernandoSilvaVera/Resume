@@ -5,6 +5,12 @@ from xml.etree import ElementTree
 import pymupdf as pdf
 
 
+def check_initials(page, filename):
+    # The fixture has a portrait fallback (AR) and an Atlas Example badge (AE).
+    if any(word[4] in {"AR", "AE"} for word in page.get_text("words")):
+        raise ValueError(f"{filename}: decorative initials leaked into selectable text")
+
+
 def check(filename, entry_count):
     with pdf.open(filename) as doc:
         if "Git by Jason Long" not in doc.metadata["subject"]:
@@ -23,10 +29,13 @@ def check(filename, entry_count):
         for page in doc:
             if abs(page.rect.width - 595.28) > 2 or abs(page.rect.height - 841.89) > 2:
                 raise ValueError(f"{filename}: page {page.number + 1} is not A4")
+            check_initials(page, filename)
             text = page.get_text()
             if "CV for AI agents" in text or (page.number == 0 and "cv.example.org" not in text):
                 raise ValueError(f"{filename}: unexpected print contact")
             normalized = re.sub(r"\s+", "", text).casefold()
+            if page.number == 0 and not all(s in normalized for s in ("alexrivera", "atlasexample")):
+                raise ValueError(f"{filename}: missing name or employer")
             studies += normalized.count("examplecollegesep2018–jun2020")
             if page.number == 0 and not all(s in text for s in ("Orchestration", "MCP", "AGENTS.md", "Claude", "Codex CLI", "OpenCode")):
                 raise ValueError(f"{filename}: featured skills missing on the first page")

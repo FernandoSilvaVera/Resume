@@ -7,6 +7,12 @@
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
+  /* Chromium composites filtered badges as graphics in PDF. Keep this identity
+     filter so decorative letters stay visible without becoming separate words. */
+  .monogram,
+  .pic .initials {
+    filter: opacity(1);
+  }
   body {
     background: linear-gradient(to right, var(--surface) var(--sidebar-width), white var(--sidebar-width));
   }
