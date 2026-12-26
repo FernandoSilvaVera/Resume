@@ -31,12 +31,18 @@ main {
   h2 {
     margin-bottom: 14px;
   }
+  /* Keep the last skill clear of the floating download button. */
+  .skill-details .skills :is(.tools, .competencies) {
+    padding-inline-end: calc(48px + env(safe-area-inset-right));
+  }
   .skills .tools {
-    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
   }
   .skills .competencies li,
   .skills .tools li {
     color: var(--body);
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .skills svg {
     background: none;

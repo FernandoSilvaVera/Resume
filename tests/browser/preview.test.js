@@ -208,6 +208,21 @@ test("all CV variants, preview navigation and print ordering", async t => {
         }
       }
     }
+    fixture.skills = [{ label: "Web", tech: ["figma", "shopify", "javascript"] }];
+    compose(root, undefined, fixture);
+    run(root, "tools/build.js", "--profile", "tests/fixtures");
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(url + "?design=actual");
+    await page.evaluate(() => document.fonts.ready);
+    const clear = await page.locator(".skill-details li").evaluateAll(items => {
+      const button = document.querySelector(".download").getBoundingClientRect();
+      return items.length === 3 && items.every(item => {
+        const range = document.createRange();
+        range.selectNodeContents(item);
+        return range.getBoundingClientRect().right <= button.left;
+      });
+    });
+    assert(clear, "Mobile skills must stay clear of the floating download button");
     assert.deepEqual(errors, []);
   } finally {
     server?.kill();

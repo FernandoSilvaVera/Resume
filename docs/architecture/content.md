@@ -10,7 +10,7 @@ flowchart TD
 ```
 
 - `profile.json` contains the [presentation fields](../../src/core/profile.schema.json). Name and role are required. The [runtime schema](../../src/core/profile.js) adds current catalog and appearance keys.
-- `source.json` records `markdownSha256` and `profileSha256` as lowercase SHA-256 digests of the exact CV.md and profile.json bytes. Include `repository` and the full `revision` for Git sources. Never include credentials.
+- `source.json` records `markdownSha256` and `profileSha256` as lowercase SHA-256 digests of the exact CV.md and profile.json bytes. For Git sources use a credential-free remote URL for `repository` and the full commit ID for `revision`. For Git without a remote, use the local checkout path relative to Resume as `repository`. For a plain folder omit both fields. Never include credentials.
 
 Write the source record last. A changed input requires a fresh composition. Digests catch stale files. The agent verifies factual accuracy, source identity and publication consent separately.
 

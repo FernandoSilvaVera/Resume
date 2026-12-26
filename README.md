@@ -34,6 +34,10 @@ Leave the source unchanged. Show the local website, PDF and any omissions.
 
 A biography repository needs only `CV.md` and optional pictures under `images/`. Write naturally in any Markdown structure. The agent selects the sections. Keep [personal preferences](.agents/rules/data.md#local-preferences) in Resume. Publishing requires a separate decision.
 
+### Reopen a generated CV
+
+Ask the agent to serve the existing preview with `npm run serve`. After a PDF export, `npm start` rebuilds the website and clears the generated downloads. To update the content, use the sync prompt below.
+
 ## Prompts by task
 
 | Goal | Prompt |
