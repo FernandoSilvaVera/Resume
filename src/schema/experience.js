@@ -16,7 +16,7 @@ const study = object({ ...common, qualification: text, institution: text }, ["qu
 module.exports = {
   professionalExperience: job,
   personalExperience: object({ ...work, name: text }, ["name"]),
-  freelanceExperience: job,
+  freelanceExperience: object(job.properties, ["position"]),
   certifications: object({ ...common, name: text, issuer: text }, ["name"]),
   education: study,
 };

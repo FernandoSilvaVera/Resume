@@ -23,7 +23,7 @@ Use [role guidance](roles.md) to select facts. The [module map](../../src/struct
 | `profile` | Required name and position. Optional specialty, summary, description and photo |
 | `contact` | Location, work mode, email, phone and profile URLs |
 | `highlights` | Typed ranking, accreditation, freelance total or availability |
-| `professionalExperience`, `freelanceExperience` | Company and position |
+| `professionalExperience`, `freelanceExperience` | Position and company. Omit the client for unnamed freelance work |
 | `personalExperience` | Project name, optional URL and logo |
 | `certifications` | Name and optional issuer |
 | `education` | Qualification and optional institution |

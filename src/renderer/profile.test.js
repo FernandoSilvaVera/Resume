@@ -138,3 +138,12 @@ test("the highlight catalog orders, formats and escapes values", () => {
   const { html } = render({ ...data, locale: "es", highlights });
   assert.match(html, /Top 1,5 %.*A&amp;B.*3\+ proyectos/s);
 });
+
+test("freelance work without a named client keeps the role and dates", () => {
+  const role = { position: "Integration", start: "2024-01", end: "2024-06" };
+  const page = { profile: data.profile, freelanceExperience: [role] };
+  const { html } = render(page);
+  assert.match(html, /Experiencia freelance<\/h2>.*<h3>Integration<\/h3>.*Ene 2024 – jun 2024/s);
+  assert.doesNotMatch(html, /class="company-name"/);
+  assert.throws(() => render({ ...page, professionalExperience: [role] }), /missing company/);
+});
