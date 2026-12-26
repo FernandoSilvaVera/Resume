@@ -65,8 +65,14 @@ def check(filename, entry_count, wide):
         for page in doc:
             if abs(page.rect.width - 595.28) > 2 or abs(page.rect.height - 841.89) > 2:
                 raise ValueError(f"{filename}: page {page.number + 1} is not A4")
-            check_initials(page, filename)
             text = page.get_text()
+            stream = page.read_contents()
+            for heading in ("Alex Rivera", "Work experience", "Personal projects"):
+                if heading in text:
+                    replacement = b"/ActualText <FEFF" + heading.encode("utf-16be").hex().encode()
+                    if replacement not in stream:
+                        raise ValueError(f"{filename}: missing replacement text for {heading}")
+            check_initials(page, filename)
             if "CV for AI agents" in text or (page.number == 0 and "cv.example.org" not in text):
                 raise ValueError(f"{filename}: unexpected print contact")
             normalized = re.sub(r"\s+", "", text).casefold()

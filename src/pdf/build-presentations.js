@@ -39,14 +39,12 @@ async function build() {
           tagged: true,
         });
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        if (await page.locator('.calendar-grid, #cv-icons symbol[data-credit], link[rel="alternate"][type="text/markdown"]').count())
-          execFileSync("python3", [
-            path.join(__dirname, "enrich.py"),
-            raw,
-            path.join(temp, "cv.pdf"),
-            html,
-          ]);
-        else fs.copyFileSync(raw, path.join(temp, "cv.pdf"));
+        execFileSync("python3", [
+          path.join(__dirname, "enrich.py"),
+          raw,
+          path.join(temp, "cv.pdf"),
+          html,
+        ]);
         fs.copyFileSync(path.join(temp, "cv.pdf"), file);
         console.log(design, color, count);
       }
