@@ -14,6 +14,16 @@ Run `npm run cv:validate` after composing. This checks inputs without writing ou
 
 [.env.example](../../.env.example) describes the public [MyResume](https://github.com/FernandoSilvaVera/MyResume) reference. For a persistent default, set the selected folder in Resume's ignored `.env`. Copying the example alone selects nothing. Keep secrets and personal files out of the engine repository.
 
+## Saving a connection
+
+The agent can start with a URL alone. It verifies the [checkout](../../.agents/skills/cv-connect/references/checkout.md) before saving these keys in Resume’s ignored `.env`. The build reads only the local path.
+
+- Git source. Save the verified credential-free remote, selected branch, tag or full commit, and local checkout path. Keep a moving branch name for future updates. Only during composition, record its resolved commit in [source.json](content.md) after preparing the matching presentation.
+- Folder only. Save the path and clear both Git hints. Quote paths containing spaces or a hash. Relative paths in `.env` start at the Resume root.
+- Preserve other settings and existing user work. Avoid duplicate keys. Check for an overriding process variable. Never copy a biography repository’s environment file.
+
+On failure keep the previous selection and report the mismatch. A connection alone leaves `.generated/` and existing outputs untouched. They are unverified for the new selection until composition.
+
 ## Selection order
 
 1. `--profile` overrides one build or validation. Relative arguments use the command's working directory.
