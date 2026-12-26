@@ -35,7 +35,7 @@
     gap: 5px 9px;
     margin-top: 4px;
 }
-[data-featured-skills] .featured-skills .tools li {
+[data-featured-skills] .featured-skills :is(.tools, .competencies) li {
     font-size: 10.7px;
     color: var(--muted);
 }

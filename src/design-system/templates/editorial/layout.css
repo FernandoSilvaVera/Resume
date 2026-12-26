@@ -72,7 +72,7 @@ aside {
     stroke-width: 1.45;
 }
 aside p,
-.skills .tools li {
+.skills :is(.tools, .competencies) li {
     color: var(--body);
 }
 .cert p,
