@@ -6,17 +6,33 @@ An agent turns a Markdown biography into a read-only website and A4 PDFs.
 
 ## Start with an agent
 
+Clone Resume and open it in your coding agent. Use Node 22. Choose a prompt and replace the brackets. The agent follows [cv-start](.agents/skills/cv-start/SKILL.md) and handles [setup](docs/development/setup.md).
+
+### Start from scratch
+
 ```text
-Read AGENTS.md. Use cv-connect to verify my biography at [folder or repository].
-Use cv-compose to prepare a CV for [role] in [language].
-Apply matching local preferences if available. Use terms supported by my biography.
-Keep my source intact. Check the facts and show a local preview.
-Tell me what you left out. Wait for authorization before publishing.
+Read AGENTS.md and use cv-start. Interview me in my language.
+Create a separate local biography, then show my website and PDF.
+Keep everything local.
 ```
 
-Starting from scratch? Use the [authoring skill](.agents/skills/cv-create/SKILL.md) in a separate folder. Any Markdown structure works. Keep your biography private unless you decide to share it.
+### Import a CV
 
-Keep the full biography in `CV.md` and approved pictures in `images/`. Resume owns all skills and [editorial guidance](.agents/skills/cv-compose/references/editorial.md). For repeatable choices, ask the agent to save [local preferences](.agents/rules/data.md#local-preferences) in Resume. Transfer them privately when changing checkouts.
+```text
+Read AGENTS.md and use cv-start with my attached CV.
+Check unclear facts with me. Prepare my biography in a separate folder.
+Show a local preview and PDF for [role] in [language].
+```
+
+### Use a biography repository
+
+```text
+Read AGENTS.md and use cv-start. Connect [repository URL or folder]
+and save this selection locally. Prepare my CV for [role] in [language].
+Leave the source unchanged. Show the local website, PDF and any omissions.
+```
+
+A biography repository needs only `CV.md` and optional pictures under `images/`. Write naturally in any Markdown structure. The agent selects the sections. Keep [personal preferences](.agents/rules/data.md#local-preferences) in Resume. Publishing requires a separate decision.
 
 ## Prompts by task
 
