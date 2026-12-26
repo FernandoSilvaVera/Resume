@@ -8,7 +8,8 @@ from xml.etree import ElementTree
 import pymupdf as pdf
 
 
-HEADINGS = ("Alex Rivera", "Work experience", "Personal projects")
+HEADINGS = ("Alex Rivera", "Software Developer", "Web applications", "Work experience",
+            "Atlas Example", "Test entry 0", "Personal projects", "Accessible routes")
 
 
 def check_initials(page, filename):

@@ -20,20 +20,20 @@ class Presentation(HTMLParser):
         self.markdown = None
         self.related = []
         self.headings = set()
-        self.in_heading = False
+        self.heading_tag = None
 
     def handle_data(self, data):
-        if self.in_heading and " " in data.strip():
+        if self.heading_tag and " " in data.strip():
             self.headings.add(data.strip())
 
     def handle_endtag(self, tag):
-        if tag in ("h1", "h2"):
-            self.in_heading = False
+        if tag == self.heading_tag:
+            self.heading_tag = None
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("h1", "h2"):
-            self.in_heading = True
         data = dict(attrs)
+        if tag in ("h1", "h2", "h3", "b") or data.get("class") in ("role", "company-name", "institution"):
+            self.heading_tag = tag
         if tag == "link" and data.get("href"):
             if data.get("rel") == "alternate" and data.get("type") == "text/markdown":
                 self.markdown = data["href"]
@@ -67,7 +67,7 @@ def mark_headings(page, headings):
         end = index + run[0].count(b" Tf")
         label = "".join(chr(c[0]) for span in traces[index:end] for c in span["chars"])
         index = end
-        if label not in headings or b"/ActualText" in run[0] or run[0].count(b" Tj") != len(label):
+        if label.strip() not in headings or b"/ActualText" in run[0] or run[0].count(b" Tj") != len(label):
             continue
         encoded = label.encode("utf-16be").hex().encode("ascii")
         edits.append((run, b"/Span <</ActualText <FEFF" + encoded + b">>> BDC\n"))
