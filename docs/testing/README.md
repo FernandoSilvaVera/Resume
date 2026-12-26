@@ -26,6 +26,8 @@ Node 22 runs unit and integration tests without an install. For browser and PDF 
 
 ## Coverage boundaries
 
+[First CV checks](onboarding.md) cover five independent agent journeys from fresh clones.
+
 - **Integration** checks local Markdown links, source isolation, missing and stale compositions, and repeated reference builds.
 - [Composition](../../tests/integration/composition.test.js) builds independent fictional biographies in sequence, checks profile isolation and verifies role guide references. The tests supply explicit presentations. Editorial judgment stays with the agent.
 - **Browser** exercises every registered design and palette at 320, 390 and 1240 px. It checks that the preview serves only generated files, rejects write methods and handles overflow, native print invocation, preview controls and entry order after print. Check both education placements, sidebar date contrast and repeated pagination.

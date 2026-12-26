@@ -28,7 +28,7 @@ test("the CLI overrides the local profile and leaves its source intact", t => {
 test("repository hints alone cannot select a CV or generate a site", t => {
   const root = workspace(t);
   const config = path.join(root, ".env");
-  fs.copyFileSync(path.join(root, ".env.example"), config);
+  fs.writeFileSync(config, "RESUME_REPOSITORY=https://example.org/cv\nRESUME_REF=main\n");
   for (const args of [[], ["--owner"], ["--validate"]]) {
     assert.throws(() => run(root, "tools/build.js", ...args), /RESUME_LOCAL_PATH/);
   }
