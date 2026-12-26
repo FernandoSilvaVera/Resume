@@ -21,3 +21,5 @@ Playwright requests tagged PDF output from Chromium. Keep the structure tree thr
 For side-by-side layouts, the paginator places the main column first on each printed sheet. CSS Grid keeps it on the right. After printing, the preview returns to its original order. Wide layouts keep the introduction above the content.
 
 Each timeline article contains two semantic groups. The first keeps the organization or project, sector and dates together. The second keeps the role, description, achievements and technologies together when present. Preserve the heading and list semantics inside these groups.
+
+Verify the enriched download using the [PDF suite](../testing/README.md). Read text in content order. Readers that sort by coordinates may interleave adjacent columns even with tags. For a public CV, use the [Markdown source](#source-metadata) to resolve ambiguous associations.

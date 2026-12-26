@@ -6,7 +6,7 @@ const { execFileSync } = require("node:child_process");
 const { colors, designs, resolve } = require("../../src/core/appearance");
 const { testEnv, workspace, buildLongProfile } = require("../fixtures/workspace.cjs");
 
-test("generated downloads preserve A4 pages, links, entries and one-day annotations", t => {
+test("generated downloads preserve tagged reading order, A4 pages, links and one-day annotations", t => {
   const root = workspace(t);
   const entries = buildLongProfile(root, [1], {
     publicMarkdownUrl: "https://example.org/CV.md", publicSiteUrl: "https://cv.example.org/",
@@ -19,8 +19,13 @@ test("generated downloads preserve A4 pages, links, entries and one-day annotati
     stdio: "inherit",
   });
   const files = [];
+  const wide = [];
   for (const design of Object.keys(designs)) {
-    for (const color of colors) files.push(resolve({ design, color }).pdf);
+    for (const color of colors) {
+      const file = resolve({ design, color }).pdf;
+      files.push(file);
+      if (designs[design].header) wide.push(file);
+    }
   }
   const catalog = fs.readFileSync(path.join(root, "public/assets/js/appearance.js"), "utf8");
   const { versioned } = require("../../src/core/assets");
@@ -31,6 +36,7 @@ test("generated downloads preserve A4 pages, links, entries and one-day annotati
   execFileSync("python3", [
     path.join(__dirname, "check_downloads.py"),
     String(entries.length),
+    JSON.stringify(wide),
     ...files,
   ], { cwd: path.join(root, "public"), stdio: "inherit" });
 });
