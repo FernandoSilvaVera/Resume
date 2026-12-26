@@ -91,7 +91,7 @@ main {
   .role {
     color: var(--light);
   }
-  .role em {
+  .role .specialty {
     display: inline-block;
   }
   .group,
@@ -178,10 +178,10 @@ main {
   }
 }
 @container cv (max-width: 510px) {
-  .role em {
+  .role .specialty {
     display: block;
   }
-  .role em span {
+  .role .specialty span {
     display: none;
   }
 }

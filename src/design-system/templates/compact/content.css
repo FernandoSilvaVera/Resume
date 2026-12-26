@@ -7,7 +7,7 @@
 .role {
     color: var(--ink);
 }
-.role em {
+.role .specialty {
     color: var(--accent);
 }
 .contributions {

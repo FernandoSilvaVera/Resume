@@ -18,9 +18,6 @@
   letter-spacing: var(--role-tracking);
   color: var(--accent);
 }
-.role em {
-  font-style: normal;
-}
 .bio {
   margin-top: var(--summary-gap);
   font-size: var(--summary-size);

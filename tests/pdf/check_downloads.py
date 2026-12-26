@@ -13,6 +13,8 @@ def check_initials(page, filename):
 
 def check(filename, entry_count):
     with pdf.open(filename) as doc:
+        if doc.xref_get_key(doc.pdf_catalog(), "StructTreeRoot")[0] != "xref":
+            raise ValueError(f"{filename}: missing tagged PDF structure")
         if "Git by Jason Long" not in doc.metadata["subject"]:
             raise ValueError(f"{filename}: missing Git credit")
         xml = ElementTree.fromstring(doc.get_xml_metadata())

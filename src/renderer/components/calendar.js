@@ -24,7 +24,7 @@ function calendar({ start, counts, levels, url }, link, locale = "es") {
     const level = levels ? levels[i] : Math.ceil((n * 4) / peak);
     return `<rect x="${x}" y="${18 + (i % 7) * 10}" width="8" height="8" rx="1.8" fill="var(--scale${level})"/>`;
   });
-  const caption = `<strong><span class="count">${total}</span> ${unit}${counts.length >= 365 ? (en ? " in the last year" : " en el último año") : ""}</strong>`;
+  const caption = `<b><span class="count">${total}</span> ${unit}${counts.length >= 365 ? (en ? " in the last year" : " en el último año") : ""}</b>`;
   return `<div class="contributions">
     ${link(url, caption)}
     <div class="calendar">

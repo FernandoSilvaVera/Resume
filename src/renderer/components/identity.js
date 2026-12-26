@@ -16,7 +16,7 @@ function identity(profile, image) {
     name: text(name),
     role: text(role),
     summary: text(summary),
-    specialty: specialty ? ` <em><span>· </span>${text(specialty)}</em>` : "",
+    specialty: specialty ? ` <span class="specialty"><span>· </span>${text(specialty)}</span>` : "",
     description: text(profile.description || summary || role),
     portrait: photo
       ? `<img src="${image(photo)}" alt="" />`

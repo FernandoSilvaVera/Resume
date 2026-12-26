@@ -36,6 +36,7 @@ async function build() {
           path: raw,
           printBackground: true,
           preferCSSPageSize: true,
+          tagged: true,
         });
         fs.mkdirSync(path.dirname(file), { recursive: true });
         if (await page.locator('.calendar-grid, #cv-icons symbol[data-credit], link[rel="alternate"][type="text/markdown"]').count())
