@@ -1,14 +1,94 @@
 {
+  "imaweb": {
+    "names": [
+      "Imaweb"
+    ],
+    "sigil": "IW"
+  },
   "nextlane": {
-    "names": ["Nextlane", "Imaweb", "Imaweb / Nextlane"],
-    "mark": "nextlane.svg",
-    "source": "https://www.nextlane.com/hubfs/2026_Website_Nextlane/Logos/logo-nextlane-header.svg",
-    "note": "The standalone brand symbol uses the approved flat-color artwork. Imaweb became Nextlane in 2023."
+    "names": [
+      "Nextlane",
+      "Imaweb / Nextlane"
+    ],
+    "sigil": "NX"
   },
   "iteggo": {
-    "names": ["itegGO Consulting", "itegGO"],
-    "mark": "iteggo.png",
-    "source": "https://www.iteggo.com/assets/favicon/apple-touch-icon.png",
-    "note": "Official square brand icon. Keep the raster original."
+    "names": [
+      "itegGO Consulting",
+      "itegGO"
+    ],
+    "sigil": "IG"
+  },
+  "synapsale": {
+    "names": [
+      "Synapsale"
+    ],
+    "sigil": "SY"
+  },
+  "accenture": {
+    "names": [
+      "Accenture España"
+    ],
+    "sigil": "AC"
+  },
+  "tecnocasa": {
+    "names": [
+      "Tecnocasa"
+    ],
+    "sigil": "TC"
+  },
+  "vranded": {
+    "names": [
+      "VRANDED Haus"
+    ],
+    "sigil": "VH"
+  },
+  "galaicotec": {
+    "names": [
+      "Galaicotec"
+    ],
+    "sigil": "GA"
+  },
+  "kontrology": {
+    "names": [
+      "Kontrology"
+    ],
+    "sigil": "KO"
+  },
+  "redteam": {
+    "names": [
+      "RedTeam Technology"
+    ],
+    "sigil": "RT"
+  },
+  "yocus": {
+    "names": [
+      "Yocus Soccer"
+    ],
+    "sigil": "YS"
+  },
+  "balinot": {
+    "names": [
+      "Balinot Web Services"
+    ],
+    "sigil": "BW"
+  },
+  "cibernova": {
+    "names": [
+      "Cibernova Labs"
+    ],
+    "sigil": "CL"
+  },
+  "cgd": {
+    "names": [
+      "CGD eLearning Center"
+    ],
+    "sigil": "CG"
+  },
+  "aress": {
+    "names": [
+      "Aress"
+    ],
+    "sigil": "AR"
   }
 }

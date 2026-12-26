@@ -61,7 +61,7 @@ function renderTechnologies(html, locale = "es") {
       }
       const paint = color ?? "currentColor";
       const style = outline
-        ? `fill="none" stroke="${paint}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`
+        ? `fill="none" stroke="${paint}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`
         : `fill="${paint}"`;
       return `<path ${style} d="${path}"/>`;
     });

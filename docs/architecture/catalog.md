@@ -2,7 +2,7 @@
 
 [Technologies](../../src/catalog/technologies.json) · [Sectors](../../src/catalog/sectors.json) · [Interface icons](../../src/catalog/icons.json)
 
-Use a stable key, label and SVG path. Set `size` for nonstandard view boxes. Technologies require a hex color for each layer. Include any required attribution and license URL in `credit`. The renderer preserves it on the SVG symbol and [PDF downloads](pdf.md). Sectors can inherit text color. Aliases reuse another symbol through `icon`. [Label rendering](../../src/catalog/labels.js) emits each used symbol once.
+Use a stable key, label and SVG path. Set `size` for nonstandard view boxes. Technology symbols use authored letterforms and a shared green badge, with a hex color for each layer. Sectors inherit text color. Letters are SVG paths, never selectable text. Aliases can reuse another symbol through `icon`. [Label rendering](../../src/catalog/labels.js) emits each used symbol once.
 
 ## Sections
 
@@ -17,12 +17,14 @@ Use [registered groups](../../src/catalog/technology-groups.json). Each technolo
 Use [registered abilities](../../src/catalog/competencies.json) by group. Add missing concepts with labels in both languages and review their icons before use. Keep vendor names in the technology catalog.
 
 
-## Company marks
+## Entry symbols
 
-[Companies](../../src/catalog/companies.json) map curated company names to local artwork in [companies](../../src/catalog/companies/). Each entry records its source and any relevant provenance. Keep SVG artwork when available and preserve official raster assets when a vector source is unavailable. Brand assets remain the property of their respective owners.
+[Companies](../../src/catalog/companies.json) and [projects](../../src/catalog/projects.json) resolve exact names to authored [symbols](../../src/catalog/sigils.json). Matching trims and collapses whitespace and ignores case. Companies and projects have separate namespaces; a project title never identifies an employer. No fuzzy matching or network requests run during generation.
 
-[Resolution](../../src/renderer/shared/companies.js) uses exact aliases after trimming, collapsing whitespace and ignoring case. No fuzzy matching or network requests run during generation. Add an alias only after verifying that it identifies the same organization. A project mark, such as Junno, does not identify its client organization.
+[Resolution](../../src/renderer/shared/sigils.js) uses a generic company or project icon for unknown names. Symbols accompany the full authored name without renaming it. Add aliases only for the same organization or project. Add artwork and tests in Resume, never in profile instructions.
 
-An explicit entry logo takes precedence, then the catalog, then optional initials. The company label and dates remain authored facts. Rendering a current brand symbol does not rename a historical employer. Unknown companies can remain uncatalogued.
+All technology, sector and interface artwork is authored for Resume on a 24-unit grid. Letterform outlines use Inter SemiBold; retain the [Inter OFL notice](../../src/design-system/fonts/inter-OFL.txt). No icon library is required at build time or runtime. Classic uses an 18px optical size. SVG letters remain decorative in HTML and PDF; readable names remain ordinary text.
 
-To add a company, review the source artwork, record its public source URL, add unique aliases and run the [catalog tests](../../src/renderer/shared/companies.test.js). Use neutral sample profiles for evidence. Keep custom profile images until their explicit references have been migrated.
+### Compatibility
+
+Existing `logo` and `initials` fields remain accepted in experience and project input so stored compositions continue to validate, but no longer choose artwork or add selectable initials. New compositions omit them. Remove them when refreshing a stored composition; keep original biography images untouched. This compatibility remains while existing compositions use these fields. Identity photos and favicon handling are unchanged.

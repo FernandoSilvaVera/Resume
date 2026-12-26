@@ -6,11 +6,12 @@ const catalog = require("./technologies.json");
 const example = (ids) =>
   `<svg id="cv-icons"></svg>\n<ul class="tools" data-tech="${ids}"></ul>`;
 
-test("Reuse the same technology symbol", () => {
+test("Render distinct authored technology symbols", () => {
   const page = renderTechnologies(example("laravel blade react"));
   assert.match(page, /<\/svg>Laravel Blade<\/li>/);
-  assert.equal(page.match(/<symbol /g).length, 2);
-  assert.equal(page.match(/href="#tech-laravel"/g).length, 2);
+  assert.equal(page.match(/<symbol /g).length, 3);
+  assert.equal(page.match(/href="#tech-laravel"/g).length, 1);
+  assert.match(page, /href="#tech-blade"/);
   assert.equal(renderTechnologies(page), page);
 });
 
@@ -59,17 +60,14 @@ test("Reject missing and unknown sectors", () => {
   assert.throws(() => renderTechnologies(example("go") + '<span class="sector">Moda</span>'), /data-sector/);
 });
 
-test("Preserve brand colors and inherit sector colors", () => {
+test("Use authored badge colors and inherited sector strokes", () => {
   const page = renderTechnologies(example(Object.keys(catalog).join(" ")) + sector("saas-b2b"));
   for (const [, paths] of page.matchAll(/<symbol id="tech-[^"]+"[^>]*>(.*?)<\/symbol>/g)) {
-    assert.doesNotMatch(paths, /currentColor/);
-    assert.match(paths, /(?:fill|stroke)="#[0-9a-f]{6}"/i);
+    assert.match(paths, /fill="#EFF5F3"/);
+    assert.match(paths, /fill="#166753"/);
+    assert.doesNotMatch(paths, /<text|<image/);
   }
   assert.match(page, /id="sector-saas-b2b"[^>]*><path [^>]*stroke="currentColor"/);
-  for (const [id, colors] of [["gitlab", ["#E24329", "#FC6D26", "#FCA326"]], ["php", ["#777BB3", "#000000", "#FFFFFF"]]]) {
-    const paths = page.split(`id="tech-${id}"`)[1].split("</symbol>")[0];
-    for (const color of colors) assert.ok(paths.includes(`fill="${color}"`));
-  }
   assert.equal(renderTechnologies(page), page);
 });
 
@@ -104,18 +102,19 @@ test("Technology hints reference known groups and unambiguous names", () => {
 test("Only selected engineering symbols reach the page", () => {
   const page = renderTechnologies(example("typescript postgresql"));
   assert.equal(page.match(/<symbol /g).length, 2);
-  assert.match(page, /id="tech-typescript"[^>]*><path fill="#3178C6"/);
-  assert.match(page, /id="tech-postgresql"[^>]*><path fill="#4169E1"/);
+  assert.match(page, /id="tech-typescript"[^>]*><path fill="#EFF5F3"/);
+  assert.match(page, /id="tech-postgresql"[^>]*><path fill="#EFF5F3"/);
   assert.doesNotMatch(page, /Postgres<|langgraph|simple-icons|aliases/);
 });
 
-test("Carry individual notices only on selected symbols", () => {
-  const page = renderTechnologies(example("angular opentelemetry git"));
-  assert.equal(page.match(/data-credit=/g).length, 3);
-  assert.match(page, /Git by Jason Long.*creativecommons.org\/licenses\/by\/3.0/);
-  assert.match(page, /Angular by Google.*creativecommons.org\/licenses\/by\/4.0/);
-  assert.match(page, /OpenTelemetry by CNCF.*creativecommons.org\/licenses\/by\/4.0/);
-  assert.doesNotMatch(renderTechnologies(example("go")), /data-credit=/);
+test("Keep retired brand sources and credits out of authored symbols", () => {
+  const page = renderTechnologies(example(Object.keys(catalog).join(" ")));
+  assert.doesNotMatch(page, /data-credit=|Simple Icons|Devicon|<text|<image/);
+  for (const entry of Object.values(catalog)) {
+    assert.ok(entry.sigil);
+    assert.equal(entry.source, undefined);
+    assert.equal(entry.credit, undefined);
+  }
 });
 
 test("Render services, frameworks and project tools from the shared catalog", () => {
@@ -124,6 +123,6 @@ test("Render services, frameworks and project tools from the shared catalog", ()
   for (const id of keys.split(" ")) {
     assert.ok(page.includes('href="#tech-' + id + '"'));
     assert.ok(page.includes("</svg>" + catalog[id].label + "</li>"));
-    assert.ok(catalog[id].source);
+    assert.ok(catalog[id].sigil);
   }
 });

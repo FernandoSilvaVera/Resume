@@ -34,3 +34,19 @@
   :root[data-featured-skills] #perfil aside[data-balance] .group + :is(.group,.sidebar-details) { margin-top: 21px; padding-top: 21px }
   :root[data-featured-skills] #perfil aside[data-balance] .distinction + .distinction { margin-top: 18px; padding-top: 0 }
 }
+/* Shared optical size for the authored symbol set. */
+:root { --mark-size: 18px; }
+:root[data-featured-skills] :is(#perfil,.sheet) :is(.tools,.skills,.company,.sector,.contact,.cert,.cap,h2) svg {
+  width: var(--mark-size);
+  height: var(--mark-size);
+  min-width: var(--mark-size);
+  flex: 0 0 var(--mark-size);
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+:root[data-featured-skills] :is(#perfil,.sheet) .skills .tools li { font-weight: 500; }
+:root[data-featured-skills] :is(#perfil,.sheet) .tools li { letter-spacing: 0; }
+:root[data-featured-skills] :is(#perfil,.sheet) .skills .tools { column-gap: 5px; }
+.company svg { vertical-align: middle; }

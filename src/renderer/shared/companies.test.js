@@ -1,44 +1,55 @@
-const test = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
-const catalog = require("../../catalog/companies.json");
-const { companyMark } = require("./companies");
+const test = require("node:test");
+const { entrySymbol } = require("./sigils");
+const { icon } = require("./icons");
+const sigils = require("../../catalog/sigils.json");
 const { render } = require("../render");
+const profile = require("../../../tests/fixtures/presentation/profile.json");
 
-test("company names use curated aliases and never fuzzy matching", () => {
-  assert.match(companyMark("Imaweb"), /^data:image\/svg\+xml;base64,/);
-  assert.equal(companyMark(" Imaweb  / Nextlane "), companyMark("NEXTLANE"));
-  assert.match(companyMark("ItegGO Consulting"), /^data:image\/png;base64,/);
-  for (const value of ["Nextlane project", "Next", "RedTeam Technology", "Junno Power", "", undefined]) {
-    assert.equal(companyMark(value), "");
-  }
+test("resolve only curated company and project aliases in separate namespaces", () => {
+  assert.equal(entrySymbol({ company: "  ITEGGO   consulting " }), sigils.IG);
+  assert.equal(entrySymbol({ company: "Imaweb" }), sigils.IW);
+  assert.equal(entrySymbol({ company: "Imaweb / Nextlane" }), sigils.NX);
+  assert.equal(entrySymbol({ title: "Resume" }, "projects"), sigils.RS);
+  assert.equal(entrySymbol({ company: "Resume" }), icon("experience"));
+  assert.equal(entrySymbol({ title: "Nextlane" }, "projects"), icon("projects"));
+  assert.equal(entrySymbol({ company: "Unknown Nextlane client" }), icon("experience"));
+  assert.equal(entrySymbol({ title: "__proto__" }, "projects"), icon("projects"));
+  assert.equal(entrySymbol({ title: "Qualification" }, "education"), "");
 });
 
-test("catalog sources and assets are self-contained and reviewed formats", () => {
-  const assets = [];
-  for (const item of Object.values(catalog)) {
-    assert.match(item.mark, /^[a-z0-9-]+\.(svg|png)$/);
-    assert.ok(item.names.length > 0 && item.names.every(name => name.trim()));
-    assert.equal(new URL(item.source).protocol, "https:");
-    assets.push(item.mark);
-    const bytes = fs.readFileSync(path.join(__dirname, "../../catalog/companies", item.mark));
-    if (item.mark.endsWith(".svg")) {
-      assert.match(bytes.toString(), /<svg/);
-      assert.doesNotMatch(bytes.toString(), /<script|<foreignObject|<image|\bon\w+=|\bhref=|<!ENTITY/i);
-    } else assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
-  }
-  assert.deepEqual(fs.readdirSync(path.join(__dirname, "../../catalog/companies")).sort(), assets.sort());
+test("legacy artwork fields remain valid without loading images or leaking initials", () => {
+  const html = render({ ...profile, professionalExperience: [{
+    company: "Imaweb", position: "Developer", initials: "OLD", logo: "images/private.svg",
+  }], personalExperience: [{ name: "Unknown project", initials: "XX" }] }, {
+    image: () => { throw new Error("Legacy artwork was loaded"); },
+  }).html;
+  assert.ok(html.includes(sigils.IW));
+  assert.ok(html.includes(icon("projects")));
+  assert.match(html, /Imaweb<\/span>/);
+  assert.match(html, /Unknown project<\/h3>/);
+  assert.doesNotMatch(html, /private\.svg|OLD|>XX<|class="monogram"/);
 });
 
-test("explicit logo overrides catalog, catalog overrides initials, unknown company keeps initials", () => {
-  const profile = { profile: { name: "Alex Example", position: "Developer" } };
-  const entry = { company: "Imaweb", position: "Developer", initials: "IM" };
-  const make = item => render({ ...profile, professionalExperience: [item] }, { image: () => "data:image/png;base64,custom" }).html;
-  assert.ok(make(entry).includes(companyMark("Nextlane")));
-  assert.doesNotMatch(make(entry), /class="monogram"/);
-  assert.match(make({ ...entry, logo: "images/custom.png" }), /src="data:image\/png;base64,custom"/);
-  assert.ok(!make({ ...entry, logo: "images/custom.png" }).includes(companyMark("Nextlane")));
-  assert.match(make({ ...entry, company: "Example Studio" }), /class="monogram"/);
-  assert.ok(!render({ ...profile, personalExperience: [{ name: "Nextlane", initials: "N" }] }).html.includes(companyMark("Nextlane")));
+test("entry catalogs contain only used decorative local path artwork and unique aliases", () => {
+  const used = new Set();
+  for (const kind of ["companies", "projects"]) {
+    const names = new Set();
+    for (const entry of Object.values(require("../../catalog/" + kind + ".json"))) {
+      assert.ok(Object.hasOwn(sigils, entry.sigil));
+      used.add(entry.sigil);
+      for (const name of entry.names) {
+        const normalized = name.trim().replace(/\s+/g, " ").toLowerCase();
+        assert.ok(!names.has(normalized));
+        names.add(normalized);
+      }
+    }
+  }
+  assert.deepEqual([...used].sort(), Object.keys(sigils).sort());
+  for (const svg of Object.values(sigils)) {
+    assert.match(svg, /aria-hidden="true"/);
+    assert.match(svg, /viewBox="0 0 24 24"/);
+    assert.doesNotMatch(svg, /<text|<image|<script|<foreignObject|href=|\bon\w+=/);
+    assert.equal(svg.match(/<path /g).length, 2);
+  }
 });

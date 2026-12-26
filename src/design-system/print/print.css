@@ -9,7 +9,6 @@
   }
   /* Chromium composites filtered badges as graphics in PDF. Keep this identity
      filter so decorative letters stay visible without becoming separate words. */
-  .monogram,
   .pic .initials {
     filter: opacity(1);
   }

@@ -9,23 +9,23 @@ test("All timeline variants use one anchor registry per document", () => {
   const build = () => content(sections, null, { locale: "en" }).sections;
   const html = build();
   assert.equal(build(), html);
-  assert.equal(html.match(/<h3>R&amp;D<\/h3>/g).length, 3);
+  assert.equal(html.match(/R&amp;D<\/h3>/g).length, 3);
   assert.equal(html.match(/class="dates"/g).length, 3);
   assert.equal(html.match(/class="freelance"/g).length, 1);
   sections[2].items[0].id = "experience";
   assert.throws(build, /duplicate ID/);
 });
 
-test("Project marks accompany the title without replacing its link or repeating work logos", () => {
+test("Project symbols accompany full titles and links without repeating employer symbols", () => {
   const items = [
-    { title: "Orbit", logo: "images/orbit.svg", url: "https://example.org/" },
-    { title: "Atlas", logo: "images/atlas.svg" },
-    { title: "Engineer", company: "Studio", logo: "images/studio.svg" },
+    { title: "Orbit", url: "https://example.org/" },
+    { title: "Atlas" },
+    { title: "Engineer", company: "Studio" },
   ];
-  const image = file => "asset:" + file;
-  const html = content([{ id: "portfolio", kind: "projects", items }], image, { locale: "en" }).sections;
-  assert.match(html, /<h3[^>]*><img src="asset:images\/orbit.svg"[^>]*alt=""[^>]*><a href="https:\/\/example.org\/">Orbit<\/a><\/h3>/);
-  assert.match(html, /<h3[^>]*><img src="asset:images\/atlas.svg"[^>]*>Atlas<\/h3>/);
-  assert.equal(html.match(/asset:images\/studio.svg/g).length, 1);
+  const html = content([{ id: "portfolio", kind: "projects", items }], null, { locale: "en" }).sections;
+  assert.match(html, /<h3 class="company"><svg[^]*?<\/svg><a href="https:\/\/example.org\/">Orbit<\/a><\/h3>/);
+  assert.match(html, /<\/svg>Atlas<\/h3>/);
   assert.match(html, /<h3>Engineer<\/h3>/);
+  assert.equal(html.match(/class="company"/g).length, 3);
+  assert.doesNotMatch(html, /<img|<text/);
 });

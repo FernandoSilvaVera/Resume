@@ -17,7 +17,7 @@ flowchart LR
 | [Palettes](../../src/design-system/palettes/) | One stylesheet per color |
 | [Print](../../src/design-system/print/) | Paper size and page boundaries |
 | [Preview](tailwind.md) | Tailwind controls |
-| [Icons](../architecture/catalog.md) | Brand artwork and sector symbols |
+| [Icons](../architecture/catalog.md) | Authored letterforms, sector and interface symbols |
 
 Use the [settings guide](settings.md) to adjust fonts, text sizes and spacing globally or for one template.
 

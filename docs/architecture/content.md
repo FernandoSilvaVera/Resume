@@ -24,7 +24,7 @@ Use [role guidance](roles.md) to select facts. The [module map](../../src/struct
 | `contact` | Location, work mode, email, phone and profile URLs |
 | `highlights` | Typed ranking, accreditation, freelance total or availability |
 | `professionalExperience`, `freelanceExperience` | Position and company. Omit the client for unnamed freelance work |
-| `personalExperience` | Project name, optional URL and logo |
+| `personalExperience` | Project name and optional URL |
 | `certifications` | Name and optional issuer |
 | `education` | Qualification and optional institution |
 | `languages` | Unique language codes with registered levels, one per row |
@@ -49,7 +49,7 @@ Use a Sunday `start` in YYYY-MM-DD format, `counts` with one nonnegative integer
 
 ## Images
 
-Use relative paths such as `photo: images/portrait.jpg` and `logo: images/companies/acme.svg`. Use regular PNG, JPEG, WebP or SVG files under `images/`. Map approved images in profile.json. Leave biography prose intact. Review SVGs before use. For employers without an explicit logo, the [company catalog](catalog.md#company-marks) resolves verified aliases and supplies bundled artwork. Optional initials remain the fallback.
+Use relative paths such as `photo: images/portrait.jpg`. Use regular PNG, JPEG, WebP or SVG files under `images/`. Map approved images in profile.json. Leave biography prose intact. Review SVGs before use. The [entry catalogs](catalog.md#entry-symbols) own company and project symbols; no logo or initials are needed in new compositions.
 
 Both builds embed only referenced images. An optional `images/favicon.svg` overrides the initials icon. Omit image fields when no picture is available.
 

@@ -5,6 +5,7 @@ const common = {
   start: date, end: { ...date, type: ["string", "null"] }, date,
   url: web, description: text,
 };
+// Legacy artwork fields remain valid for existing compositions; Resume owns symbols.
 const work = {
   ...common, logo: image, initials: text,
   sector: keys(require("../catalog/sectors.json")),

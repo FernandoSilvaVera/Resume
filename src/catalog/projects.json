@@ -1,0 +1,14 @@
+{
+  "codex-cloud": {
+    "names": [
+      "Codex Cloud"
+    ],
+    "sigil": "CC"
+  },
+  "resume": {
+    "names": [
+      "Resume"
+    ],
+    "sigil": "RS"
+  }
+}
