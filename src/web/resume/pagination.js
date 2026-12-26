@@ -120,13 +120,7 @@
       if (overflows(aside) && aside.childElementCount > 2) {
         sheet = sheet.nextElementSibling || addSheet();
         aside = sheet.querySelector("[data-sidebar]");
-        // Separate two skills headings only if the main column already needs page two.
-      if (group === details && sheet === first && sheet.nextElementSibling &&
-          aside.querySelector(".featured-skills") && group.querySelector(".skill-details")) {
-        sheet = sheet.nextElementSibling;
-        aside = sheet.querySelector("[data-sidebar]");
-      }
-      aside.append(group);
+        aside.append(group);
       }
     }
     if (wide && !details.isConnected && details.childElementCount) {

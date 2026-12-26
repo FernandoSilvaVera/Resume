@@ -1,6 +1,6 @@
 @container (min-width: 210mm) {
   .sheet {
-    --entry-space: 18px;
+    --entry-space: 15px;
     --section-gap: 30px;
     --description-size: 14px;
     --description-leading: 1.42;

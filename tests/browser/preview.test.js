@@ -144,6 +144,7 @@ test("all CV variants, preview navigation and print ordering", async t => {
       await page.goto(url + "?design=" + design);
       await page.evaluate(() => document.fonts.ready);
       assert(await page.locator(".sheet").count() > 1);
+      if (design === "actual") assert.equal(await page.locator(".sheet").count(), 3);
       await page.setViewportSize({ width: 1240, height: 900 });
       for (const media of ["screen", "print"]) {
         await page.emulateMedia({ media });
