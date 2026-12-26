@@ -9,30 +9,35 @@ flowchart TD
   C --> D[Validate and render]
 ```
 
-- `profile.json` contains the [presentation fields](../../src/core/profile.schema.json). Name and role are required. The [runtime schema](../../src/core/profile.js) adds current catalog and appearance keys.
+- `profile.json` follows the [closed schema](../../src/schema/profile.js). See the [fictional example](../../tests/fixtures/presentation/profile.json) and [validation](../../src/core/profile.js).
 - `source.json` records `markdownSha256` and `profileSha256` as lowercase SHA-256 digests of the exact CV.md and profile.json bytes. For Git sources use a credential-free remote URL for `repository` and the full commit ID for `revision`. For Git without a remote, use the local checkout path relative to Resume as `repository`. For a plain folder omit both fields. Never include credentials.
 
 Write the source record last. A changed input requires a fresh composition. Digests catch stale files. The agent verifies factual accuracy, source identity and publication consent separately.
 
 ## Composition
 
-Use [role guidance](roles.md) to choose a focus and the [composition guide](../../.agents/skills/cv-compose/references/composition.md) to map evidence into [catalog entries](catalog.md). The source can use natural headings and tool names in any order. [Owner preferences](../../.agents/rules/data.md#local-preferences) inform the [editorial brief](../../.agents/skills/cv-compose/references/editorial.md#establish-the-brief). The renderer only receives the resulting presentation.
+Use [role guidance](roles.md) to select facts. The [module map](../../src/structure/resume.json) fixes order and anchors. The [presentation layer](../../src/modules/presentation.js) maps data to shared components. Empty modules disappear. Object key order has no effect.
 
-```mermaid
-flowchart TD
-  A[Local preferences and request] --> B[Editorial brief]
-  B --> C[Agent selects evidence]
-  D[Biography] --> C
-  C --> E[Web and PDF]
-  B --> F[Agent checks coverage]
-  E --> F
-```
+| Input | Data |
+| --- | --- |
+| `profile` | Required name and position. Optional specialty, summary, description and photo |
+| `contact` | Location, work mode, email, phone and profile URLs |
+| `highlights` | Typed ranking, accreditation, freelance total or availability |
+| `professionalExperience`, `freelanceExperience` | Company and position |
+| `personalExperience` | Project name, optional URL and logo |
+| `certifications` | Name and optional issuer |
+| `education` | Qualification and optional institution |
+| `languages` | Unique language codes with registered levels, one per row |
+
+See [entry fields](../../src/schema/experience.js). Use `YYYY` or `YYYY-MM`. A single `date` stands alone. A `start` with `end: null` means ongoing. Omit an unknown endpoint. The renderer localizes periods.
 
 ## Featured skills
 
-Use [competencies](catalog.md#competencies) for professional skills and `tech` for catalog technologies. A skill group requires a label or group ID and at least one of these lists.
+Use [catalog IDs](catalog.md) in `technologies` and `competencies` by group. The module map identifies featured groups and the catalog fixes their order. The first visible group keeps the stack anchor.
 
-Set `featured: true` on a short skill group to show it alongside the profile highlights. Other groups stay in the sidebar with languages and any sidebar education. The agent chooses the groups and their order. The first rendered group keeps the `#stack` anchor. Omitting the flag keeps the original layout.
+## Migration
+
+Recompose ignored inputs from each verified biography. Replace free sections, contact rows, language strings and custom skill labels with module data. Refresh digests and validate before rebuilding. Preserve the biography, approved links, locale, design and publication scope. Retire obsolete compositions.
 
 ## Optional daily activity
 
@@ -54,27 +59,7 @@ The HTML head advertises the public Markdown. To print a discreet website contac
 
 ## Education
 
-Keep all qualifications in one section. Use `placement: "sidebar"` for a compact group or `"main"` for the shared timeline at the chosen position in the section list. Main is the default. Keep the published anchor.
-
-```json
-{
-  "id": "education",
-  "kind": "education",
-  "placement": "sidebar",
-  "items": [
-    {
-      "title": "Web Application Development",
-      "institution": "Example College",
-      "start": "Sep 2018",
-      "end": "Jun 2020"
-    }
-  ]
-}
-```
-
-A title is required. Institution, dates, description, link (`url`) and entry ID are optional. Preserve date precision and omit unknown endpoints. Use `dates` only for an indivisible source label. Keep employment fields on work entries.
-
-Migration. Recompose local inputs from the biography. Replace the former top-level `education` and `school` strings with the section above and refresh the source record. Keep the original Markdown unchanged.
+Use one `education` list. At the [configured employment threshold](../../src/structure/resume.json), it moves to the sidebar. Otherwise it closes the main column. Both views keep the education anchor.
 
 ## Public biography downloads
 

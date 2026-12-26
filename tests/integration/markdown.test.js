@@ -11,7 +11,7 @@ test("the CLI overrides the local profile and leaves its source intact", t => {
   fs.writeFileSync(path.join(local, "CV.md"), "Casey works in design.\n");
   fs.writeFileSync(path.join(root, ".env"), "RESUME_LOCAL_PATH=../profile\nRESUME_REPOSITORY=https://example.org/no\n");
   const html = () => fs.readFileSync(path.join(root, "public/index.html"), "utf8");
-  compose(root, local, { name: "Casey", role: "Designer" });
+  compose(root, local, { profile: { name: "Casey", position: "Designer" } });
   run(root, "tools/build.js");
   assert.match(html(), /Casey/);
   const source = path.join(local, "CV.md");
@@ -46,7 +46,7 @@ test("environment and CLI paths take precedence without Git on PATH", t => {
   const env = { ...testEnv(), RESUME_LOCAL_PATH: "../other profile/CV.md", PATH: "" };
   const build = (...args) => execFileSync(process.execPath, ["tools/build.js", ...args], { cwd: root, env });
   const html = () => fs.readFileSync(path.join(root, "public/index.html"), "utf8");
-  compose(root, input, { name: "Robin", role: "Developer" });
+  compose(root, input, { profile: { name: "Robin", position: "Developer" } });
   build();
   assert.match(html(), /Robin/);
   compose(root);

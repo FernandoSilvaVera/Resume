@@ -4,7 +4,7 @@ const { content } = require("../layouts/content");
 
 test("All timeline variants use one anchor registry per document", () => {
   const sections = ["experience", "freelance", "projects"].map(kind => ({
-    id: kind, kind, items: [{ id: kind + "-item", title: "R&D", dates: "2020 – 2022" }],
+    id: kind, kind, items: [{ id: kind + "-item", title: "R&D", start: "2020", end: "2022" }],
   }));
   const build = () => content(sections, null, { locale: "en" }).sections;
   const html = build();

@@ -6,27 +6,12 @@ Use a stable key, label and SVG path. Set `size` for nonstandard view boxes. Tec
 
 ## Sections
 
-Use a [section kind](../../src/catalog/sections.json) for a localized heading and optional icon. Keep the published anchor separate, for example `{ "id": "history", "kind": "experience", "items": [{ "title": "Engineer" }] }`. Explicit titles and icons override defaults. A custom section only needs an ID, title and items.
-
-The sidebar shares the skills, education and languages labels. Keep [education](content.md#education) in the section list for either placement. Skills, languages and calendar data have dedicated inputs. A kind supplies defaults and preserves the chosen order.
+The [module map](../../src/structure/resume.json) determines the section kind, order and anchor. The [section catalog](../../src/catalog/sections.json) owns titles in both languages and the matching icons. Use [typed highlights](../../src/catalog/highlights.json), [work modes](../../src/catalog/work-modes.json), [languages](../../src/catalog/languages.json) and [levels](../../src/catalog/language-levels.json).
 
 ## Technology groups
 
-Choose a [group](../../src/catalog/technology-groups.json) for a localized label, e.g. `{ "group": "data", "tech": ["redis"] }`. A custom `label` works alone or overrides a group. See [featured skills](content.md#featured-skills) for ordering.
-
-In the technology catalog, `aliases` are alternative names for the agent to check in context. The `groups` list suggests possible placements. Neither field adds a skill. Always put canonical IDs in `tech`. The `icon` field only controls symbol reuse.
+Use [registered groups](../../src/catalog/technology-groups.json). Each technology lists its allowed sidebar groups. Aliases help match evidence. Only canonical IDs are valid. Each experience can reference any catalog technology.
 
 ## Competencies
 
-Use `skills[].competencies` for abilities outside the technology catalog. Each entry has either a [catalog key](../../src/catalog/competencies.json) with a localized label or plain text in the CV language. An optional [icon](../../src/catalog/icons.json) overrides the default. Keep approved technologies in `tech` for their brand artwork. The same group can contain both lists.
-
-```json
-{
-  "label": "Operations",
-  "competencies": [
-    { "key": "negotiation" },
-    { "text": "Route planning", "icon": "location" },
-    { "text": "Inventory control" }
-  ]
-}
-```
+Use [registered abilities](../../src/catalog/competencies.json) by group. Add missing concepts with labels in both languages and review their icons before use. Keep vendor names in the technology catalog.

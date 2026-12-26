@@ -43,6 +43,9 @@ Apply the [product model](../../.agents/rules/product.md) first. A parallel mana
 | [Core](../../src/core/) | Validation, appearance and download resolution |
 | [Catalog](../../src/catalog/) | Labels, aliases and SVG colors |
 | [Discovery](agent-discovery.md) | Publish approved Markdown, identity links and discovery routes |
+| [Schema](../../src/schema/) | Allowed input fields and catalog references |
+| [Structure](../../src/structure/) | Module order and placement |
+| [Modules](../../src/modules/) | Map validated facts to views |
 | [Renderer](../../src/renderer/) | Escaped HTML, sections and calendar |
 | [Web](../../src/web/) | Browser behavior, layout measurement and preview |
 | [Design system](../../src/design-system/) | Palettes, layouts, fonts and print rules |

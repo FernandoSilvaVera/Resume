@@ -36,7 +36,7 @@ test("all CV variants, preview navigation and print ordering", async t => {
     page.on("response", r => { if (r.status() >= 400) errors.push(r.url()); });
     await page.addInitScript(() => { window.print = () => { window.printed = true; }; });
     const fixture = example();
-    const count = fixture.sections.reduce((sum, section) => sum + section.items.length, 0);
+    const count = Object.keys(require("../../src/structure/resume.json").main).reduce((sum, key) => sum + (fixture[key]?.length ?? 0), 0);
     for (const design of Object.keys(designs)) {
       for (const color of colors) {
         const query = new URLSearchParams({ design, color });
@@ -89,13 +89,13 @@ test("all CV variants, preview navigation and print ordering", async t => {
     assert.equal(await page.locator("#color").inputValue(), "azul");
 
     // A compact skills sidebar should not force a second sheet just for education.
-    fixture.contacts.push({ text: "LinkedIn" }, { text: "+1 202 555 0100" });
-    fixture.skills = [
-      { label: "Development", featured: true, tech: ["javascript", "react", "html", "css"] },
-      { label: "Services", featured: true, tech: ["python", "sql", "php", "go"] },
-      { label: "Tools", featured: true, tech: ["git", "docker", "gitlab", "figma"] },
-    ];
-    fixture.sections.find(section => section.kind === "education").placement = "sidebar";
+    Object.assign(fixture.contact, { phone: "+1 202 555 0100", linkedin: "https://linkedin.com/in/example" });
+    fixture.technologies = {
+      languages: ["javascript", "python", "php", "go"],
+      "ai-agents": ["codex", "claude", "opencode", "codex-cli"],
+      orchestration: ["agent-skills", "mcp", "rag", "subagents"],
+    };
+    fixture.professionalExperience.push({ company: "Example", position: "Developer" });
     compose(root, undefined, fixture, undefined, { publicMarkdownUrl: "https://example.org/CV.md", publicSiteUrl: "https://cv.example.org/" });
     run(root, "tools/build.js", "--profile", "tests/fixtures");
     for (const design of Object.keys(designs)) {
@@ -197,10 +197,8 @@ test("all CV variants, preview navigation and print ordering", async t => {
       assert.equal(await page.locator("#perfil #stack .skills > div").count(), 2);
       assert.equal(await page.locator(".sidebar-details .skills > div").count(), 2);
     }
-    fixture.skills = [true, false].map(featured => ({
-      label: featured ? "Operations" : "Coordination", featured, tech: ["react"],
-      competencies: [{ key: "negotiation" }, { text: "Inventory and transport planning" }],
-    }));
+    fixture.technologies = { languages: ["go"], frontend: ["react"] };
+    fixture.competencies = { languages: ["negotiation", "leadership"], frontend: ["training", "leadership"] };
     compose(root, undefined, fixture);
     run(root, "tools/build.js", "--profile", "tests/fixtures");
     for (const design of Object.keys(designs)) {
@@ -225,7 +223,8 @@ test("all CV variants, preview navigation and print ordering", async t => {
         }
       }
     }
-    fixture.skills = [{ label: "Web", tech: ["figma", "shopify", "javascript"] }];
+    delete fixture.competencies;
+    fixture.technologies = { tools: ["figma", "shopify", "git"] };
     compose(root, undefined, fixture);
     run(root, "tools/build.js", "--profile", "tests/fixtures");
     await page.setViewportSize({ width: 375, height: 812 });

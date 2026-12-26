@@ -14,21 +14,21 @@ test("Render both documents and preserve sections", () => {
   }
   assert.match(comparator, /data-default-design="compacto"/);
   assert.doesNotMatch(html, /calendar-grid|\.pdf\?|<section[^>]*undefined/);
-  assert.match(html, /href="#projects"/);
+  assert.match(html, /id="projects"/);
 });
 test("Allow minimal profiles without a portrait or calendar", () => {
-  const { html } = render({ name: "Marc Gil", role: "Diseño" });
+  const { html } = render({ profile: { name: "Marc Gil", position: "Diseño" } });
   assert.match(html, /<span class="initials">MG<\/span>/);
   assert.doesNotMatch(html, /undefined|class="timeline"|class="group contacts"/);
 });
 test("Escape text and reject unsafe links or invalid keys", () => {
-  assert.match(render({ ...data, name: "A & B <C>" }).html, /A &amp; B &lt;C&gt;/);
+  assert.match(render({ ...data, profile: { ...data.profile, name: "A & B <C>" } }).html, /A &amp; B &lt;C&gt;/);
   assert.throws(
-    () => render({ ...data, contacts: [{ text: "ejemplo", url: "javascript:alert(1)" }] }),
-    /Invalid link/,
+    () => render({ ...data, contact: { website: "javascript:alert(1)" } }),
+    /website/,
   );
   assert.throws(() => render({ ...data, color: "inventado" }), /color/);
-  assert.throws(() => render({ ...data, sections: [data.sections[0], data.sections[0]] }), /duplicate ID/);
+  assert.throws(() => render({ ...data, personalExperience: [{ name: "Test", id: "experience" }] }), /duplicate ID/);
 });
 test("Render profile counts with palette variables", () => {
   const contributions = { start: "2025-01-05", counts: [0, 1, 3, 7, 9, 10, 41] };
@@ -66,13 +66,13 @@ test("activity captions pluralize the total in both languages", () => {
 });
 
 test("custom achievements are rendered as escaped text", () => {
-  const item = { title: "Talk", achievements: "A & B\n<C>" };
-  const sections = [{ id: "events", title: "Events", items: [item] }];
-  assert.match(render({ name: "Alex", role: "Designer", sections }).html, /<li>A &amp; B<\/li><li>&lt;C&gt;/);
+  const item = { name: "Talk", achievements: "A & B\n<C>" };
+  const personalExperience = [item];
+  assert.match(render({ profile: { name: "Alex", position: "Designer" }, personalExperience }).html, /<li>A &amp; B<\/li><li>&lt;C&gt;/);
 });
 
 test("public Markdown is opt-in and available without other contact details", () => {
-  const profile = { name: "Alex", role: "Designer" };
+  const profile = { profile: { name: "Alex", position: "Designer" } };
   const publicMarkdownUrl = "https://example.org/CV.md";
   assert.doesNotMatch(render(profile).html, /text\/markdown|class="agent-link"/);
   const { html } = render(profile, { publicMarkdownUrl });
@@ -91,105 +91,50 @@ test("public Markdown is opt-in and available without other contact details", ()
   }
 });
 
-test("Only selected skill groups move ahead of sidebar details", () => {
-  const skill = { label: "Agents", tech: ["codex", "codex-cloud"] };
-  const orchestration = { label: "Orchestration", tech: ["mcp", "agent-skills", "agents-md", "subagents"] };
-  const featured = [skill, orchestration].map(item => ({ ...item, featured: true }));
-  const withSkills = skills => render({ ...data, skills }).html;
-  const mixed = withSkills([data.skills[0], ...featured]);
-  const [intro, details] = mixed.split('<div class="sidebar-details">');
-  assert.match(intro, /<b>Agents<\/b>.*<b>Orchestration<\/b>/s);
-  assert.match(details, /<b>Development<\/b>/);
-  assert.doesNotMatch(details, /<b>Agents<\/b>|<b>Orchestration<\/b>/);
-  assert.doesNotMatch(intro, /<b>Development<\/b>|href="#codex-cloud"/);
-  for (const html of [mixed, withSkills(featured), withSkills([skill])]) {
-    assert.equal(html.match(/id="stack"/g).length, 1);
-    assert.equal(html.match(/<b>Agents<\/b>/g).length, 1);
-  }
-  assert.doesNotMatch(withSkills([]), /id="stack"/);
-  assert.throws(() => withSkills([{ ...skill, featured: "yes" }]), /featured/);
-});
-
-test("Section defaults are localized independently of published anchors", () => {
-  const section = { id: "history", kind: "experience", items: [{ title: "Engineer" }] };
-  const page = (overrides, locale) => render({ ...data, locale, sections: [{ ...section, ...overrides }] }).html;
-  assert.match(page({}, "en"), /id="history">\s*<h2><svg.*Work experience<\/h2>/s);
-  assert.match(page({}, "es"), /Experiencia profesional<\/h2>/);
-  assert.match(page({ title: "R&D" }), /R&amp;D<\/h2>/);
-  assert.match(page({ kind: undefined, title: "Custom" }), /<h2>Custom<\/h2>/);
-  assert.throws(() => page({ kind: "constructor" }), /kind/);
-  assert.throws(() => page({ kind: undefined }), /kind or title/);
-});
-
-test("Skill group defaults preserve explicit labels, order and canonical keys", () => {
-  const skill = { group: "data", tech: ["redis"] };
-  const page = (item, locale) => render({ ...data, locale, skills: [item] }).html;
-  assert.match(page(skill, "es"), /<b>Datos y caché<\/b>/);
-  assert.match(page(skill, "en"), /<b>Data and caching<\/b>/);
-  assert.match(page({ ...skill, label: "A & B" }), /<b>A &amp; B<\/b>/);
-  assert.throws(() => page({ tech: ["redis"] }), /group or label/);
-  assert.throws(() => page({ ...skill, group: "constructor" }), /group/);
-  assert.throws(() => page({ ...skill, tech: ["Golang"] }), /tech/);
-});
-
-test("Every section kind and skill group has working defaults in both locales", () => {
-  const kinds = require("../catalog/sections.json");
-  const groups = require("../catalog/technology-groups.json");
-  for (const locale of ["es", "en"]) {
-    const label = locale === "es" ? "label" : "labelEn";
-    const sections = Object.keys(kinds).map(kind => ({
-      id: "sample-" + kind, kind, items: [{ title: "Sample" }],
-    }));
-    const skills = Object.keys(groups).map(group => ({ group, tech: ["go"] }));
-    const { html } = render({ name: "Sam Example", role: "Developer", locale, sections, skills });
-    for (const item of Object.values(kinds)) {
-      assert.ok(item[label]?.trim());
-      assert.ok(html.includes(item[label] + "</h2>"), item[label]);
-    }
-    for (const item of Object.values(groups)) {
-      assert.ok(item[label]?.trim());
-      assert.ok(html.includes("<b>" + item[label] + "</b>"), item[label]);
-    }
+test("fixed modules ignore object insertion order and localize headings and language rows", () => {
+  const flipped = Object.fromEntries(Object.entries(data).reverse());
+  for (const locale of ["en", "es"]) {
+    const { html } = render({ ...flipped, locale });
+    const indexes = ["experience", "projects", "freelance", "education"].map(id => html.indexOf('id="' + id + '"'));
+    assert.ok(indexes.every((i, j) => i >= 0 && (!j || indexes[j - 1] < i)));
+    assert.ok(html.includes(locale === "en" ? "Personal projects</h2>" : "Experiencia personal</h2>"));
+    assert.ok(html.includes(locale === "en" ? "<li>English · Native</li><li>Spanish · B1</li>" :
+      "<li>Inglés · Nativo</li><li>Español · B1</li>"));
   }
 });
 
-test("print a single site domain with or without a matching contact label", () => {
-  const links = { publicSiteUrl: "https://cv.example.org/", publicMarkdownUrl: "https://example.org/CV.md" };
-  const page = contacts => render({ name: "Alex", role: "Designer", contacts }, links).html;
-  assert.match(page(undefined), /class="group contacts print-site"/);
-  const label = { url: links.publicSiteUrl, text: "Portfolio", icon: "website" };
-  assert.match(page([label]), /class="screen-site">Portfolio<\/span><span class="print-site">cv.example.org/);
-  const direct = page([{ ...label, url: "https://cv.example.org", text: "cv.example.org" }]);
-  assert.equal(direct.match(/>cv\.example\.org</g).length, 1);
-  assert.doesNotMatch(direct, /class="print-site"/);
-});
-
-test("Sidebar competencies support catalog entries and escaped text in both languages", () => {
-  const page = (competencies, locale = "es") => render({
-    name: "Sam Example", role: "Operations", locale,
-    skills: [{ label: "Operations", featured: true, competencies }],
-  }).html;
-  const html = page([{ key: "negotiation" }, { text: "Routes & <planning>", icon: "location" }, { text: "Stock" }]);
-  assert.match(html, /Competencias<\/div>/);
-  assert.match(html, /Negociación.*Routes &amp; &lt;planning&gt;.*<li>Stock<\/li>/);
-  assert.equal((html.match(/<svg class="icon"/g) || []).length, 2);
-  assert.doesNotMatch(html, /Tecnologías/);
-  assert.match(page([{ key: "negotiation" }], "en"), /Skills<\/div>.*\s.*Negotiation/);
-  for (const invalid of [[], [{}], [{ text: " " }], [{ key: "unknown" }], [{ text: "foo", icon: "unknown" }], [{ key: "negotiation", text: "other" }]]) {
-    assert.throws(() => page(invalid), /competencies/);
-  }
-  assert.throws(() => render({ ...data, skills: [{ label: "Empty" }] }), /tech or competencies/);
-});
-
-test("Mixed skill groups retain brand artwork and localize catalog competencies", () => {
+test("registered skills always use catalog order and the first stack anchor", () => {
+  const technologies = { frontend: ["react"], orchestration: ["mcp"], "ai-agents": ["codex"] };
+  const { html } = render({ ...data, technologies });
+  const [intro, details] = html.split('<div class="sidebar-details">');
+  assert.match(intro, /<b>AI agents<\/b>.*<b>Orchestration<\/b>/s);
+  assert.match(details, /<b>Frontend<\/b>/);
+  assert.doesNotMatch(intro, /<b>Frontend<\/b>/);
+  assert.equal(html.match(/id="stack"/g).length, 1);
+  assert.doesNotMatch(render({ ...data, technologies: {} }).html, /id="stack"/);
   for (const [key, labels] of Object.entries(require("../catalog/competencies.json"))) {
     for (const locale of ["en", "es"]) {
-      const { html } = render({ ...data, locale, skills: [
-        { label: "Team", tech: ["react"], competencies: [{ key }] },
-      ] });
+      const { html } = render({ ...data, locale, competencies: { frontend: [key] } });
       assert(html.includes(locale === "en" ? labels.labelEn : labels.label));
       assert.match(html, /href="#tech-react"/);
       assert.match(html, /class="competencies"><li><svg/);
     }
   }
+});
+
+test("one public link is printed even with a matching website contact", () => {
+  const links = { publicSiteUrl: "https://cv.example.org/", publicMarkdownUrl: "https://example.org/CV.md" };
+  const { html } = render({ ...data, contact: { website: "https://cv.example.org" } }, links);
+  assert.equal(html.match(/>cv\.example\.org</g).length, 1);
+  assert.doesNotMatch(html, /class="print-site"/);
+});
+
+test("the highlight catalog orders, formats and escapes values", () => {
+  const highlights = [
+    { type: "freelance-projects", platform: "shakersworks", minimum: 3 },
+    { type: "accreditation", name: "A&B", issuer: "Institute", year: 2020 },
+    { type: "github-ranking", year: 2025, percentile: 1.5, url: "https://example.org/rank" },
+  ];
+  const { html } = render({ ...data, locale: "es", highlights });
+  assert.match(html, /Top 1,5 %.*A&amp;B.*3\+ proyectos/s);
 });

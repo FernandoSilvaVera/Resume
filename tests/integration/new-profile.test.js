@@ -37,15 +37,15 @@ test("a saved connection can refresh a private CV without leaking source details
   const config = `RESUME_REPOSITORY=${remote}\nRESUME_REF=main\nRESUME_LOCAL_PATH="../Profile #1"\n`;
   fs.writeFileSync(path.join(root, ".env"), config);
   const profile = {
-    name: "Sam Demo", role: "Coordinadora", design: "editorial", color: "azul",
-    skills: [{ label: "Logística", competencies: [{ key: "negotiation" }, { text: "Gestión de rutas" }] }],
+    profile: { name: "Sam Demo", position: "Coordinadora" }, design: "editorial", color: "azul",
+    competencies: { tools: ["negotiation", "training"] },
   };
   const page = () => fs.readFileSync(path.join(root, "public/index.html"), "utf8");
   const first = "Coordino 12 vehículos.";
   const next = "Coordino 14 vehículos.";
-  const source = text => "# Sam Demo\n\nCoordinadora. " + text + "\nNegociación y gestión de rutas.\nNota privada.";
+  const source = text => "# Sam Demo\n\nCoordinadora. " + text + "\nNegociación y formación de equipos.\nNota privada.";
   fs.writeFileSync(file, source(first));
-  compose(root, local, { ...profile, summary: first }, undefined, { repository: remote, revision: "a".repeat(40) });
+  compose(root, local, { ...profile, profile: { ...profile.profile, summary: first } }, undefined, { repository: remote, revision: "a".repeat(40) });
   run(root, "tools/build.js");
   const previous = page();
   assert(previous.includes(first));
@@ -55,10 +55,10 @@ test("a saved connection can refresh a private CV without leaking source details
   assert.throws(() => run(root, "tools/build.js"), /CV.md changed/);
   assert.equal(page(), previous);
 
-  compose(root, local, { ...profile, summary: next }, undefined, { repository: remote, revision: "b".repeat(40) });
+  compose(root, local, { ...profile, profile: { ...profile.profile, summary: next } }, undefined, { repository: remote, revision: "b".repeat(40) });
   run(root, "tools/build.js");
   const updated = page();
-  for (const value of [next, "Gestión de rutas", "Negociación", 'data-default-design="editorial"', 'data-default-color="azul"'])
+  for (const value of [next, "Formación de equipos", "Negociación", 'data-default-design="editorial"', 'data-default-color="azul"'])
     assert(updated.includes(value), value);
   for (const value of [first, "Nota privada", remote, "Alex Rivera", "data-tech="])
     assert(!updated.includes(value), value);

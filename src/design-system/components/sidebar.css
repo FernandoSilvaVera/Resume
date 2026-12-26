@@ -128,3 +128,12 @@ aside .muted {
     }
   }
 }
+
+.languages ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.languages li + li {
+  margin-top: 4px;
+}

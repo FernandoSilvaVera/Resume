@@ -5,13 +5,13 @@ function person(profile, site, profiles = []) {
   if (!Array.isArray(profiles)) throw new Error("Expected a list of public profiles.");
   const sameAs = profiles.map(url => {
     const target = publicUrl(url, "profile");
-    if (!profile.contacts?.some(contact => contact.url === url))
+    if (![profile.contact?.github, profile.contact?.linkedin, profile.contact?.website].includes(url))
       throw new Error("Each public profile must match a visible contact.");
     return target.href;
   });
   const json = JSON.stringify({
     "@context": "https://schema.org", "@type": "Person",
-    name: profile.name, jobTitle: [profile.role, profile.specialty].filter(Boolean).join(" · "),
+    name: profile.profile.name, jobTitle: [profile.profile.position, profile.profile.specialty].filter(Boolean).join(" · "),
     url: site.href, sameAs: sameAs.length ? sameAs : undefined,
   }).replaceAll("<", "\\u003c");
   return `<script type="application/ld+json">${json}</script>`;

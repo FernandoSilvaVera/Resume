@@ -1,0 +1,11 @@
+{
+  "main": {
+    "professionalExperience": "experience",
+    "personalExperience": "projects",
+    "freelanceExperience": "freelance",
+    "certifications": "certifications",
+    "education": "education"
+  },
+  "educationSidebarThreshold": 3,
+  "featuredGroups": ["ai-agents", "orchestration", "generative-ai", "languages"]
+}

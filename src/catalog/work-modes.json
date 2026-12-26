@@ -1,0 +1,6 @@
+{
+  "remote": { "label": "Remoto", "labelEn": "Remote" },
+  "hybrid": { "label": "Híbrido", "labelEn": "Hybrid" },
+  "onsite": { "label": "Presencial", "labelEn": "On-site" },
+  "hybrid-remote": { "label": "Híbrido o remoto", "labelEn": "Hybrid or remote" }
+}

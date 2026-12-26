@@ -6,7 +6,7 @@ const { link } = require("../shared/links");
 const { period } = require("../shared/period");
 
 function education(section, { id, labels }) {
-  const title = section.title ?? localizedLabel(defaults, labels.locale);
+  const title = localizedLabel(defaults, labels.locale);
   function qualification(item) {
     const dates = period(item, labels.locale);
     return `<div class="qualification"${id(item.id)}>
@@ -17,7 +17,7 @@ function education(section, { id, labels }) {
   </div>`;
   }
   return `<div class="group education"${id(section.id)}>
-  <div class="cap"${id(section.headingId)}>${icon(section.icon ?? defaults.icon)}${text(title)}</div>
+  <div class="cap">${icon(defaults.icon)}${text(title)}</div>
   ${section.items.map(qualification).join("\n")}
 </div>`;
 }

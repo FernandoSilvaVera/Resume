@@ -1,3 +1,4 @@
+const modules = require("../modules/presentation");
 const fs = require("node:fs");
 const path = require("node:path");
 const sectionKinds = require("../catalog/sections.json");
@@ -21,7 +22,7 @@ function render(profile, { image, contributions, pdf = "", ...discovery } = {}) 
   require("../core/profile").validate(profile);
   const { design = "actual", color = "" } = profile;
   if (pdf && !/^[a-zA-Z0-9_-]+\.pdf$/.test(pdf)) throw new Error("Invalid PDF filename");
-  const { favicon, ...header } = identity(profile, image);
+  const { favicon, ...header } = identity(profile.profile, image);
   // Profiles created before locale support use Spanish labels.
   const locale = profile.locale ?? "es";
   const labels = {
@@ -32,7 +33,7 @@ function render(profile, { image, contributions, pdf = "", ...discovery } = {}) 
   };
   const { alternate, site } = metadata(profile, discovery);
   const options = { ...labels, design, color, pdf };
-  const { sections, education } = content(profile.sections || [], image, labels);
+  const { sections, education } = content(modules.sections(profile), image, labels);
   const page = template("profile.html", {
     ...options,
     alternate,

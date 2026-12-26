@@ -1,0 +1,11 @@
+{
+  "es": { "label": "Español", "labelEn": "Spanish" },
+  "en": { "label": "Inglés", "labelEn": "English" },
+  "fr": { "label": "Francés", "labelEn": "French" },
+  "de": { "label": "Alemán", "labelEn": "German" },
+  "pt": { "label": "Portugués", "labelEn": "Portuguese" },
+  "it": { "label": "Italiano", "labelEn": "Italian" },
+  "ca": { "label": "Catalán", "labelEn": "Catalan" },
+  "eu": { "label": "Euskera", "labelEn": "Basque" },
+  "gl": { "label": "Gallego", "labelEn": "Galician" }
+}

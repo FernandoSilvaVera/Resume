@@ -11,7 +11,7 @@ test("validation leaves the original biography untouched", t => {
   const file = path.join(local, "CV.md");
   const original = "Casey works in engineering.\n";
   fs.writeFileSync(file, original);
-  compose(root, local, { name: "Casey", role: "Engineering" });
+  compose(root, local, { profile: { name: "Casey", position: "Engineering" } });
   run(root, "tools/build.js", "--validate", "--profile", local);
   assert.deepEqual(fs.readdirSync(local), ["CV.md"]);
   assert.equal(fs.readFileSync(file, "utf8"), original);

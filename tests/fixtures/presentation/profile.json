@@ -1,142 +1,113 @@
 {
-  "name": "Alex Rivera",
-  "role": "Software Developer",
-  "specialty": "Web applications",
+  "profile": {
+    "name": "Alex Rivera",
+    "position": "Software Developer",
+    "specialty": "Web applications",
+    "summary": "I build accessible web applications that help teams manage bookings and customer records."
+  },
   "locale": "en",
   "design": "compacto",
   "color": "verde",
-  "photo": "",
-  "summary": "I build accessible web applications that help teams manage bookings and customer records.",
-  "contacts": [
-    {
-      "text": "Valencia · Remote",
-      "icon": "location"
-    },
-    {
-      "text": "alex@example.org",
-      "icon": "email",
-      "url": "mailto:alex@example.org"
-    },
-    {
-      "text": "GitHub",
-      "icon": "github",
-      "url": "https://github.com/"
-    }
-  ],
+  "contact": {
+    "location": "Valencia",
+    "workMode": "remote",
+    "email": "alex@example.org",
+    "github": "https://github.com/"
+  },
   "highlights": [
     {
-      "label": "Specialty",
-      "icon": "award",
-      "title": "Web accessibility"
+      "type": "accreditation",
+      "name": "Web accessibility",
+      "issuer": "Example Institute"
     },
     {
-      "label": "Projects",
-      "icon": "agent",
-      "title": "Open source",
-      "url": "#projects"
+      "type": "availability",
+      "workMode": "remote"
     }
   ],
-  "skills": [
+  "technologies": {
+    "frontend": [
+      "javascript",
+      "react",
+      "html",
+      "css"
+    ],
+    "data": [
+      "sql"
+    ]
+  },
+  "languages": [
     {
-      "label": "Development",
-      "tech": [
+      "language": "en",
+      "level": "native"
+    },
+    {
+      "language": "es",
+      "level": "B1"
+    }
+  ],
+  "professionalExperience": [
+    {
+      "company": "Atlas Example",
+      "initials": "AE",
+      "sector": "aplicacion-web",
+      "description": "Combined bookings and customer registration in a mobile-friendly web application.",
+      "position": "Web Developer",
+      "technologies": [
         "javascript",
         "react",
+        "sql"
+      ],
+      "start": "2023",
+      "end": null
+    },
+    {
+      "company": "Demo Studio",
+      "initials": "TD",
+      "sector": "desarrollo-web",
+      "description": "Built accessible sign-up forms and automated data imports.",
+      "position": "Software Developer",
+      "technologies": [
+        "python",
         "html",
         "css"
-      ]
-    },
-    {
-      "label": "Data",
-      "tech": [
-        "python",
-        "sql"
-      ]
+      ],
+      "start": "2020",
+      "end": "2023"
     }
   ],
-  "languages": "English",
-  "sections": [
+  "freelanceExperience": [
     {
-      "items": [
-        {
-          "title": "Web Developer",
-          "company": "Atlas Example",
-          "initials": "AE",
-          "sector": "aplicacion-web",
-          "dates": "2023 – present",
-          "tech": [
-            "javascript",
-            "react",
-            "sql"
-          ],
-          "description": "Combined bookings and customer registration in a mobile-friendly web application."
-        },
-        {
-          "title": "Software Developer",
-          "company": "Demo Studio",
-          "initials": "TD",
-          "sector": "desarrollo-web",
-          "dates": "2020 – 2023",
-          "tech": [
-            "python",
-            "html",
-            "css"
-          ],
-          "description": "Built accessible sign-up forms and automated data imports."
-        }
+      "company": "Demo Books",
+      "initials": "LD",
+      "sector": "ecommerce",
+      "description": "Connected the bookstore inventory to its online catalog.",
+      "position": "Online store",
+      "technologies": [
+        "woocommerce",
+        "php"
       ],
-      "id": "experience",
-      "title": "Work experience",
-      "icon": "experience"
-    },
+      "date": "2024"
+    }
+  ],
+  "personalExperience": [
     {
-      "items": [
-        {
-          "title": "Online store",
-          "company": "Demo Books",
-          "initials": "LD",
-          "sector": "ecommerce",
-          "dates": "2024",
-          "tech": [
-            "woocommerce",
-            "php"
-          ],
-          "description": "Connected the bookstore inventory to its online catalog."
-        }
+      "url": "https://example.org/",
+      "description": "Built a community map of step-free routes across the city.",
+      "name": "Accessible routes",
+      "technologies": [
+        "react",
+        "rest"
       ],
-      "id": "freelance",
-      "title": "Freelance experience",
-      "icon": "freelance"
-    },
+      "date": "2025"
+    }
+  ],
+  "education": [
     {
-      "items": [
-        {
-          "title": "Accessible routes",
-          "dates": "2025",
-          "tech": [
-            "react",
-            "rest"
-          ],
-          "url": "https://example.org/",
-          "description": "Built a community map of step-free routes across the city."
-        }
-      ],
-      "id": "projects",
-      "title": "Personal projects",
-      "icon": "projects"
-    },
-    {
-      "id": "education",
-      "kind": "education",
-      "placement": "main",
-      "items": [
-        {
-          "title": "Web Application Development",
-          "institution": "Example College",
-          "start": "Sep 2018",
-          "end": "Jun 2020"
-        }
-      ]
+      "institution": "Example College",
+      "start": "2018-09",
+      "end": "2020-06",
+      "qualification": "Web Application Development"
     }
   ]
 }

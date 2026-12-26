@@ -1,20 +1,25 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { validate, schema } = require("./profile");
+const { validate } = require("./profile");
 
-test("profile errors identify invalid fields, including nested catalog keys", () => {
-  const profile = { name: "Alex", role: "Developer" };
-  validate(profile);
-  validate({ ...profile, locale: undefined });
-  assert.throws(() => validate({ ...profile, role: undefined }), /missing role/);
-  assert.throws(() => validate({ ...profile, contacts: [{ text: undefined }] }), /missing text/);
-  assert.throws(() => validate({ ...profile, role: "  " }), /role: enter/);
-  assert.throws(() => validate({ ...profile, skill: [] }), /unknown field skill/);
-  assert.throws(() => validate({ ...profile, contacts: [{}] }), /contacts\[0\]: missing text/);
-  assert.throws(() => validate({ ...profile, skills: [{ label: "Stack", tech: ["fake"] }] }),
-    /skills\[0\].tech\[0\]/);
-  assert.throws(() => validate({ ...profile, sections: [{ id: "work", title: "Work", items: [
-    { title: "Developer", sector: "typo" },
-  ] }] }), /sections\[0\].items\[0\].sector/);
-  assert(schema.properties.skills.items.properties.tech.items.enum.includes("react"));
+const base = { profile: { name: "Alex", position: "Engineer" } };
+test("only fixed modules and catalog values enter the presentation", () => {
+  validate(base);
+  for (const change of [
+    { sections: [{ kind: "projects", title: "Featured", items: [] }] },
+    { otherProjects: [] }, { personalExperience: [{ name: "App", title: "Featured" }] },
+    { education: [{ qualification: "Arts", placement: "sidebar" }] },
+    { technologies: { arbitrary: ["php"] } }, { technologies: { backend: ["fake"] } },
+    { technologies: { frontend: ["mysql"] } }, { technologies: { data: ["sql", "sql"] } },
+    { competencies: { backend: ["Unregistered"] } },
+    { highlights: [{ type: "ranking", title: "Free text" }] },
+    { languages: "English" }, { languages: [{ language: "es", level: "great" }] },
+    { languages: Array(2).fill({ language: "es", level: "B1" }) },
+    { profile: { name: "Alex", position: " " } },
+    { personalExperience: [{ name: "Work", sector: "typo" }] },
+    { personalExperience: [{ name: "Work", start: "2025-13" }] },
+    { personalExperience: [{ name: "Work", start: "2025", end: "2024" }] },
+    { personalExperience: [{ name: "Work", date: "2025", end: null }] },
+    { contact: { github: "javascript:alert(1)" } },
+  ]) assert.throws(() => validate({ ...base, ...change }), /profile.json/, JSON.stringify(change));
 });

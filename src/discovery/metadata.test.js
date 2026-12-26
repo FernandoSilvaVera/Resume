@@ -3,9 +3,8 @@ const assert = require("node:assert/strict");
 const { render } = require("../renderer/render");
 
 const profile = {
-  name: "Alex </script><script>Test", role: "Engineer", specialty: "Automation",
-  contacts: [{ text: "GitHub", url: "https://github.com/example", icon: "github" },
-    { text: "Phone", url: "tel:12345", icon: "phone" }],
+  profile: { name: "Alex </script><script>Test", position: "Engineer", specialty: "Automation" },
+  contact: { github: "https://github.com/example", phone: "12345" },
 };
 const options = { publicSiteUrl: "https://cv.example.org/", publicMarkdownUrl: "https://example.org/CV.md" };
 
@@ -18,7 +17,7 @@ test("only explicit public releases advertise their directory and selected profi
   const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1];
   assert.deepEqual(JSON.parse(json), {
     "@context": "https://schema.org", "@type": "Person",
-    name: profile.name, jobTitle: "Engineer · Automation",
+    name: profile.profile.name, jobTitle: "Engineer · Automation",
     url: options.publicSiteUrl, sameAs: links.publicProfiles,
   });
   assert.throws(() => render(profile, { ...links, publicProfiles: ["https://example.org/private"] }), /contact/);
