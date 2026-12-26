@@ -4,11 +4,12 @@
 flowchart LR
   Registry --> Chrome
   Chrome --> A4
-  A4 -->|Activity or credits or public Markdown| Enrich --> Download
-  A4 -->|Plain PDF| Download
+  A4 --> Enrich --> Download
 ```
 
-[The builder](../../src/pdf/build-presentations.js) waits for fonts, prints each registered combination and passes activity, selected icon credits and public source links to [PyMuPDF](../../src/pdf/enrich.py). The generated PDF keeps the credits in its subject metadata. Native print works without tooling. [Check page breaks](../testing/README.md) with a long fixture.
+[The builder](../../src/pdf/build-presentations.js) waits for fonts, prints each registered combination and passes headings, activity, selected icon credits and public source links to [PyMuPDF](../../src/pdf/enrich.py). The generated PDF keeps the credits in its subject metadata. Native print works without tooling. [Check page breaks](../testing/README.md) with a long fixture.
+
+All generated downloads pass through PyMuPDF. For multiword names and section headings, a Unicode `ActualText` span preserves spaces lost to tight letter spacing. Only complete text runs matching the HTML heading text qualify, including repeated headings. Leave split runs and unknown stream layouts untouched. Keep the original text, positions and tags.
 
 ## Source metadata
 

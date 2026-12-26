@@ -1,7 +1,8 @@
-"""Add public source metadata, icon credits and calendar tooltips to a Chrome PDF using PyMuPDF."""
+"""Preserve heading spaces and add public source metadata, icon credits and calendar tooltips to a Chrome PDF using PyMuPDF."""
 from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import sys
 from xml.sax.saxutils import escape
 
@@ -18,8 +19,20 @@ class Presentation(HTMLParser):
         self.counts = []
         self.markdown = None
         self.related = []
+        self.headings = set()
+        self.in_heading = False
+
+    def handle_data(self, data):
+        if self.in_heading and " " in data.strip():
+            self.headings.add(data.strip())
+
+    def handle_endtag(self, tag):
+        if tag in ("h1", "h2"):
+            self.in_heading = False
 
     def handle_starttag(self, tag, attrs):
+        if tag in ("h1", "h2"):
+            self.in_heading = True
         data = dict(attrs)
         if tag == "link" and data.get("href"):
             if data.get("rel") == "alternate" and data.get("type") == "text/markdown":
@@ -35,6 +48,33 @@ class Presentation(HTMLParser):
         if data.get("class") == "calendar-grid":
             self.start = date.fromisoformat(data["data-start"])
             self.counts = [int(value) for value in data["data-counts"].split()]
+
+
+def mark_headings(page, headings):
+    """Wrap complete Chromium heading runs without repainting or replacing their tags."""
+    streams = page.get_contents()
+    if not headings or len(streams) != 1:
+        return
+    content = page.read_contents()
+    runs = list(re.finditer(rb"^BT\n.*?^ET$", content, re.M | re.S))
+    traces = page.get_texttrace()
+    # Chromium selects a font for each traced span. Skip unknown stream layouts.
+    if sum(run[0].count(b" Tf") for run in runs) != len(traces):
+        return
+    index = 0
+    edits = []
+    for run in runs:
+        end = index + run[0].count(b" Tf")
+        label = "".join(chr(c[0]) for span in traces[index:end] for c in span["chars"])
+        index = end
+        if label not in headings or b"/ActualText" in run[0] or run[0].count(b" Tj") != len(label):
+            continue
+        encoded = label.encode("utf-16be").hex().encode("ascii")
+        edits.append((run, b"/Span <</ActualText <FEFF" + encoded + b">>> BDC\n"))
+    for run, prefix in reversed(edits):
+        content = content[:run.start()] + prefix + run[0] + b"\nEMC" + content[run.end():]
+    if edits:
+        page.parent.update_stream(streams[0], content)
 
 
 def cells(page, count):
@@ -114,6 +154,8 @@ def enrich(source, output, html):
             metadata = document.metadata
             metadata["subject"] = "\n".join(filter(None, [metadata.get("subject"), presentation.markdown, *presentation.credits]))
             document.set_metadata(metadata)
+        for page in document:
+            mark_headings(page, presentation.headings)
         if presentation.counts:
             add_tooltips(document[0], presentation)
         document.save(output, garbage=4, deflate=True, use_objstms=1)
