@@ -1,0 +1,14 @@
+{
+  "nextlane": {
+    "names": ["Nextlane", "Imaweb", "Imaweb / Nextlane"],
+    "mark": "nextlane.svg",
+    "source": "https://www.nextlane.com/hubfs/2026_Website_Nextlane/Logos/logo-nextlane-header.svg",
+    "note": "The standalone brand symbol uses the approved flat-color artwork. Imaweb became Nextlane in 2023."
+  },
+  "iteggo": {
+    "names": ["itegGO Consulting", "itegGO"],
+    "mark": "iteggo.png",
+    "source": "https://www.iteggo.com/assets/favicon/apple-touch-icon.png",
+    "note": "Official square brand icon. Keep the raster original."
+  }
+}
