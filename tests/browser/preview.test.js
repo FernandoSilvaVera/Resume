@@ -144,6 +144,17 @@ test("all CV variants, preview navigation and print ordering", async t => {
       await page.goto(url + "?design=" + design);
       await page.evaluate(() => document.fonts.ready);
       assert(await page.locator(".sheet").count() > 1);
+      await page.setViewportSize({ width: 1240, height: 900 });
+      for (const media of ["screen", "print"]) {
+        await page.emulateMedia({ media });
+        const portraits = await page.locator(".sheet").evaluateAll(sheets => sheets.map(sheet => {
+          const pic = sheet.querySelector("[data-portrait]").getBoundingClientRect();
+          return [pic.width, pic.height, Math.round(pic.top - sheet.getBoundingClientRect().top)];
+        }));
+        assert.ok(portraits[0][0] > 0);
+        for (const size of portraits.slice(1)) assert.deepEqual(size, portraits[0], design + " " + media);
+      }
+      await page.emulateMedia({ media: "screen" });
       assert.equal(await page.locator(".print-site").isVisible(), false);
       assert.equal(await page.locator(".agent-link").count(), 0);
       assert.equal(await page.locator("#perfil .featured-skills li").count(), 11, design);

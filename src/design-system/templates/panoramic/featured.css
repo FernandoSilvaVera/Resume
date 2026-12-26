@@ -1,9 +1,6 @@
-[data-featured-skills] #perfil aside {
-    padding-top: 18px;
-}
-[data-featured-skills] #perfil aside .pic {
-    width: 112px;
-    height: 112px;
+:root[data-featured-skills] {
+    --photo-size: 112px;
+    --photo-top: 18px;
 }
 [data-featured-skills] aside .contacts {
     padding-block: 7px;
@@ -45,7 +42,7 @@
 }
 [data-featured-skills] .sheet + .sheet aside:has(.skill-details) {
     gap: 14px;
-    padding-block: 14px;
+    padding-bottom: 14px;
 }
 [data-featured-skills] .sidebar-details:has(.skill-details) {
     grid-template-columns: 1fr 182px;

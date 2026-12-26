@@ -7,7 +7,10 @@
   }
 }
 
-[data-featured-skills] #perfil aside {
-  --photo-size: 140px;
-  --photo-gap: 25px;
+@container (min-width: 210mm) {
+  .contact > * { gap: 7px; }
+  .contact [href^="mailto:"] {
+    letter-spacing: -0.02em;
+    margin-right: -6px;
+  }
 }

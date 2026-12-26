@@ -83,14 +83,12 @@ h2:after {
 .sheet + .sheet aside {
     display: flex;
     gap: 26px;
-    padding-block: 22px;
+    padding-block: var(--photo-top) 22px;
     align-items: flex-start;
     background: var(--panel);
     color: var(--ink);
 }
 .sheet + .sheet .pic {
-    height: 115px;
-    width: 115px;
     flex: none;
     border-radius: 23px;
     margin: 0;

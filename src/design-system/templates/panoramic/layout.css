@@ -8,12 +8,11 @@ body {
 aside {
     display: grid;
     grid-template-columns: repeat(var(--highlights, 4), 1fr);
-    padding: 24px 34px 0;
+    padding: var(--photo-top) 34px 0;
     align-items: center;
 }
 #perfil .pic {
-    width: 128px;
-    height: 128px;
+    align-self: start;
     grid-area: 1/1;
     margin: 0;
     border-radius: 26px;

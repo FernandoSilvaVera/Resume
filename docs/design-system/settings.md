@@ -33,6 +33,7 @@ Use [shared defaults](../../src/design-system/tokens/tokens.css) for a change ac
 | Experience | `--entry-title-size`, `--description-size`, `--entry-leading`, `--entry-space` |
 | Metadata | `--company-size`, `--project-size`, `--sector-size`, `--date-size`, `--badge-size` |
 | Sidebar | `--sidebar-width`, `--contact-size`, `--caption-size`, `--award-size`, `--skill-size` |
+| Portrait | `--photo-size`, `--photo-top`, `--photo-gap`. Featured sidebars use `--featured-photo-size` and `--featured-photo-top` on every A4 sheet. |
 
 ## Change one design
 
