@@ -117,3 +117,13 @@ test("Carry individual notices only on selected symbols", () => {
   assert.match(page, /OpenTelemetry by CNCF.*creativecommons.org\/licenses\/by\/4.0/);
   assert.doesNotMatch(renderTechnologies(example("go")), /data-credit=/);
 });
+
+test("Render services, frameworks and project tools from the shared catalog", () => {
+  const keys = "symfony fastapi mysql rabbitmq kotlin firebase arduino opencv unity filament gemini";
+  const page = renderTechnologies(example(keys));
+  for (const id of keys.split(" ")) {
+    assert.ok(page.includes('href="#tech-' + id + '"'));
+    assert.ok(page.includes("</svg>" + catalog[id].label + "</li>"));
+    assert.ok(catalog[id].source);
+  }
+});
