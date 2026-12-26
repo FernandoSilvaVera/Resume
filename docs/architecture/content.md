@@ -49,7 +49,7 @@ Use a Sunday `start` in YYYY-MM-DD format, `counts` with one nonnegative integer
 
 ## Images
 
-Use relative paths such as `photo: images/portrait.jpg` and `logo: images/companies/acme.svg`. Use regular PNG, JPEG, WebP or SVG files under `images/`. Map approved images in profile.json. Leave biography prose intact. Review SVGs before use.
+Use relative paths such as `photo: images/portrait.jpg` and `logo: images/companies/acme.svg`. Use regular PNG, JPEG, WebP or SVG files under `images/`. Map approved images in profile.json. Leave biography prose intact. Review SVGs before use. For employers without an explicit logo, the [company catalog](catalog.md#company-marks) resolves verified aliases and supplies bundled artwork. Optional initials remain the fallback.
 
 Both builds embed only referenced images. An optional `images/favicon.svg` overrides the initials icon. Omit image fields when no picture is available.
 

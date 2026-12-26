@@ -1,11 +1,13 @@
+const { companyMark } = require("../shared/companies");
 const { text } = require("../shared/html");
 const { link } = require("../shared/links");
 const { period } = require("../shared/period");
 const { tools } = require("../shared/tools");
 
 function timelineEntry(item, { image, labels, id }) {
-  const logo = item.logo
-    ? `<img src="${image(item.logo)}" width="18" height="18" alt="" />`
+  const source = item.logo ? image(item.logo) : companyMark(item.company);
+  const logo = source
+    ? `<img src="${source}" width="18" height="18" alt="" />`
     : item.initials
       ? `<span class="monogram" aria-hidden="true">${text(item.initials)}</span>`
       : "";

@@ -15,3 +15,14 @@ Use [registered groups](../../src/catalog/technology-groups.json). Each technolo
 ## Competencies
 
 Use [registered abilities](../../src/catalog/competencies.json) by group. Add missing concepts with labels in both languages and review their icons before use. Keep vendor names in the technology catalog.
+
+
+## Company marks
+
+[Companies](../../src/catalog/companies.json) map curated company names to local artwork in [companies](../../src/catalog/companies/). Each entry records its source and any relevant provenance. Keep SVG artwork when available and preserve official raster assets when a vector source is unavailable. Brand assets remain the property of their respective owners.
+
+[Resolution](../../src/renderer/shared/companies.js) uses exact aliases after trimming, collapsing whitespace and ignoring case. No fuzzy matching or network requests run during generation. Add an alias only after verifying that it identifies the same organization. A project mark, such as Junno, does not identify its client organization.
+
+An explicit entry logo takes precedence, then the catalog, then optional initials. The company label and dates remain authored facts. Rendering a current brand symbol does not rename a historical employer. Unknown companies can remain uncatalogued.
+
+To add a company, review the source artwork, record its public source URL, add unique aliases and run the [catalog tests](../../src/renderer/shared/companies.test.js). Use neutral sample profiles for evidence. Keep custom profile images until their explicit references have been migrated.
