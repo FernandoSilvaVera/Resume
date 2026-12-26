@@ -67,3 +67,36 @@ test("Classic symbol size does not depend on featured technology groups", async 
     }
   }
 });
+
+test("Classic list and grid sidebar modes retain square symbols", async t => {
+  const root = workspace(t);
+  const data = example();
+  data.design = "actual";
+  data.technologies.languages = ["python", "php"];
+  data.technologies.backend = ["laravel", "rest", "symfony", "fastapi"];
+  data.professionalExperience = Array(10).fill(data.professionalExperience[0]);
+  compose(root, undefined, data);
+  run(root, "tools/build.js", "--profile", "tests/fixtures");
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1240, height: 1200 } });
+  await page.goto(pathToFileURL(path.join(root, "public/index.html")).href);
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await page.locator(".sheet").count(), 2);
+  for (const media of ["screen", "print"]) {
+    await page.emulateMedia({ media });
+    // Exercise both supported CSS states independently of the balancing choice.
+    for (const mode of ["list", "grid"]) {
+      await page.locator(".sheet aside").evaluateAll((nodes, value) => {
+        for (const node of nodes) node.dataset.balance = value;
+      }, mode);
+      const sizes = await page.locator(".skills .tools svg").evaluateAll(nodes => nodes.map(node => {
+        const box = node.getBoundingClientRect();
+        return [box.width, box.height];
+      }));
+      assert.ok(sizes.length > 10);
+      assert.ok(sizes.every(([width, height]) => width === 18 && height === 18),
+        JSON.stringify({ media, mode, sizes }));
+    }
+  }
+});
