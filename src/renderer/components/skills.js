@@ -9,10 +9,10 @@ const catalog = require("../../catalog/competencies.json");
 
 function competencies(items, locale) {
   if (!items) return "";
-  const rows = items.map(({ key, text: custom, icon: symbol }) => {
-    const item = key && catalog[key];
-    const label = item ? localizedLabel(item, locale) : custom;
-    return `<li>${icon(symbol ?? item?.icon)}${text(label)}</li>`;
+  const rows = items.map(key => {
+    const item = catalog[key];
+    const label = localizedLabel(item, locale);
+    return `<li>${icon(item.icon)}${text(label)}</li>`;
   });
   return `<ul class="competencies">${rows.join("")}</ul>`;
 }
@@ -21,7 +21,7 @@ function skills(items = [], labels) {
   function skillGroup(items, className, id) {
     const rows = items
       .map(item => {
-        const label = item.label ?? localizedLabel(technologyGroups[item.group], labels.locale);
+        const label = localizedLabel(technologyGroups[item.group], labels.locale);
         return `<div><b>${text(label)}</b>${tools(item.tech, labels)}${competencies(item.competencies, labels.locale)}</div>`;
       })
       .join("");

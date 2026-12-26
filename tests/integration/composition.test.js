@@ -20,11 +20,11 @@ test("Independent biographies share catalogs without carrying profile data forwa
   const backend = build("services",
     "# Lee Example\n\nBackend engineer. I built a reporting service with Golang and Postgres.",
     {
-      name: "Lee Example", role: "Backend engineer", locale: "en",
-      skills: [{ group: "data", tech: ["postgresql"] }],
-      sections: [{ id: "portfolio", kind: "projects", items: [
-        { title: "Reporting service", tech: ["go", "postgresql"] },
-      ] }],
+      profile: { name: "Lee Example", position: "Backend engineer" }, locale: "en",
+      technologies: { data: ["postgresql"] },
+      personalExperience: [
+        { name: "Reporting service", technologies: ["go", "postgresql"] },
+      ],
     }, { publicMarkdownUrl: "https://example.org/lee/CV.md" });
   assert.match(backend, /Personal projects<\/h2>/);
   assert.match(backend, /Data and caching<\/b>/);
@@ -34,11 +34,11 @@ test("Independent biographies share catalogs without carrying profile data forwa
   const frontend = build("interfaces",
     "# Ana Demo\n\nDesarrolladora frontend.\n\n## Mis trabajos\n\nCreé un buscador con TypeScript y VistaKit.",
     {
-      name: "Ana Demo", role: "Desarrolladora frontend", locale: "es",
-      skills: [{ group: "languages", tech: ["typescript"], featured: true }],
-      sections: [{ id: "muestras", kind: "projects", items: [
-        { title: "Buscador", description: "Usé VistaKit.", tech: ["typescript"] },
-      ] }],
+      profile: { name: "Ana Demo", position: "Desarrolladora frontend" }, locale: "es",
+      technologies: { languages: ["typescript"] },
+      personalExperience: [
+        { name: "Buscador", description: "Usé VistaKit.", technologies: ["typescript"] },
+      ],
     });
   assert.match(frontend, /Experiencia personal<\/h2>/);
   assert.match(frontend, /Lenguajes<\/b>/);
@@ -48,10 +48,10 @@ test("Independent biographies share catalogs without carrying profile data forwa
 
   const custom = build("writing", "# Kim Sample\n\nI write field guides.\n\n- Bird calls",
     {
-      name: "Kim Sample", role: "Field guide writer", locale: "en",
-      sections: [{ id: "books", title: "Field guides", items: [{ title: "Bird calls" }] }],
+      profile: { name: "Kim Sample", position: "Field guide writer" }, locale: "en",
+      personalExperience: [{ name: "Bird calls" }],
     });
-  assert.match(custom, /<h2>Field guides<\/h2>/);
+  assert.match(custom, /Personal projects<\/h2>/);
   assert.match(custom, /Bird calls/);
   assert.doesNotMatch(custom, /Ana Demo|VistaKit|Lee Example|data-tech=|text\/markdown/);
 });

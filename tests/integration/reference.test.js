@@ -15,7 +15,7 @@ test("both builds use only selected images and the optional favicon", t => {
   fs.writeFileSync(path.join(fixture, "images/favicon.svg"), icon);
   fs.writeFileSync(path.join(fixture, "images/private.svg"), "private");
   fs.writeFileSync(path.join(fixture, "static/extra.pdf"), "private");
-  compose(root, fixture, { name: "Alex", role: "Developer", photo: "images/avatar.svg" });
+  compose(root, fixture, { profile: { name: "Alex", position: "Developer", photo: "images/avatar.svg" } });
   for (const [dir, args] of [["public", []], ["site", ["--owner"]]]) {
     run(root, "tools/build.js", "--profile", fixture, ...args);
     const output = path.join(root, dir);
@@ -35,8 +35,8 @@ test("validation rejects images outside images/ before publishing", t => {
   fs.writeFileSync(path.join(fixture, "other.svg"), "private");
   fs.symlinkSync("../other.svg", path.join(fixture, "images/alias.svg"));
   for (const file of ["other.svg", "images/../other.svg", "images/alias.svg", "images/x.html"]) {
-    compose(root, fixture, { name: "Alex", role: "Developer", photo: file });
-    assert.throws(() => run(root, "tools/build.js", "--validate", "--profile", fixture), /Invalid image/);
+    compose(root, fixture, { profile: { name: "Alex", position: "Developer", photo: file } });
+    assert.throws(() => run(root, "tools/build.js", "--validate", "--profile", fixture), /Invalid image|photo: invalid format/);
   }
   assert(!fs.existsSync(path.join(root, "public")));
 });
@@ -46,7 +46,7 @@ test("rebuilds preserve generated PDFs and guard the release destination", t => 
   const fixture = path.resolve(root, "../demo");
   fs.mkdirSync(fixture);
   fs.writeFileSync(path.join(fixture, "CV.md"), "Alex Example develops software.\n");
-  compose(root, fixture, { name: "Alex Example", role: "Developer", pdf: "Example.pdf" });
+  compose(root, fixture, { profile: { name: "Alex Example", position: "Developer" }, pdf: "Example.pdf" });
   const build = () => run(root, "tools/build.js", "--owner", "--profile", fixture);
   build();
   fs.mkdirSync(path.join(root, "site/cv"));

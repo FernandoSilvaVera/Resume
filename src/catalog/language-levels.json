@@ -1,0 +1,6 @@
+{
+  "native": { "label": "Nativo", "labelEn": "Native" },
+  "A1": { "label": "A1" }, "A2": { "label": "A2" },
+  "B1": { "label": "B1" }, "B2": { "label": "B2" },
+  "C1": { "label": "C1" }, "C2": { "label": "C2" }
+}

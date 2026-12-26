@@ -63,24 +63,17 @@ function buildLongProfile(root, counts, metadata) {
   fs.mkdirSync(dir);
   const ids = Array.from({ length: 25 }, (_, i) => "job-" + i);
   const profile = example();
-  profile.contacts.push(
-    { icon: "phone", text: "+1 202 555 0100" },
-    { icon: "linkedin", text: "LinkedIn" },
-  );
-  profile.highlights[0].detail = "Inclusive design";
-  profile.highlights[1].detail = "Volunteer";
-  profile.highlights.push({ label: "Award", title: "Mentor", detail: "Community" });
-  profile.skills.unshift(
-    { label: "AI agents", featured: true, tech: ["codex", "codex-cloud", "claude", "codex-cli", "opencode"] },
-    { label: "Orchestration", featured: true, tech: ["mcp", "agent-skills", "agents-md", "subagents", "openai", "rag"] },
-  );
-  const work = profile.sections[0];
-  work.items[0].tech.push("git");
-  work.items = ids.map((id, i) => ({ ...work.items[0], id, title: "Test entry " + i }));
-  const education = profile.sections.find(section => section.kind === "education");
-  education.placement = "sidebar";
-  profile.sections = [work, profile.sections[2], education];
-  const prose = work.items.map(item => item.title + "\n" + item.description).join("\n\n");
+  Object.assign(profile.contact, { phone: "+1 202 555 0100", linkedin: "https://linkedin.com/in/example" });
+  profile.highlights.push({ type: "freelance-projects", platform: "shakersworks", minimum: 2 });
+  Object.assign(profile.technologies, {
+    "ai-agents": ["codex", "codex-cloud", "claude", "codex-cli", "opencode"],
+    orchestration: ["mcp", "agent-skills", "agents-md", "subagents", "openai", "rag"],
+  });
+  const job = profile.professionalExperience[0];
+  job.technologies.push("git");
+  profile.professionalExperience = ids.map((id, i) => ({ ...job, id, position: "Test entry " + i }));
+  delete profile.freelanceExperience;
+  const prose = profile.professionalExperience.map(item => item.position + "\n" + item.description).join("\n\n");
   fs.writeFileSync(path.join(dir, "CV.md"), "# Alex Rivera\n\n" + prose);
   compose(root, dir, profile, counts && { start: "2025-01-05", counts }, metadata);
   run(root, "tools/build.js", "--profile", dir);

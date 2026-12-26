@@ -1,7 +1,7 @@
 const { text } = require("../shared/html");
 
 function identity(profile, image) {
-  const { name, role, specialty, photo, summary } = profile;
+  const { name, position: role, specialty, photo, summary } = profile;
   const initials = name
     .trim()
     .split(/\s+/)

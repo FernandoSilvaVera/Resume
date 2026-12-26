@@ -32,7 +32,7 @@ Run CV tasks from Resume. Use the relevant skill below and the [data rules](.age
 
 Use the [repository map](README.md#where-things-live) and [architecture](docs/architecture/README.md) to locate the affected modules.
 
-Keep section placement decisions in the [composition guide](.agents/skills/cv-compose/references/composition.md#education). Use the [frontend map](docs/architecture/frontend.md#rendering) for reusable components and pagination.
+Fill only [registered modules](docs/architecture/content.md#composition). Keep layout, labels and icons in Resume. Use the [frontend map](docs/architecture/frontend.md#rendering) for reusable components and pagination.
 
 Read the local AGENTS.md for each affected module. Module guides apply the shared rules within their scope. Follow [the contribution workflow](docs/development/workflow.md).
 

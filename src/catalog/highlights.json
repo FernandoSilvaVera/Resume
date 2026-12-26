@@ -1,0 +1,6 @@
+{
+  "github-ranking": { "icon": "trophy", "label": "Git Wrapped" },
+  "accreditation": { "icon": "award", "label": "Acreditación", "labelEn": "Accreditation" },
+  "freelance-projects": { "icon": "bolt", "label": "ShakersWorks" },
+  "availability": { "icon": "location", "label": "Disponibilidad", "labelEn": "Availability" }
+}

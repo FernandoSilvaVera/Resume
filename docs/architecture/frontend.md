@@ -33,7 +33,7 @@ flowchart LR
 | [Shared helpers](../../src/renderer/shared/) | Escape values and format links, icons, periods, groups and technology badges |
 | [Styles](../design-system/README.md#template-modules) | Share component rules and layer design overrides in cascade order |
 
-The agent [chooses education placement](../../.agents/skills/cv-compose/references/composition.md#education). Both views consume the same [qualification data](content.md#education) and keep the section anchor. Only employer names can be shortened.
+The [module layer](../../src/modules/presentation.js) applies the registered section order and education placement. Both views consume the same [qualification data](content.md#education) and keep the section anchor. Only employer names can be shortened.
 
 ## Browser
 
