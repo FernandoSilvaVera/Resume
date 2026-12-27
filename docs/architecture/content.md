@@ -26,7 +26,7 @@ Use [role guidance](roles.md) to select facts. The [module map](../../src/struct
 | `professionalExperience`, `freelanceExperience` | Position and company. Omit the client for unnamed freelance work |
 | `personalExperience` | Project name, optional URL and logo |
 | `certifications` | Name and optional issuer |
-| `education` | Qualification and optional institution |
+| `education` | Qualification, optional institution and optional logo |
 | `languages` | Unique language codes with registered levels, one per row |
 
 Use one optional `description` paragraph per job, freelance engagement or personal project. Include relevant results in that paragraph.
@@ -62,6 +62,8 @@ The HTML head advertises the public Markdown. To print a discreet website contac
 ## Education
 
 Use one `education` list. At the [configured employment threshold](../../src/structure/resume.json), it moves to the sidebar. Otherwise it closes the main column. Both views keep the education anchor.
+
+Set `logo` to an approved [image](#images) such as `images/education/academy.png` to display it beside the institution in either position. Without an explicit logo, only a verified [catalog alias](catalog.md#company-marks) for `institution` supplies artwork. Unmatched institutions stay text-only. If the institution is omitted, an explicit logo accompanies the qualification instead.
 
 ## Public biography downloads
 

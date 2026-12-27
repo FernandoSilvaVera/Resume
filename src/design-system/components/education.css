@@ -15,6 +15,14 @@
 .qualification + .qualification {
   margin-top: 14px;
 }
+.qualification img {
+  vertical-align: middle;
+  margin-inline-end: 6px;
+  object-fit: contain;
+  background: white;
+  border-radius: 3px;
+  padding: 1px;
+}
 .qualification b {
   display: block;
   line-height: 1.4;

@@ -1,16 +1,13 @@
-const { companyMark } = require("../shared/companies");
+const { organizationLogo } = require("../shared/companies");
 const { text } = require("../shared/html");
 const { link } = require("../shared/links");
 const { period } = require("../shared/period");
 const { tools } = require("../shared/tools");
 
 function timelineEntry(item, { image, labels, id }) {
-  const source = item.logo ? image(item.logo) : companyMark(item.company);
-  const logo = source
-    ? `<img src="${source}" width="18" height="18" alt="" />`
-    : item.initials
-      ? `<span class="monogram" aria-hidden="true">${text(item.initials)}</span>`
-      : "";
+  const logo = organizationLogo(item, image) || (item.initials
+    ? `<span class="monogram" aria-hidden="true">${text(item.initials)}</span>`
+    : "");
   const label = text(item.title);
   const heading = item.url ? link(item.url, label) : label;
   const dates = period(item, labels.locale);
