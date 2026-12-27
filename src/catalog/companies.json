@@ -10,5 +10,17 @@
     "mark": "iteggo.png",
     "source": "https://www.iteggo.com/assets/favicon/apple-touch-icon.png",
     "note": "Official square brand icon. Keep the raster original."
+  },
+  "universidad-europea": {
+    "names": ["Universidad Europea"],
+    "mark": "universidad-europea.png",
+    "source": "https://universidadeuropea.com/resources/static/icons/UE-180x180.png",
+    "note": "Official square touch icon used on the university website."
+  },
+  "teide-iv": {
+    "names": ["Teide IV"],
+    "mark": "teide-iv.png",
+    "source": "https://tienda.teideformacion.com/wp-content/uploads/2024/04/logo512-300x300.jpg",
+    "note": "TEIDE-HEASE group mark from the official store, encoded as PNG at its original size. The group identifies this campus at https://www.teideformacion.com/nosotros/teide-iv."
   }
 }
