@@ -55,8 +55,8 @@ def check(filename, entry_count, wide):
             raise ValueError(f"{filename}: missing tagged PDF structure")
         # The long fixture includes one personal project after the jobs.
         check_articles(doc, filename, entry_count + 1)
-        if "Git by Jason Long" in doc.metadata["subject"]:
-            raise ValueError(f"{filename}: retired brand credit")
+        if "Git by Jason Long" not in doc.metadata["subject"]:
+            raise ValueError(f"{filename}: missing Git credit")
         xml = ElementTree.fromstring(doc.get_xml_metadata())
         source = xml.findtext(".//{http://purl.org/dc/elements/1.1/}source")
         if source != "https://cv.example.org/CV.md" or source not in doc.metadata["subject"]:

@@ -22,7 +22,17 @@ h2 .icon {
 .freelance {
   scroll-margin-top: 20px;
 }
-
+.freelance img {
+  border-radius: 3px;
+}
+.monogram {
+  flex: 0 0 18px;
+  line-height: 18px;
+  text-align: center;
+  font-size: 10px;
+  border-radius: 4px;
+  background: var(--tint);
+}
 h2::after {
   content: "";
   height: 1px;
@@ -74,10 +84,9 @@ h3 {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.company svg {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
+.company img {
+  flex: none;
+  object-fit: contain;
 }
 .sector {
   font-size: var(--sector-size);

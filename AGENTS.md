@@ -49,6 +49,6 @@ Read the local AGENTS.md for each affected module. Module guides apply the share
 
 - Use English for project text, reviews and commits. Preserve the language and facts of each CV.
 - Use Node 22. Keep basic CV generation dependency-free. Use fictional data in tests and screenshots.
-- Preserve section anchors, design and color URLs, authored symbol colors and A4 page breaks.
+- Preserve section anchors, design and color URLs, brand colors and A4 page breaks.
 - Change sources first. Publish only verified generated files.
 - Run [checks for affected consumers](docs/testing/README.md). Report evidence and gaps. Update links when paths change.

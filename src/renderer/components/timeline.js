@@ -13,7 +13,7 @@ function timeline(section, context) {
   return `<section${id(section.id)}${variant}>
   <h2>${icon(defaults.icon)}${text(title)}</h2>
   <div class="timeline" data-entries>
-    ${section.items.map(item => timelineEntry(item, { ...context, kind })).join("\n")}
+    ${section.items.map(item => timelineEntry(item, context)).join("\n")}
   </div>
 </section>`;
 }
