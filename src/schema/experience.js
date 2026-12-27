@@ -11,7 +11,7 @@ const work = {
   technologies: unique(keys(require("../catalog/technologies.json"))),
 };
 const job = object({ ...work, position: text, company: text }, ["company", "position"]);
-const study = object({ ...common, qualification: text, institution: text }, ["qualification"]);
+const study = object({ ...common, qualification: text, institution: text, logo: image }, ["qualification"]);
 
 module.exports = {
   professionalExperience: job,

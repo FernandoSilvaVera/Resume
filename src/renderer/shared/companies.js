@@ -20,4 +20,9 @@ function companyMark(name) {
   return typeof name === "string" ? marks.get(normalize(name)) || "" : "";
 }
 
-module.exports = { companyMark };
+function organizationLogo(item, image) {
+  const source = item.logo ? image(item.logo) : companyMark(item.institution || item.company);
+  return source ? `<img src="${source}" width="18" height="18" alt="" />` : "";
+}
+
+module.exports = { companyMark, organizationLogo };

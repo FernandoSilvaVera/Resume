@@ -23,6 +23,6 @@ Use [registered abilities](../../src/catalog/competencies.json) by group. Add mi
 
 [Resolution](../../src/renderer/shared/companies.js) uses exact aliases after trimming, collapsing whitespace and ignoring case. No fuzzy matching or network requests run during generation. Add an alias only after verifying that it identifies the same organization. A project mark, such as Junno, does not identify its client organization.
 
-An explicit entry logo takes precedence, then the catalog, then optional initials. The company label and dates remain authored facts. Rendering a current brand symbol does not rename a historical employer. Unknown companies can remain uncatalogued.
+An explicit entry logo takes precedence over the catalog. Match employers and [education providers](content.md#education) by organization name, never by qualification or project title. Work entries may fall back to initials. Education stays text-only without a match. The organization label and dates remain authored facts. Rendering a current brand symbol does not rename a historical employer.
 
 To add a company, review the source artwork, record its public source URL, add unique aliases and run the [catalog tests](../../src/renderer/shared/companies.test.js). Use neutral sample profiles for evidence. Keep custom profile images until their explicit references have been migrated.
